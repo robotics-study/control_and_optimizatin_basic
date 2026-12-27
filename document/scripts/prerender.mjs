@@ -17,21 +17,33 @@ const {outputFiles} = await build({
         },
     }],
 })
-const {PAGES, SECTIONS} = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString("base64")}`)
+const {HOME, PAGES, SECTIONS} = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString("base64")}`)
 const template = readFileSync(join(root, "dist/index.html"), "utf8")
-const URL = "https://robotics-study.github.io/control_and_optimizatin_basic/"
+const escape = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;")
 const swap = (html, pattern, value) => {
     if (!pattern.test(html)) throw new Error(`prerender: ${pattern} not found`)
     return html.replace(pattern, (_, a, b) => a + value + b)
 }
+const SITE = "Control · Study"
 const routes = [
     ...SECTIONS.map(({id, title, desc}) => ({path: `section/${id}`, title, text: desc})),
     ...PAGES.map(({slug, title, blurb}) => ({path: `algo/${slug}`, title, text: blurb})),
 ]
 for (const {path, title, text} of routes) {
-    let html = swap(template, /(<title>)[^<]*(<\/title>)/, `${title.en} · Control · Study`)
-    html = swap(html, /(<meta name="description" content=")[^"]*(")/, text.en)
-    html = swap(html, /(<link rel="canonical" href=")[^"]*(")/, `${URL}${path}/`)
+    const url = `${HOME}${path}/`
+    const name = `${title.en} · ${SITE}`
+    const about = {
+        "@context": "https://schema.org", "@type": "TechArticle", headline: name, description: text.en, url, image: `${HOME}og-image.png`,
+        inLanguage: "en", isPartOf: {"@type": "WebSite", name: SITE, url: HOME},
+    }
+    let html = swap(template, /(<title>)[^<]*(<\/title>)/, escape(name))
+    for (const tag of ['name="description"', 'property="og:description"', 'name="twitter:description"']) html = swap(html, new RegExp(`(<meta ${tag} content=")[^"]*(")`), escape(text.en))
+    for (const tag of ['property="og:title"', 'name="twitter:title"']) html = swap(html, new RegExp(`(<meta ${tag} content=")[^"]*(")`), escape(name))
+    html = swap(html, /(<meta property="og:type" content=")[^"]*(")/, "article")
+    html = swap(html, /(<meta property="og:url" content=")[^"]*(")/, url)
+    html = swap(html, /(<link rel="canonical" href=")[^"]*(")/, url)
+    for (const [code, href] of [["en", url], ["ko", `${url}?lang=ko`], ["x-default", url]]) html = swap(html, new RegExp(`(<link rel="alternate" hreflang="${code}" href=")[^"]*(")`), href)
+    html = swap(html, /(<script id="page-jsonld" type="application\/ld\+json">)[\s\S]*?(<\/script>)/, JSON.stringify(about).replaceAll("<", "\\u003c"))
     mkdirSync(join(root, "dist", path), {recursive: true})
     writeFileSync(join(root, "dist", path, "index.html"), html)
 }
@@ -44,6 +56,6 @@ const entry = (page) => {
 }
 writeFileSync(join(root, "dist/sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${["", ...routes.map(({path}) => `${path}/`)].map((path) => entry(URL + path)).join("")}</urlset>
+${["", ...routes.map(({path}) => `${path}/`)].map((path) => entry(HOME + path)).join("")}</urlset>
 `)
 console.log(`prerender: ${routes.length} pages, 404.html and sitemap.xml`)
