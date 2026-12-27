@@ -1,4 +1,5 @@
 import {useState} from "react"
+import CodeHighlight from "./CodeHighlight"
 
 const REPO = "https://github.com/robotics-study/control_and_optimizatin_basic/blob/main"
 
@@ -20,7 +21,7 @@ const Source = ({files}: {files: SourceFile[]}) => {
                 ))}
                 <a href={`${REPO}/${file.path}`} target="_blank" rel="noopener noreferrer">{file.path}</a>
             </div>
-            <pre tabIndex={0}><code>{file.code}</code></pre>
+            <pre tabIndex={0}><code><CodeHighlight code={file.code} lang={file.path.endsWith(".py") ? "python" : "typescript"}/></code></pre>
         </div>
     )
 }

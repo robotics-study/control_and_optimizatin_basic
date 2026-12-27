@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
@@ -56,10 +57,10 @@ const Cbf = () => {
                 ["v_{\\max}", t("speed limit per axis, 1 m/s", "축별 속도 제한. 1 m/s")], ["p, \\alpha", t("look-ahead point and rate, as above", "위에서 정의한 look-ahead point와 α")],
             ]}/>
             <T en={<p>
-                For a single obstacle without speed limit the solution is the projection of u_des onto a halfspace, the operation of the convex sets
+                For a single obstacle without speed limit the solution is the projection of <M x="u_{\text{des}}"/> onto a halfspace, the operation of the convex sets
                 page. The free space is not convex, but the constraint on u at a fixed state is. This is what makes the filter a QP.
             </p>} ko={<p>
-                장애물이 하나이고 속도 제한이 없으면 해는 u_des를 halfspace로 투영한 것이며, convex set 페이지에서 다룬 연산이다. Free space는
+                장애물이 하나이고 속도 제한이 없으면 해는 <M x="u_{\text{des}}"/>를 halfspace로 투영한 것이며, convex set 페이지에서 다룬 연산이다. Free space는
                 convex가 아니지만, 고정된 상태에서 u에 대한 제약은 convex이다. 그래서 filter가 QP가 된다.
             </p>}/>
 
@@ -73,6 +74,35 @@ const Cbf = () => {
             <Equation x="\begin{bmatrix} v \\ \omega \end{bmatrix} = \begin{bmatrix} \cos\theta & \sin\theta \\ -\tfrac{1}{\ell}\sin\theta & \tfrac{1}{\ell}\cos\theta \end{bmatrix} u" terms={[
                 ["v, \\omega", t("forward speed and turn rate", "전진 속도와 회전 속도")], ["\\theta", t("heading", "로봇의 방향")], ["\\ell", t("new term: distance of the point from the axle", "새로 추가된 항. 축에서 look-ahead point까지의 거리")],
                 ["u", t("desired velocity of the point", "look-ahead point의 목표 속도")],
+            ]}/>
+
+            <Algorithm code={`def cbf_qp(state, obstacles, α):
+    p ← point at distance ℓ in front of the axle          # 1
+    u_des ← proportional controller towards the goal      # 2
+    for each obstacle j:
+        add constraint 2(p − oⱼ)ᵀ(u − wⱼ) ≥ −α hⱼ(p)      # 3
+    u ← argmin ½‖u − u_des‖² subject to the constraints   # 4
+    v, ω ← wheel command that moves p with velocity u     # 5`} steps={[
+                {
+                    en: "The velocity of this point can be chosen freely, whereas the axle cannot move sideways.",
+                    ko: "차축은 옆으로 움직일 수 없지만 이 점의 속도는 자유롭게 정할 수 있다.",
+                },
+                {
+                    en: "The nominal controller ignores the obstacles.",
+                    ko: "Nominal controller는 장애물을 고려하지 않는다.",
+                },
+                {
+                    en: "The barrier condition is linear in u because h depends on the position only and the point is velocity-controlled.",
+                    ko: "h는 위치에만 의존하고 이 점은 속도로 제어되므로 barrier condition은 u에 대해 선형이다.",
+                },
+                {
+                    en: "The QP has two variables. If it is infeasible, the robot is commanded to stop.",
+                    ko: "변수가 두 개인 QP이다. Infeasible이면 로봇에 정지 명령을 보낸다.",
+                },
+                {
+                    en: "The transformation is invertible for ℓ > 0.",
+                    ko: "이 변환은 ℓ > 0이면 invertible이다.",
+                },
             ]}/>
 
             <h2>Demo</h2>

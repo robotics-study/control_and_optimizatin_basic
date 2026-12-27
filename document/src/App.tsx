@@ -1,7 +1,8 @@
-import {lazy, Suspense, useEffect, useState} from "react"
+import {ComponentType, lazy, ReactNode, Suspense, useEffect, useState} from "react"
 import {Link, Route, Routes, useParams} from "react-router-dom"
 import {useLang, useTr} from "./i18n"
-import {PageInfo, PAGES, REPO, SECTIONS} from "./registry"
+import {PageInfo, PAGES, REPO, SectionId, SectionInfo, SECTIONS} from "./registry"
+import Highlights from "./ui/Highlights"
 import Logo from "./ui/Logo"
 import {Footer, PageToc, SideNav, TopBar, useTo} from "./ui/Shell"
 
@@ -17,6 +18,14 @@ const useTitle = (title: string, description: string) => {
     }, [title, description, lang])
 }
 
+const SourceLinks = ({page, label}: {page: PageInfo; label: (language: string) => ReactNode}) => (
+    <>
+        {Object.entries(page.source).map(([language, path]) => (
+            <a key={language} href={`${REPO}/blob/main/${path}`} target="_blank" rel="noopener noreferrer">{label(language)}</a>
+        ))}
+    </>
+)
+
 const Home = () => {
     const t = useTr()
     const lang = useLang()
@@ -30,7 +39,7 @@ const Home = () => {
             <TopBar/>
             <main className="home">
                 <div className="hero">
-                    <Logo size={46} id="logo-hero"/>
+                    <Logo size={54} id="logo-hero"/>
                     <h1>control &amp; optimization <b>study</b></h1>
                     <p>{intro}</p>
                     <div className="topics">
@@ -42,12 +51,20 @@ const Home = () => {
                     </div>
                 </div>
                 <Suspense fallback={<div className="stage"/>}><Hero/></Suspense>
-                {SECTIONS.map(({id, title}) => (
+                <Highlights/>
+                {SECTIONS.map(({id, title, desc}, i) => (
                     <section key={id}>
-                        <h2>{title[lang]}</h2>
+                        <div className="part">
+                            <h2><i>{["I", "II", "III", "IV"][i]}</i>{title[lang]}<Link to={to(`/section/${id}`)}>Introduction →</Link></h2>
+                            <p>{desc[lang]}</p>
+                        </div>
                         <div className="cards">
                             {PAGES.filter((p) => p.section === id).map((p) => (
-                                <Link key={p.slug} to={to(`/algo/${p.slug}`)}><h3>{p.title[lang]}</h3><p>{p.blurb[lang]}</p></Link>
+                                <div key={p.slug} className="card">
+                                    <h3><Link to={to(`/algo/${p.slug}`)}>{p.title[lang]}</Link></h3>
+                                    <p>{p.blurb[lang]}</p>
+                                    <div className="mini"><SourceLinks page={p} label={(name) => t(`${name} code`, `${name} 코드`)}/></div>
+                                </div>
                             ))}
                         </div>
                     </section>
@@ -72,41 +89,47 @@ const Missing = () => {
     )
 }
 
-const Article = ({page}: {page: PageInfo}) => {
-    const lang = useLang()
+interface Turn {
+    path: string
+    title: string
+}
+
+const Pager = ({prev, next}: {prev?: Turn; next?: Turn}) => {
     const t = useTr()
     const to = useTo()
+    return (
+        <nav className="pager">
+            {prev ? <Link to={to(prev.path)}><small>{t("← Prev", "← 이전")}</small><b>{prev.title}</b></Link> : <span/>}
+            {next ? <Link className="next" to={to(next.path)}><small>{t("Next →", "다음 →")}</small><b>{next.title}</b></Link> : <span/>}
+        </nav>
+    )
+}
+
+const Reading = ({path, section, slug, eyebrow, title, description, links, body: Body, prev, next}: {
+    path: string; section: SectionId; slug?: string; eyebrow: string; title: string; description: string; links?: ReactNode
+    body: ComponentType; prev?: Turn; next?: Turn
+}) => {
     const [menu, setMenu] = useState(false)
-    const at = PAGES.indexOf(page)
-    useTitle(`${page.title[lang]} · ${SITE}`, page.blurb[lang])
+    useTitle(`${title} · ${SITE}`, description)
     // 최신 브라우저의 scrollTo는 Promise를 돌려준다. effect가 그 값을 정리 함수로 착각하지 않게 버린다.
     useEffect(() => {
         window.scrollTo(0, 0)
-    }, [page])
-    const Body = page.body
+    }, [path])
     return (
         <>
             <TopBar onMenu={() => setMenu(!menu)}/>
             <div className="layout">
-                <SideNav page={page} open={menu} onLeave={() => setMenu(false)}/>
+                <SideNav section={section} slug={slug} open={menu} onLeave={() => setMenu(false)}/>
                 <main>
                     <article>
-                        <p className="eyebrow">{SECTIONS.find((s) => s.id === page.section)?.title[lang]}</p>
-                        <h1>{page.title[lang]}</h1>
-                        <div className="code-links">
-                            <small>{t("Source code", "소스 코드")}</small>
-                            {Object.entries(page.source).map(([name, path]) => (
-                                <a key={name} href={`${REPO}/blob/main/${path}`} target="_blank" rel="noopener noreferrer">&lt;&gt; {name}</a>
-                            ))}
-                        </div>
-                        <Suspense fallback={<p className="notice">…</p>}><Body key={page.slug}/></Suspense>
-                        <nav className="around">
-                            {PAGES[at - 1] && <Link to={to(`/algo/${PAGES[at - 1].slug}`)}>← {PAGES[at - 1].title[lang]}</Link>}
-                            {PAGES[at + 1] && <Link className="next" to={to(`/algo/${PAGES[at + 1].slug}`)}>{PAGES[at + 1].title[lang]} →</Link>}
-                        </nav>
+                        <p className="eyebrow">{eyebrow}</p>
+                        <h1>{title}</h1>
+                        {links}
+                        <Suspense fallback={<p className="notice">…</p>}><Body key={path}/></Suspense>
+                        <Pager prev={prev} next={next}/>
                     </article>
                 </main>
-                <PageToc page={page}/>
+                <PageToc of={path}/>
             </div>
             {menu && <div className="backdrop" onClick={() => setMenu(false)}/>}
             <Footer/>
@@ -114,16 +137,51 @@ const Article = ({page}: {page: PageInfo}) => {
     )
 }
 
-const Chosen = () => {
+const Article = ({page}: {page: PageInfo}) => {
+    const lang = useLang()
+    const t = useTr()
+    const at = PAGES.indexOf(page)
+    const turn = (p?: PageInfo) => p && {path: `/algo/${p.slug}`, title: p.title[lang]}
+    return (
+        <Reading path={`/algo/${page.slug}`} section={page.section} slug={page.slug} body={page.body}
+                 eyebrow={SECTIONS.find((s) => s.id === page.section)?.title[lang] ?? ""} title={page.title[lang]} description={page.blurb[lang]}
+                 links={<div className="code-links">
+                     <small>{t("Source code", "소스 코드")}</small><SourceLinks page={page} label={(name) => <>&lt;&gt; {name}</>}/>
+                 </div>}
+                 prev={turn(PAGES[at - 1])} next={turn(PAGES[at + 1])}/>
+    )
+}
+
+const Introduction = ({section}: {section: SectionInfo}) => {
+    const lang = useLang()
+    const t = useTr()
+    const before = SECTIONS[SECTIONS.indexOf(section) - 1]
+    const first = PAGES.find((p) => p.section === section.id)
+    return (
+        <Reading path={`/section/${section.id}`} section={section.id} body={section.body}
+                 eyebrow={t("Overview", "개요")} title={section.title[lang]} description={section.desc[lang]}
+                 prev={before ? {path: `/section/${before.id}`, title: before.title[lang]} : {path: "/", title: t("Home", "홈")}}
+                 next={first && {path: `/algo/${first.slug}`, title: first.title[lang]}}/>
+    )
+}
+
+const ChosenPage = () => {
     const {slug} = useParams()
     const page = PAGES.find((p) => p.slug === slug)
     return page ? <Article page={page}/> : <Missing/>
 }
 
+const ChosenSection = () => {
+    const {id} = useParams()
+    const section = SECTIONS.find((s) => s.id === id)
+    return section ? <Introduction section={section}/> : <Missing/>
+}
+
 const App = () => (
     <Routes>
         <Route path="/" element={<Home/>}/>
-        <Route path="/algo/:slug" element={<Chosen/>}/>
+        <Route path="/algo/:slug" element={<ChosenPage/>}/>
+        <Route path="/section/:id" element={<ChosenSection/>}/>
         <Route path="*" element={<Missing/>}/>
     </Routes>
 )

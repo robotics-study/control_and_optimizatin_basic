@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
@@ -49,11 +50,11 @@ const Pid = () => {
                 ["\\tau_m", t("time constant of the motors", "모터의 time constant")], ["m", t("mass", "질량")], ["K_p, K_i, K_d", t("gains, with Kₚ > 0", "gain. Kₚ > 0")],
             ]}/>
             <T en={<ul>
-                <li><b>P.</b> With K_d = 0 the first condition fails for every Kₚ &gt; 0. A mass has no damping of its own, and the motor lag turns the undamped oscillation into a growing one.</li>
+                <li><b>P.</b> With <M x="K_d = 0"/> the first condition fails for every Kₚ &gt; 0. A mass has no damping of its own, and the motor lag turns the undamped oscillation into a growing one.</li>
                 <li><b>D.</b> The derivative supplies the damping. Without a payload PD control settles without steady-state error, because u₀ already carries the weight.</li>
                 <li><b>I.</b> Under a constant disturbance the PD loop rests where Kₚe balances it, at the error <M x="e = m_\ell g / K_p"/>. The integral grows until the error vanishes.</li>
             </ul>} ko={<ul>
-                <li><b>P.</b> K_d = 0이면 어떤 Kₚ &gt; 0에서도 첫 번째 조건이 깨진다. Point mass에는 자체 damping이 없으며, motor lag 때문에 진동이 점점 커진다.</li>
+                <li><b>P.</b> <M x="K_d = 0"/>이면 어떤 Kₚ &gt; 0에서도 첫 번째 조건이 깨진다. Point mass에는 자체 damping이 없으며, motor lag 때문에 진동이 점점 커진다.</li>
                 <li><b>D.</b> Derivative 항이 damping을 제공한다. Payload가 없으면 u₀이 이미 무게를 지탱하므로 PD 제어도 steady-state error 없이 수렴한다.</li>
                 <li><b>I.</b> 일정한 disturbance가 있으면 PD closed loop는 Kₚe가 disturbance와 같아지는 곳, 즉 오차가 <M x="e = m_\ell g / K_p"/>인 곳에서 멈춘다. Integral 항은 이 오차가 없어질 때까지 커진다.</li>
             </ul>}/>
@@ -68,13 +69,40 @@ const Pid = () => {
                 구현에서는 적분이 saturation을 심화시키는 방향이면 적분을 멈춘다(conditional integration).
             </p>}/>
 
+            <Algorithm code={`def pid_step(z_ref, z):
+    e ← z_ref − z
+    d ← low-pass filter of −(z − z_prev) / Δt          # 1
+    I_new ← I + K_i e Δt
+    u ← u₀ + K_p e + I_new + K_d d                     # 2
+    T ← clip(u, 0, T_max)                              # 3
+    if T = u or (u − T) e < 0:                         # 4
+        I ← I_new
+    return T`} steps={[
+                {
+                    en: "The derivative is taken from the measurement, so a step in the reference causes no impulse. The filter limits the amplification of noise.",
+                    ko: "측정값을 미분하므로 reference가 계단처럼 바뀌어도 impulse가 생기지 않는다. Filter는 noise의 증폭을 제한한다.",
+                },
+                {
+                    en: "The feedforward u₀ is the hover thrust of the nominal mass.",
+                    ko: "Feedforward u₀는 nominal mass의 hover thrust이다.",
+                },
+                {
+                    en: "The thrust is limited by the actuator.",
+                    ko: "Thrust는 actuator의 범위로 제한된다.",
+                },
+                {
+                    en: "The integral is updated only if the thrust is not saturated or the error drives it out of saturation. This is conditional integration, an anti-windup method.",
+                    ko: "Thrust에 saturation이 없거나 오차가 saturation에서 벗어나는 방향일 때만 적분을 갱신한다. 이 anti-windup 방법을 conditional integration이라고 한다.",
+                },
+            ]}/>
+
             <h2>Demo</h2>
             <PidLab/>
 
             <h2>{t("Comparison", "비교")}</h2>
             <table>
                 <caption>{t("Table 1. Step of 3 m, payload of 0.4 kg attached at 5 s, simulation step 0.01 s", "표 1. 3 m step, 5초에 0.4 kg payload, 시뮬레이션 간격 0.01초")}</caption>
-                <thead><tr><th>(Kₚ, Kᵢ, K_d)</th><th>overshoot</th><th>{t("error at 5 s (m)", "5초의 오차(m)")}</th><th>{t("error at 10 s (m)", "10초의 오차(m)")}</th></tr></thead>
+                <thead><tr><th><M x="(K_p, K_i, K_d)"/></th><th>overshoot</th><th>{t("error at 5 s (m)", "5초의 오차(m)")}</th><th>{t("error at 10 s (m)", "10초의 오차(m)")}</th></tr></thead>
                 <tbody>
                     <tr><th>P (6, 0, 0)</th><td colSpan={3}>{t("unstable", "불안정")}</td></tr>
                     <tr><th>PD (6, 0, 4)</th><td>0.1%</td><td>0.000</td><td>−0.654</td></tr>

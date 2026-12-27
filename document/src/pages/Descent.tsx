@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
@@ -66,6 +67,32 @@ const Descent = () => {
                 phase에서는 반복마다 f가 적어도 일정한 양만큼 감소한다. Gradient가 충분히 작아지면 t = 1이 그대로 받아들여지고 오차는 반복마다 대략
                 제곱으로 줄어든다.
             </p>}/>
+
+            <Algorithm code={`def descent(f, x, α, β, ε):
+    repeat:
+        Δx ← −∇f(x)   or   −∇²f(x)⁻¹ ∇f(x)              # 1
+        if −∇f(x)ᵀΔx / 2 ≤ ε: return x                   # 2
+        t ← 1
+        while f(x + tΔx) > f(x) + α t ∇f(x)ᵀΔx:          # 3
+            t ← β t
+        x ← x + t Δx                                     # 4`} steps={[
+                {
+                    en: "The direction is the negative gradient or the Newton step. If the Hessian is not positive definite and the Newton step is not a descent direction, the implementation uses the negative gradient.",
+                    ko: "방향은 negative gradient 또는 Newton step이다. Hessian이 positive definite가 아니어서 Newton step이 descent direction이 아니면 구현에서는 negative gradient를 쓴다.",
+                },
+                {
+                    en: "For Newton's method the tested quantity is half the squared Newton decrement, which estimates f(x) − p*.",
+                    ko: "Newton's method에서 이 값은 Newton decrement의 제곱을 2로 나눈 값이며, f(x) − p*의 추정값이다.",
+                },
+                {
+                    en: "Backtracking shortens the step until the decrease reaches the fraction α of the linear prediction.",
+                    ko: "감소량이 선형 근사로 예측한 값의 α배에 이를 때까지 backtracking으로 step size를 줄인다.",
+                },
+                {
+                    en: "The accepted step gives the next iterate.",
+                    ko: "받아들인 step으로 다음 iterate를 계산한다.",
+                },
+            ]}/>
 
             <h2>Demo</h2>
             <DescentLab/>

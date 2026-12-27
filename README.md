@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎛️ control & optimization study
+# 📈 control & optimization study
 
 ### 🌐 [robotics-study.github.io/control_and_optimizatin_basic](https://robotics-study.github.io/control_and_optimizatin_basic/)
 

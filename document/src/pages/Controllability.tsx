@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
@@ -79,6 +80,31 @@ const Controllability = () => {
             </table>
             <T en={<p>All four systems have full rank. As the lengths approach each other, the minimum energy grows and the set of states that can be recovered shrinks.</p>}
                ko={<p>네 시스템 모두 full rank이다. 두 길이가 가까워질수록 minimum energy가 커지고, 복구할 수 있는 초기 상태의 범위는 줄어든다.</p>}/>
+
+            <Algorithm code={`def minimum_energy(A, B, x₀, T):
+    A_d, B_d ← exact discretisation of (A, B)           # 1
+    W ← 0;   x ← x₀
+    for each sampling period in [0, T]:
+        W ← A_d W A_dᵀ + B_d B_dᵀ                       # 2
+        x ← A_d x                                       # 3
+    return Δt · xᵀ W⁻¹ x                                # 4`} steps={[
+                {
+                    en: "The input is held constant during each sampling period.",
+                    ko: "입력은 sampling period 동안 일정하게 유지한다.",
+                },
+                {
+                    en: "The recursion accumulates the finite-horizon controllability Gramian.",
+                    ko: "이 recursion으로 finite-horizon controllability Gramian을 누적한다.",
+                },
+                {
+                    en: "Without input the state would reach x at time T. The input has to cancel this state.",
+                    ko: "입력이 없으면 시각 T에 상태가 x에 이른다. 입력은 이 상태를 상쇄해야 한다.",
+                },
+                {
+                    en: "The minimum energy grows without bound as W becomes singular, that is, as the two pendulum lengths become equal.",
+                    ko: "두 pendulum의 길이가 같아져 W가 singular에 가까워지면 minimum energy는 한없이 커진다.",
+                },
+            ]}/>
 
             <h2>Demo</h2>
             <TwoPolesLab/>

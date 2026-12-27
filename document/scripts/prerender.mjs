@@ -17,19 +17,33 @@ const {outputFiles} = await build({
         },
     }],
 })
-const {PAGES} = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString("base64")}`)
+const {PAGES, SECTIONS} = await import(`data:text/javascript;base64,${Buffer.from(outputFiles[0].text).toString("base64")}`)
 const template = readFileSync(join(root, "dist/index.html"), "utf8")
 const URL = "https://robotics-study.github.io/control_and_optimizatin_basic/"
 const swap = (html, pattern, value) => {
     if (!pattern.test(html)) throw new Error(`prerender: ${pattern} not found`)
     return html.replace(pattern, (_, a, b) => a + value + b)
 }
-for (const {slug, title, blurb} of PAGES) {
+const routes = [
+    ...SECTIONS.map(({id, title, desc}) => ({path: `section/${id}`, title, text: desc})),
+    ...PAGES.map(({slug, title, blurb}) => ({path: `algo/${slug}`, title, text: blurb})),
+]
+for (const {path, title, text} of routes) {
     let html = swap(template, /(<title>)[^<]*(<\/title>)/, `${title.en} · Control · Study`)
-    html = swap(html, /(<meta name="description" content=")[^"]*(")/, blurb.en)
-    html = swap(html, /(<link rel="canonical" href=")[^"]*(")/, `${URL}algo/${slug}/`)
-    mkdirSync(join(root, "dist/algo", slug), {recursive: true})
-    writeFileSync(join(root, "dist/algo", slug, "index.html"), html)
+    html = swap(html, /(<meta name="description" content=")[^"]*(")/, text.en)
+    html = swap(html, /(<link rel="canonical" href=")[^"]*(")/, `${URL}${path}/`)
+    mkdirSync(join(root, "dist", path), {recursive: true})
+    writeFileSync(join(root, "dist", path, "index.html"), html)
 }
 writeFileSync(join(root, "dist/404.html"), template)
-console.log(`prerender: ${PAGES.length} pages and 404.html`)
+
+const entry = (page) => {
+    const versions = {en: page, ko: `${page}?lang=ko`}
+    const links = Object.entries({...versions, "x-default": page}).map(([lang, href]) => `    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>\n`).join("")
+    return Object.values(versions).map((loc) => `  <url>\n    <loc>${loc}</loc>\n${links}  </url>\n`).join("")
+}
+writeFileSync(join(root, "dist/sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${["", ...routes.map(({path}) => `${path}/`)].map((path) => entry(URL + path)).join("")}</urlset>
+`)
+console.log(`prerender: ${routes.length} pages, 404.html and sitemap.xml`)

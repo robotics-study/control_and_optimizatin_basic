@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from "react"
 import {Link, useLocation, useNavigate} from "react-router-dom"
 import {useLang, useTr} from "../i18n"
-import {PageInfo, PAGES, REPO, SECTIONS} from "../registry"
+import {PAGES, REPO, SectionId, SECTIONS} from "../registry"
 import Logo from "./Logo"
 
 const HUB = "https://robotics-study.github.io/"
@@ -104,7 +104,7 @@ export const TopBar = ({onMenu}: {onMenu?: () => void}) => {
     )
 }
 
-export const SideNav = ({page, open, onLeave}: {page: PageInfo; open: boolean; onLeave: () => void}) => {
+export const SideNav = ({section, slug, open, onLeave}: {section: SectionId; slug?: string; open: boolean; onLeave: () => void}) => {
     const lang = useLang()
     const t = useTr()
     const to = useTo()
@@ -116,14 +116,15 @@ export const SideNav = ({page, open, onLeave}: {page: PageInfo; open: boolean; o
                 const pages = PAGES.filter((p) => p.section === id)
                 return (
                     // 다른 묶음의 페이지로 옮기면 그 묶음을 펼친 채로 새로 만든다.
-                    <details key={`${id} ${page.section === id}`} open={page.section === id}>
+                    <details key={`${id} ${section === id}`} open={section === id}>
                         <summary>
                             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
-                            {title[lang]}<small>{pages.length}</small>
+                            {title[lang]}<small>{pages.length}/{pages.length}</small>
                         </summary>
                         <div>
+                            <Link to={to(`/section/${id}`)} aria-current={section === id && !slug ? "page" : undefined} onClick={onLeave}>Introduction</Link>
                             {pages.map((p) => (
-                                <Link key={p.slug} to={to(`/algo/${p.slug}`)} aria-current={p === page ? "page" : undefined}
+                                <Link key={p.slug} to={to(`/algo/${p.slug}`)} aria-current={p.slug === slug ? "page" : undefined}
                                       onClick={onLeave}>{p.title[lang]}</Link>
                             ))}
                         </div>
@@ -134,7 +135,7 @@ export const SideNav = ({page, open, onLeave}: {page: PageInfo; open: boolean; o
     )
 }
 
-export const PageToc = ({page}: {page: PageInfo}) => {
+export const PageToc = ({of}: {of: string}) => {
     const lang = useLang()
     const t = useTr()
     const [heads, setHeads] = useState<string[]>([])
@@ -161,7 +162,7 @@ export const PageToc = ({page}: {page: PageInfo}) => {
             watch.disconnect()
             window.removeEventListener("scroll", follow)
         }
-    }, [page, lang])
+    }, [of, lang])
     return (
         <aside className="toc">
             {heads.length > 0 && <h4>{t("On this page", "목차")}</h4>}

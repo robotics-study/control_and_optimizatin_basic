@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
@@ -75,6 +76,39 @@ const InteriorPoint = () => {
                 gap을 얼마나 줄일 수 있는지 재고, corrector에서는 그 비율의 세제곱을 σ로 쓴다. Step size는 s와 z가 양수로 남도록 정한다. Residual도
                 gap과 함께 줄어들므로 시작점이 feasible일 필요는 없다.
             </p>}/>
+
+            <Algorithm code={`def primal_dual(P, q, G, h, A, b):
+    x, y ← 0;   z ← 1;   s ← max(h, 1)
+    repeat:
+        r ← residuals of the KKT conditions
+        if r and sᵀz are small: return x, y, z                     # 1
+        Δ_aff ← solve the linearised KKT system with σ = 0         # 2
+        t_aff ← largest step in (0, 1] that keeps s, z ≥ 0
+        σ ← ((s + t_aff Δs_aff)ᵀ(z + t_aff Δz_aff) / sᵀz)³          # 3
+        Δ ← solve again with σ and the term Δs_aff ∘ Δz_aff        # 4
+        t ← min(1, 0.99 · largest step that keeps s, z ≥ 0)        # 5
+        x, y, s, z ← x + tΔx, y + tΔy, s + tΔs, z + tΔz`} steps={[
+                {
+                    en: "The iteration ends when the residuals and the duality gap fall below the tolerance.",
+                    ko: "Residual과 duality gap이 tolerance보다 작아지면 끝낸다.",
+                },
+                {
+                    en: "The predictor is the Newton step towards the optimality conditions without centring.",
+                    ko: "Predictor는 centering 없이 optimality condition을 향하는 Newton step이다.",
+                },
+                {
+                    en: "The centring parameter is the cube of the ratio by which the predictor reduces the gap. If the predictor makes little progress, σ is close to one.",
+                    ko: "Centering parameter는 predictor가 gap을 줄이는 비율의 세제곱이다. Predictor의 감소량이 작으면 σ가 1에 가까워진다.",
+                },
+                {
+                    en: "The corrector uses the same matrix with a new right-hand side, which adds the centring and the second-order term of s ∘ z.",
+                    ko: "Corrector는 같은 행렬에 right-hand side만 바꾸어 푼다. 여기에 centering과 s ∘ z의 2차 항을 더한다.",
+                },
+                {
+                    en: "The factor 0.99 keeps the slacks and multipliers strictly positive.",
+                    ko: "계수 0.99는 slack과 multiplier를 양수로 유지한다.",
+                },
+            ]}/>
 
             <h2>Demo</h2>
             <T en={<p>The demo solves a linear program over a cube with one corner cut off, with seven inequalities.</p>}

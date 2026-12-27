@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
@@ -77,6 +78,31 @@ const Lqr = () => {
             </table>
             <T en={<p>A delay of two samples, 0.1 s, makes the loop unstable. If the delay is known, the delayed inputs can be added to the state before the LQR is computed.</p>}
                ko={<p>두 sample, 즉 0.1 s의 delay가 있으면 loop가 불안정해진다. Delay를 알고 있으면 지연된 입력을 상태에 추가하여 LQR을 계산할 수 있다.</p>}/>
+
+            <Algorithm code={`def lqr(A, B, Q, R):
+    P ← Q                                               # 1
+    repeat:
+        K ← (R + BᵀPB)⁻¹ BᵀPA                           # 2
+        P_new ← Q + AᵀP(A − BK)                         # 3
+        if P_new ≈ P: return K, P_new                   # 4
+        P ← P_new`} steps={[
+                {
+                    en: "The iteration starts from the cost of a horizon with a single state term.",
+                    ko: "상태 비용 한 항만 있는 horizon의 비용에서 시작한다.",
+                },
+                {
+                    en: "K minimises the Bellman equation for the current P.",
+                    ko: "현재 P에 대해 Bellman equation의 최소화 문제를 풀어 K를 얻는다.",
+                },
+                {
+                    en: "Substituting the minimiser gives the cost matrix of a horizon that is one step longer.",
+                    ko: "Minimizer를 대입하면 horizon이 한 step 더 긴 문제의 cost matrix가 된다.",
+                },
+                {
+                    en: "If (A, B) is stabilizable and (A, Q) is detectable, P converges to the stabilising solution of the Riccati equation. K is then computed once and used at every step.",
+                    ko: "(A, B)가 stabilizable이고 (A, Q)가 detectable이면 P는 Riccati equation의 stabilizing solution으로 수렴한다. K는 한 번만 계산하여 모든 step에서 쓴다.",
+                },
+            ]}/>
 
             <h2>Demo</h2>
             <LqrLab/>

@@ -1,7 +1,9 @@
 import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
+import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
+import {useTo} from "../ui/Shell"
 import Source from "../ui/Source"
 import StabilityLab from "../views/StabilityLab"
 import python from "../../../python/copt/control/stability.py?raw"
@@ -10,6 +12,7 @@ import typescript from "../engine/stability.ts?raw"
 
 const Stability = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
@@ -114,6 +117,31 @@ const Stability = () => {
                 하므로, 매달린 자세 근처에서는 equilibrium point뿐이다. 따라서 이 equilibrium point는 asymptotically stable이다.
             </p>}/>
 
+            <Algorithm code={`def region_of_attraction(f, π, Q):
+    A ← Jacobian of f(x, π(x)) at the equilibrium      # 1
+    P ← solution of AᵀP + PA = −Q                      # 2
+    for c in increasing levels:                        # 3
+        for x in samples of {xᵀPx = c}:
+            if 2 xᵀP f(x, π(x)) ≥ 0:                   # 4
+                return the previous level`} steps={[
+                {
+                    en: "The closed loop is linearised at the upright equilibrium, where the torque limit is not active.",
+                    ko: "Torque 제한에 걸리지 않는 upright equilibrium point에서 closed loop를 linearization한다.",
+                },
+                {
+                    en: "The Lyapunov equation is linear in the entries of P. P is positive definite if all eigenvalues of A have negative real parts.",
+                    ko: "Lyapunov equation은 P의 원소에 대해 선형이다. A의 모든 eigenvalue의 실수부가 음수이면 P는 positive definite이다.",
+                },
+                {
+                    en: "The sublevel sets of V are examined from the inside outwards.",
+                    ko: "V의 sublevel set을 안쪽에서 바깥쪽으로 조사한다.",
+                },
+                {
+                    en: "The derivative of V is evaluated along the nonlinear closed loop. The level is found by sampling, so it is an estimate and not a proof.",
+                    ko: "비선형 closed loop를 따라 V의 미분을 계산한다. Level은 sampling으로 구하므로 증명이 아니라 추정값이다.",
+                },
+            ]}/>
+
             <h2>Demo</h2>
             <StabilityLab/>
 
@@ -126,7 +154,7 @@ const Stability = () => {
                 V로 구한 각도를 비교한다.
             </p>}/>
             <table>
-                <caption>{t("Table 1. Largest starting angle at rest (kₚ = 20, k_d = 5, Q = I)", "표 1. 정지 상태에서 시작할 수 있는 최대 각도(kₚ = 20, k_d = 5, Q = I)")}</caption>
+                <caption>{t("Table 1. Largest starting angle at rest", "표 1. 정지 상태에서 시작할 수 있는 최대 각도")} (<M x="k_p = 20, k_d = 5, Q = I"/>)</caption>
                 <thead><tr><th>{t("torque limit (N·m)", "torque 제한(N·m)")}</th><th>c</th><th>{t("certified by V", "V로 계산")}</th><th>{t("necessary bound", "필요조건")}</th></tr></thead>
                 <tbody>
                     <tr><th>4</th><td>0.063</td><td>12.3°</td><td>24.1°</td></tr><tr><th>8</th><td>0.250</td><td>24.5°</td><td>54.6°</td></tr>
@@ -146,14 +174,14 @@ const Stability = () => {
                 <caption>{t("Table 2. Methods used on this site", "표 2. 이 사이트에서 쓰는 방법")}</caption>
                 <thead><tr><th>{t("system", "시스템")}</th><th>{t("method", "방법")}</th><th>{t("condition", "조건")}</th><th>{t("page", "페이지")}</th></tr></thead>
                 <tbody>
-                    <tr><th>{t("linear, continuous-time", "선형, continuous-time")}</th><td>{t("eigenvalues, Routh–Hurwitz criterion", "eigenvalue, Routh–Hurwitz criterion")}</td><td>Re λ &lt; 0</td><td><Link to="/algo/poles">Poles</Link></td></tr>
-                    <tr><th>{t("linear, discrete-time", "선형, discrete-time")}</th><td>spectral radius</td><td>ρ(A) &lt; 1</td><td><Link to="/algo/poles">Poles</Link></td></tr>
-                    <tr><th>{t("linear with time delay, or measured response", "time delay가 있는 선형 시스템, 측정한 frequency response")}</th><td>Nyquist criterion</td><td>Z = N + P = 0</td><td><Link to="/algo/margins">Stability Margins</Link></td></tr>
+                    <tr><th>{t("linear, continuous-time", "선형, continuous-time")}</th><td>{t("eigenvalues, Routh–Hurwitz criterion", "eigenvalue, Routh–Hurwitz criterion")}</td><td>Re λ &lt; 0</td><td><Link to={to("/algo/poles")}>Poles</Link></td></tr>
+                    <tr><th>{t("linear, discrete-time", "선형, discrete-time")}</th><td>spectral radius</td><td>ρ(A) &lt; 1</td><td><Link to={to("/algo/poles")}>Poles</Link></td></tr>
+                    <tr><th>{t("linear with time delay, or measured response", "time delay가 있는 선형 시스템, 측정한 frequency response")}</th><td>Nyquist criterion</td><td>Z = N + P = 0</td><td><Link to={to("/algo/margins")}>Stability Margins</Link></td></tr>
                     <tr><th>{t("nonlinear, local", "비선형, 국소")}</th><td>{t("Lyapunov's indirect method", "Lyapunov's indirect method")}</td><td>{t("Re λ < 0 for the Jacobian", "Jacobian의 Re λ < 0")}</td><td>{t("this page", "이 페이지")}</td></tr>
                     <tr><th>{t("nonlinear, region of attraction", "비선형, region of attraction")}</th><td>{t("Lyapunov's direct method, LaSalle", "Lyapunov's direct method, LaSalle")}</td><td>V &gt; 0, V̇ &lt; 0</td><td>{t("this page", "이 페이지")}</td></tr>
-                    <tr><th>{t("existence of a stabilising gain", "안정화하는 gain의 존재")}</th><td>PBH test</td><td>stabilizable</td><td><Link to="/algo/controllability">Controllability</Link></td></tr>
-                    <tr><th>MPC</th><td>{t("terminal cost and terminal set", "terminal cost, terminal set")}</td><td>{t("optimal cost decreases", "optimal cost가 감소")}</td><td><Link to="/algo/mpc">MPC</Link></td></tr>
-                    <tr><th>{t("safety instead of convergence", "수렴이 아닌 safety")}</th><td>control barrier function</td><td>ḣ ≥ −αh</td><td><Link to="/algo/cbf">CBF</Link></td></tr>
+                    <tr><th>{t("existence of a stabilising gain", "안정화하는 gain의 존재")}</th><td>PBH test</td><td>stabilizable</td><td><Link to={to("/algo/controllability")}>Controllability</Link></td></tr>
+                    <tr><th>MPC</th><td>{t("terminal cost and terminal set", "terminal cost, terminal set")}</td><td>{t("optimal cost decreases", "optimal cost가 감소")}</td><td><Link to={to("/algo/mpc")}>MPC</Link></td></tr>
+                    <tr><th>{t("safety instead of convergence", "수렴이 아닌 safety")}</th><td>control barrier function</td><td>ḣ ≥ −αh</td><td><Link to={to("/algo/cbf")}>CBF</Link></td></tr>
                 </tbody>
             </table>
 

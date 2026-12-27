@@ -1,5 +1,6 @@
 import {T, useTr} from "../i18n"
-import {Equation} from "../ui/math"
+import Algorithm from "../ui/Algorithm"
+import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
 import MarginLab from "../views/MarginLab"
@@ -61,11 +62,11 @@ const Margins = () => {
             ]}/>
             <T en={<p>
                 A delay lowers the phase by ωT and leaves the magnitude unchanged. The delay margin is the delay that uses up the phase margin. The
-                maximum sensitivity M_S is the inverse of the smallest distance between L(jω) and −1, and it bounds the other margins from
+                maximum sensitivity <M x="M_S"/> is the inverse of the smallest distance between L(jω) and −1, and it bounds the other margins from
                 below:
             </p>} ko={<p>
                 Time delay는 크기를 바꾸지 않고 phase를 ωT만큼 낮춘다. Delay margin은 phase margin이 0이 되는 delay이다. Maximum sensitivity
-                M_S는 L(jω)와 −1 사이의 최소 거리의 역수이며, 다른 margin의 하한을 준다.
+                <M x="M_S"/>는 L(jω)와 −1 사이의 최소 거리의 역수이며, 다른 margin의 하한을 준다.
             </p>}/>
             <Equation x="T_m = \frac{\varphi_m}{\omega_{gc}}, \qquad M_S = \max_\omega |S(j\omega)|, \qquad g_m \ge \frac{M_S}{M_S - 1}, \quad \varphi_m \ge 2 \arcsin \frac{1}{2 M_S}" terms={[
                 ["T_m", t("new term: delay margin", "새로 추가된 항. delay margin")], ["M_S", t("new term: maximum sensitivity", "새로 추가된 항. maximum sensitivity")],
@@ -79,12 +80,39 @@ const Margins = () => {
                 하한도 있으며, 표에 상한과 함께 적었다.
             </p>}/>
 
+            <Algorithm code={`def stability_margins(L):
+    evaluate |L(jω)| and the continuous phase φ(ω) on a grid
+    for each ω with |L(jω)| = 1:                        # 1
+        T_m ← min(T_m, (π + φ(ω)) / ω)                  # 2
+    for each ω with φ(ω) = −π − 2πk:                    # 3
+        g ← 1 / |L(jω)|
+        upper ← min(upper, g) if g > 1
+        lower ← max(lower, g) if g < 1
+    M_S ← max |1 / (1 + L(jω))| over the grid           # 4`} steps={[
+                {
+                    en: "Sign changes on a logarithmic frequency grid locate the crossings, and bisection refines them.",
+                    ko: "로그 간격의 주파수 격자에서 부호가 바뀌는 구간을 찾고 bisection으로 정밀하게 구한다.",
+                },
+                {
+                    en: "The delay margin is the smallest over all gain crossover frequencies. The phase margin is reported at the same frequency.",
+                    ko: "Delay margin은 모든 gain crossover frequency에서 구한 값 가운데 가장 작은 값이다. Phase margin은 같은 주파수에서 구한다.",
+                },
+                {
+                    en: "With a time delay the phase decreases without bound, so the curve can cross the negative real axis several times.",
+                    ko: "Time delay가 있으면 phase가 한없이 감소하므로 곡선이 negative real axis를 여러 번 지날 수 있다.",
+                },
+                {
+                    en: "The maximum sensitivity is the inverse of the smallest distance between L(jω) and −1.",
+                    ko: "Maximum sensitivity는 L(jω)와 −1 사이 거리의 최솟값의 역수이다.",
+                },
+            ]}/>
+
             <h2>Demo</h2>
             <MarginLab/>
 
             <h2>{t("Results", "결과")}</h2>
             <table>
-                <caption>{t("Table 1. Stability margins of the altitude loop (Kₚ = 6, K_d = 4). The gain range is the factor on L for which the loop stays stable.", "표 1. 고도 제어 loop의 stability margin(Kₚ = 6, K_d = 4). Gain 범위는 loop가 안정한 동안 L에 곱할 수 있는 배수이다.")}</caption>
+                <caption><T en={<>Table 1. Stability margins of the altitude loop (<M x="K_p = 6, K_d = 4"/>). The gain range is the factor on L for which the loop stays stable.</>} ko={<>표 1. 고도 제어 loop의 stability margin(<M x="K_p = 6, K_d = 4"/>). Gain 범위는 loop가 안정한 동안 L에 곱할 수 있는 배수이다.</>}/></caption>
                 <thead><tr><th>Kᵢ</th><th>T (s)</th><th>φₘ</th><th>Tₘ (s)</th><th>{t("gain range", "gain 범위")}</th><th>M<sub>S</sub></th></tr></thead>
                 <tbody>
                     <tr><th>0</th><td>0</td><td>58.4°</td><td>0.245</td><td>0 – ∞</td><td>1.18</td></tr>
@@ -97,22 +125,22 @@ const Margins = () => {
             <T en={<p>
                 The tests of the repository simulate the loop with a delay 0.02 s below and above the delay margin. The oscillation decays in the
                 first case and grows in the second. For Kᵢ = 20 the poles are in the left half-plane, but the phase margin of 11.9° and
-                M_S = 10.5 show that the loop is not robust. Åström and Murray (2021) recommend a phase margin of 30° to 60° and a stability margin 1/M_S of 0.5 to 0.8.
+                <M x="M_S"/> = 10.5 show that the loop is not robust. Åström and Murray (2021) recommend a phase margin of 30° to 60° and a stability margin <M x="1/M_S"/> of 0.5 to 0.8.
             </p>} ko={<p>
                 저장소의 테스트에서는 delay margin보다 0.02 s 작은 delay와 0.02 s 큰 delay로 loop를 시뮬레이션한다. 앞의 경우에는 진동이
-                줄어들고 뒤의 경우에는 커진다. Kᵢ = 20이면 pole은 모두 left half-plane에 있지만, phase margin이 11.9°이고 M_S가 10.5이므로
-                robustness가 부족하다. Åström and Murray(2021)는 phase margin 30°–60°, stability margin 1/M_S 0.5–0.8을 권장한다.
+                줄어들고 뒤의 경우에는 커진다. Kᵢ = 20이면 pole은 모두 left half-plane에 있지만, phase margin이 11.9°이고 <M x="M_S"/>가 10.5이므로
+                robustness가 부족하다. Åström and Murray(2021)는 phase margin 30°–60°, stability margin <M x="1/M_S"/> 0.5–0.8을 권장한다.
             </p>}/>
 
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>
                 Gain margin and phase margin each vary one quantity alone. A loop can have large values of both and still come close to −1 for a
-                simultaneous change, which M_S detects. For systems with several inputs the margins of the individual loops do not guarantee
+                simultaneous change, which <M x="M_S"/> detects. For systems with several inputs the margins of the individual loops do not guarantee
                 robustness. LQR has guaranteed margins, and an observer in the loop removes the guarantee (Doyle, 1978). Actuator saturation
                 is outside this linear analysis.
             </p>} ko={<p>
                 Gain margin과 phase margin은 각각 한 가지만 변하는 경우를 다룬다. 두 값이 모두 커도 gain과 phase가 함께 변하면 L이 −1에 가까워질 수
-                있으며, 이는 M_S로 확인한다. 입력이 여러 개인 시스템에서는 loop별 margin이 robustness를 보장하지 않는다. LQR에는 보장된 margin이
+                있으며, 이는 <M x="M_S"/>로 확인한다. 입력이 여러 개인 시스템에서는 loop별 margin이 robustness를 보장하지 않는다. LQR에는 보장된 margin이
                 있지만, observer를 함께 쓰면 이 보장이 사라진다(Doyle, 1978). Actuator saturation은 이 선형 분석으로 다룰 수 없다.
             </p>}/>
 

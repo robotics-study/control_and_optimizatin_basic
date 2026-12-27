@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
@@ -70,6 +71,39 @@ const Ilqr = () => {
                 수렴하지만 반복마다 계산이 많고 regularization도 더 필요하다. 한 반복의 계산량은 N에 비례하지만, 모든 입력에 대한 dense Newton step은 N³에
                 비례한다.
             </p>}/>
+
+            <Algorithm code={`def ilqr(f, x₀, U):
+    X ← rollout of U from x₀;   ν ← 1
+    repeat:
+        for k in N−1, …, 0:                              # 1
+            linearise f at (xₖ, uₖ) and compute kₖ, Kₖ
+        for a in 1, 0.5, 0.25, 0.1, 0.03:                # 2
+            x̂₀ ← x₀
+            for k in 0, …, N−1:
+                ûₖ ← uₖ − a kₖ − Kₖ(x̂ₖ − xₖ)
+                x̂ₖ₊₁ ← f(x̂ₖ, ûₖ)
+            if the cost decreases: break
+        if the cost decreased:
+            X, U ← X̂, Û;   ν ← ν / 5                     # 3
+        else: ν ← 10 ν                                   # 4
+    until the relative decrease is small`} steps={[
+                {
+                    en: "The backward pass is a Riccati recursion along the current trajectory, regularised by ν.",
+                    ko: "Backward pass는 현재 trajectory를 따르는 Riccati recursion이며 ν로 regularization한다.",
+                },
+                {
+                    en: "The forward pass simulates the nonlinear dynamics. The line search scales the feedforward term only.",
+                    ko: "Forward pass는 비선형 dynamics를 시뮬레이션한다. Line search는 feedforward 항의 크기만 조절한다.",
+                },
+                {
+                    en: "An accepted trajectory becomes the next linearisation point, and the regularisation decreases.",
+                    ko: "받아들인 trajectory가 다음 linearization 지점이 되며, regularization을 줄인다.",
+                },
+                {
+                    en: "If no step size lowers the cost, the regularisation increases and the backward pass is repeated.",
+                    ko: "어떤 step size로도 비용이 줄지 않으면 regularization을 늘리고 backward pass를 다시 계산한다.",
+                },
+            ]}/>
 
             <h2>Demo</h2>
             <SwingLab/>
