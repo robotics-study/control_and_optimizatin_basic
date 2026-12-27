@@ -1,6 +1,6 @@
 # control_and_optimizatin_basic
 
-Convex optimization과 제어 학습 사이트. 읽는 순서는 convex set, function, problem, duality, descent, interior point, stability, PID, LQR, MPC, CBF, iLQR이다.
+Convex optimization과 제어 학습 사이트. 읽는 순서는 convex set, function, problem, duality, descent, interior point, stability, PID, pole, stability margin, controllability, LQR, MPC, CBF, iLQR이다.
 
 - `python/copt/`: numpy 구현. 사이트에 소스로 그대로 보이므로 주석은 영어로 쓴다. 외부 solver를 쓰지 않으며, 모든 QP는 `convex/qp.py`로 푼다.
 - `document/src/engine/`: 같은 계산의 TypeScript 구현. 주석은 영어. 두 구현이 같은 숫자를 내는지 `yarn check:parity`로 확인한다. Python을 고치면 `python -m copt.export_golden`으로 `document/scripts/golden.json`을 다시 만든다.
@@ -11,7 +11,8 @@ Convex optimization과 제어 학습 사이트. 읽는 순서는 convex set, fun
 - 본문에 적는 수치와 그 원인 설명은 `python -m copt.measure`로 실제로 잰 값에 근거해야 한다. 제어기가 실패하는 조건과 불리한 결과도 적는다.
 - 모든 수식은 `Equation`의 `terms`로 기호를 전부 설명한다.
 - 본문은 교과서나 논문의 문체로 쓴다. 정의, 정식화, 분석, 데모, 비교, 한계의 순서를 따르고, 권유("~해 보자")와 비유, 과장을 쓰지 않는다. 측정값에는 측정 조건을 함께 적는다.
-- 한국어 글에서 기술 용어는 영어 그대로 쓴다. "~부터 ~까지", "한눈에" 같은 상투적인 표현, em-dash 삽입구, 세미콜론 연결을 쓰지 않는다.
+- 용어는 인용한 논문이나 교과서에 실제로 나오는 표현만 쓴다. 이름을 새로 지어내지 않으며, 정해진 용어가 없으면 문장으로 설명한다(예: "saturated LQR", "look-ahead point", "slack variable").
+- 한국어 글은 영어를 직역하지 않는다. 업계에서 영어로 쓰는 용어는 영어로 적는다(closed loop, steady-state error, equilibrium point, trajectory). "~부터 ~까지", "한눈에" 같은 상투적인 표현, em-dash 삽입구, 세미콜론 연결을 쓰지 않는다.
 - 교과서 PDF는 저작물이므로 커밋하지 않고, 문장과 그림을 옮기지 않는다.
 
 검증: `cd python && pytest --cov=copt && ruff check . && mypy copt tests`, `cd document && yarn typecheck && yarn check:parity && yarn build`. 화면은 브라우저에서 두 언어, 두 테마, 휴대폰 폭으로 확인한다.

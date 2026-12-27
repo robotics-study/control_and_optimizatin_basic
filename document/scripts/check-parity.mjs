@@ -5,7 +5,7 @@ import {fileURLToPath} from "node:url"
 import {build} from "esbuild"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
-const names = ["sets", "functions", "descent", "qp", "barrier", "forces", "duality", "stability", "pid", "mpc", "cbf", "ilqr", "scenarios"]
+const names = ["sets", "functions", "descent", "qp", "barrier", "forces", "duality", "stability", "pid", "mpc", "cbf", "ilqr", "scenarios", "poles", "margins", "controllability"]
 const {outputFiles} = await build({
     stdin: {contents: names.map((n) => `export * as ${n} from "./src/engine/${n}"`).join("\n"), resolveDir: root},
     bundle: true, format: "esm", write: false,
@@ -47,6 +47,17 @@ const ticks = e.cbf.simulate(START, GOAL, OBSTACLES, 1, 30)
 got.cbf = [ticks.filter((_, i) => i % 20 === 0).map((t) => t.state), ticks.length]
 const swings = e.ilqr.ilqr(e.scenarios.swingUp(), HANGING, Array.from({length: SWING_STEPS}, () => [0]), 12)
 got.ilqr = [swings.map((s) => s.cost), swings.at(-1).xs]
+
+const loop = {kp: 6, ki: 4, kd: 4}
+const found = e.poles.roots(e.poles.characteristic(loop))
+const ascending = (v) => v.sort((a, b) => a - b)
+got.poles = [ascending(found.map(([re]) => re)), ascending(found.map(([, im]) => Math.abs(im))), e.poles.routh(e.poles.characteristic(loop))]
+got.sampling = [e.poles.radius(e.poles.sampled(loop, 0.1)), e.poles.radius(e.poles.sampled({kp: 6, ki: 0, kd: 4}, 0.1)), e.poles.respond(loop, 0.1, 0.05, 2).filter((_, i) => i % 20 === 0)]
+const spare = e.margins.margins(loop, 0.1)
+got.margins = [spare.crossover, spare.phase, spare.delay, spare.upper, spare.lower, spare.peak]
+const two = e.controllability
+const [ta, tb] = two.twoPoles([1, 0.6])
+got["two poles"] = [two.controllability(ta, tb), two.leastEnergy(ta, tb, [0.05, 0, 0, 0], 2), two.simulate([1, 0.6], [0.1, 0], 1).xs, two.gain([1, 1])]
 
 let failed = 0
 for (const [name, want] of Object.entries(golden)) {

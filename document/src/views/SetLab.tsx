@@ -90,7 +90,7 @@ const SetLab = () => {
             ]}/>
             <p className="hint">{t(
                 "Figure 1. Orange: the point x. Red: its projection. Violet: the supporting hyperplane at the projection and its normal a. Green: a segment between two points of the set.",
-                "그림 1. 주황: 점 x. 빨강: 투영점. 보라: 투영점에서의 supporting hyperplane과 법선 a. 초록: 집합 안의 두 점을 잇는 선분.")}</p>
+                "그림 1. 주황: 점 x. 빨강: projection. 보라: projection에서의 supporting hyperplane과 normal vector a. 초록: 집합 안의 두 점을 잇는 선분.")}</p>
         </div>
     )
 }

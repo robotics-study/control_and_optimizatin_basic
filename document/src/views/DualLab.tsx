@@ -59,14 +59,14 @@ const DualLab = () => {
             </div>
             <Readout items={[
                 ...["λ₁", "λ₂", "λ₃"].map((name, i): [string, string] => [name, `${now.multipliers[i].toFixed(1)} N`]),
-                [t("largest penetration", "가장 깊은 침투"), `${(1000 * Math.max(0, ...plus(WALLS.map((n) => n.reduce((s, v, i) => s + v * now.x[i], 0)), OFFSETS, -1))).toFixed(1)} mm`],
+                [t("largest penetration depth", "최대 penetration depth"), `${(1000 * Math.max(0, ...plus(WALLS.map((n) => n.reduce((s, v, i) => s + v * now.x[i], 0)), OFFSETS, -1))).toFixed(1)} mm`],
                 [t("duality gap", "duality gap"), `${(best - now.dual).toFixed(3)} J`],
             ]}/>
             <Chart x={path.map((_, i) => i)} xLabel={t("iteration", "반복")} yLabel={t("energy (J)", "에너지(J)")} cursor={play.frame}
                    limits={[{y: best, name: "p*"}]} series={[{name: "g(λ)", slot: 1, values: path.map((p) => p.dual)}]}/>
             <p className="hint">{t(
                 "Figure 1. Orange: the target c behind the walls and the spring. Green: the minimiser x(λ) of the Lagrangian. Red: the primal optimum. The arrows are the contact forces λᵢ, coloured like the floor (gray), the ramp (blue) and the wall (violet).",
-                "그림 1. 주황: 벽 너머의 목표 c와 스프링. 초록: Lagrangian을 최소화하는 x(λ). 빨강: primal optimum. 화살표는 접촉력 λᵢ이며 색은 바닥(회색), 경사면(파랑), 벽(보라)과 같다.")}</p>
+                "그림 1. 주황: 벽 너머의 목표 c와 스프링. 초록: Lagrangian을 최소화하는 x(λ). 빨강: primal optimum. 화살표는 contact force λᵢ이며 색은 바닥(회색), 경사면(파랑), 벽(보라)과 같다.")}</p>
         </div>
     )
 }

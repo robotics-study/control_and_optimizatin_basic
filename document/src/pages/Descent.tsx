@@ -20,7 +20,7 @@ const Descent = () => {
 
             <h2>{t("Descent Methods", "Descent method")}</h2>
             <Equation x="x \leftarrow x + t \, \Delta x, \qquad \nabla f(x)^\top \Delta x < 0" terms={[
-                ["x", t("current iterate", "현재 반복점")], ["\\Delta x", t("search direction, along which f decreases at first", "탐색 방향. 처음에는 이 방향으로 f가 감소한다")],
+                ["x", t("current iterate", "현재 iterate")], ["\\Delta x", t("search direction, along which f decreases at first", "search direction. 처음에는 이 방향으로 f가 감소한다")],
                 ["t", t("step size", "step size")], ["\\nabla f(x)", t("gradient at x", "x에서의 gradient")],
             ]}/>
             <T en={<p>
@@ -32,7 +32,7 @@ const Descent = () => {
             <Equation x="f(x + t \Delta x) \;\le\; f(x) + \alpha \, t \, \nabla f(x)^\top \Delta x" terms={[
                 ["\\alpha", t("new term: required fraction of the predicted decrease, between 0 and 0.5", "새로 추가된 항. 예측 감소량 가운데 요구하는 비율. 0과 0.5 사이")],
                 ["t", t("step size, reduced by the factor β until the inequality holds", "step size. 부등식이 성립할 때까지 β배로 줄인다")],
-                ["\\Delta x", t("search direction", "탐색 방향")],
+                ["\\Delta x", t("search direction", "search direction")],
             ]}/>
 
             <h2>Gradient descent</h2>
@@ -40,11 +40,11 @@ const Descent = () => {
                 The direction is <M x="\Delta x = -\nabla f(x)"/>. If the eigenvalues of the Hessian lie between m &gt; 0 and M, the error decreases
                 by a constant factor per iteration:
             </p>} ko={<p>
-                탐색 방향은 <M x="\Delta x = -\nabla f(x)"/>이다. Hessian의 eigenvalue가 m &gt; 0과 M 사이에 있으면 오차는 반복마다 일정한 비율로
+                Search direction은 <M x="\Delta x = -\nabla f(x)"/>이다. Hessian의 eigenvalue가 m &gt; 0과 M 사이에 있으면 오차는 반복마다 일정한 비율로
                 줄어든다.
             </p>}/>
             <Equation x="f(x^{(k)}) - p^\star \;\le\; c^k \big( f(x^{(0)}) - p^\star \big), \qquad c = 1 - \min\{ 2 m \alpha, \; 2 \beta \alpha m / M \}" terms={[
-                ["x^{(k)}", t("iterate after k steps", "k번째 반복점")], ["p^\\star", t("minimum of f", "f의 최솟값")],
+                ["x^{(k)}", t("iterate after k steps", "k번째 iterate")], ["p^\\star", t("minimum of f", "f의 최솟값")],
                 ["m, M", t("bounds on the eigenvalues of the Hessian", "Hessian eigenvalue의 하한과 상한")],
                 ["\\alpha, \\beta", t("parameters of the line search", "line search의 매개변수")], ["c", t("new term: contraction factor", "새로 추가된 항. 한 반복에서 오차가 줄어드는 비율의 상한")],
             ]}/>

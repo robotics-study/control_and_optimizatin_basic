@@ -2,7 +2,7 @@ import {add, apply, eye, Matrix, multiply, plus, times, transpose, Vector, zeros
 import {Regulator} from "./lqr"
 import {Problem, Solution, solve} from "./qp"
 
-const SOFT = 300        // price per metre and per squared metre of leaving the allowed range
+const SOFT = 300        // penalty weight of the slack variables
 
 export interface Mpc {
     a: Matrix

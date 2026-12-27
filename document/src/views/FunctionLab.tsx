@@ -60,7 +60,7 @@ const FunctionLab = () => {
             <Chips value={name} onChange={(k) => setState({...state, name: k})} options={[
                 ["logSumExp", "log-sum-exp"], ["quadratic", "quadratic"], ["smoothNorm", "√(1+‖x‖²)"], ["doubleWell", t("double well (not convex)", "double well(convex 아님)")]]}/>
             <Figure view={{from: [3.4, -5.6, 5.4], target: [0, 0, 0.8]}} build={build} state={state}
-                    label={t("Graph of the function with a tangent plane and a chord", "함수의 그래프와 접평면, 현")}/>
+                    label={t("Graph of the function with a tangent plane and a chord", "함수의 그래프와 tangent plane, chord")}/>
             <div className="sliders">
                 <Slider name="x₁" value={x[0]} range={[-2, 2, 0.05]} onChange={change("x", 0)}/>
                 <Slider name="x₂" value={x[1]} range={[-2, 2, 0.05]} onChange={change("x", 1)}/>
@@ -69,13 +69,13 @@ const FunctionLab = () => {
                 <Slider name="θ" value={theta} range={[0, 1, 0.05]} onChange={(v) => setState({...state, theta: v})}/>
             </div>
             <Readout items={[
-                [t("f(y) − tangent plane", "f(y) − 접평면"), read.below.toFixed(3)],
-                [t("chord − f", "현 − f"), read.gap.toFixed(3)],
+                [t("f(y) − tangent plane", "f(y) − tangent plane"), read.below.toFixed(3)],
+                [t("chord − f", "chord − f"), read.gap.toFixed(3)],
                 [t("smallest eigenvalue of ∇²f(x)", "∇²f(x)의 최소 eigenvalue"), read.eigenvalue.toFixed(3)],
             ]}/>
             <p className="hint">{t(
                 "Figure 1. Orange: x. Green: y and the chord. Violet: the tangent plane at x and its value at y. Red: the vertical gap between chord and graph. For a convex function all three numbers are nonnegative everywhere.",
-                "그림 1. 주황: x. 초록: y와 현. 보라: x에서의 접평면과 y에서의 그 값. 빨강: 현과 그래프의 수직 간격. Convex function에서는 세 값이 어디서나 0 이상이다.")}</p>
+                "그림 1. 주황: x. 초록: y와 chord. 보라: x에서의 tangent plane과 y에서의 그 값. 빨강: chord와 그래프의 수직 간격. Convex function에서는 세 값이 어디서나 0 이상이다.")}</p>
         </div>
     )
 }

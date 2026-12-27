@@ -17,7 +17,7 @@ and drives a 3D robot demo.*
 
 | CBF safety filter | MPC와 LQR | iLQR swing-up |
 |:---:|:---:|:---:|
-| ![A Husky robot avoids obstacles with a control barrier function](docs/media/cbf.gif) | ![MPC and clipped LQR balance a cart-pole on a short track](docs/media/mpc.gif) | ![Swing-up of a cart-pole found by iLQR](docs/media/ilqr.gif) |
+| ![A Husky robot avoids obstacles with a control barrier function](docs/media/cbf.gif) | ![MPC and saturated LQR balance a cart-pole on a short track](docs/media/mpc.gif) | ![Swing-up of a cart-pole found by iLQR](docs/media/ilqr.gif) |
 
 </div>
 
@@ -26,7 +26,7 @@ and drives a 3D robot demo.*
 ## ✨ 특징
 
 - **브라우저에서 계산**: QP solver, Riccati equation, MPC, CBF filter, iLQR을 모두 직접 구현했다. 매개변수를 바꾸면 그 자리에서 문제를 다시 푼다.
-- **3D 데모**: 사족 로봇 Go2의 접촉력, Husky의 장애물 회피, cart-pole, 멀티로터를 회전, 이동, 확대하며 볼 수 있다.
+- **3D 데모**: quadruped robot Go2의 contact force, Husky의 장애물 회피, cart-pole, multirotor를 회전, 이동, 확대하며 볼 수 있다.
 - **재현 가능한 수치**: 본문의 표는 저장소의 스크립트로 다시 측정할 수 있다. 제어기가 실패하는 조건도 함께 적는다.
 - **두 언어 구현**: numpy와 TypeScript로 각각 구현했고, 두 구현이 같은 값을 내는지 CI에서 확인한다.
 
@@ -34,14 +34,17 @@ and drives a 3D robot demo.*
 
 | 분야 | 페이지 | 데모 |
 |---|---|---|
-| Convex Optimization | [Convex Sets](https://robotics-study.github.io/control_and_optimizatin_basic/algo/convex-sets/?lang=ko) | friction cone으로의 투영과 separating hyperplane |
-| | [Convex Functions](https://robotics-study.github.io/control_and_optimizatin_basic/algo/convex-functions/?lang=ko) | 그래프 위의 접평면, 현, Hessian의 eigenvalue |
-| | [LP, QP and SOCP](https://robotics-study.github.io/control_and_optimizatin_basic/algo/convex-problems/?lang=ko) | 서 있는 Go2의 접촉력 분배 |
-| | [Duality and KKT Conditions](https://robotics-study.github.io/control_and_optimizatin_basic/algo/duality/?lang=ko) | 손끝의 접촉력과 dual ascent |
+| Convex Optimization | [Convex Sets](https://robotics-study.github.io/control_and_optimizatin_basic/algo/convex-sets/?lang=ko) | friction cone으로의 projection과 separating hyperplane |
+| | [Convex Functions](https://robotics-study.github.io/control_and_optimizatin_basic/algo/convex-functions/?lang=ko) | 그래프 위의 tangent plane, chord, Hessian의 eigenvalue |
+| | [LP, QP and SOCP](https://robotics-study.github.io/control_and_optimizatin_basic/algo/convex-problems/?lang=ko) | 서 있는 Go2의 contact force |
+| | [Duality and KKT Conditions](https://robotics-study.github.io/control_and_optimizatin_basic/algo/duality/?lang=ko) | 손끝의 contact force와 dual ascent |
 | Optimization Algorithms | [Gradient Descent and Newton's Method](https://robotics-study.github.io/control_and_optimizatin_basic/algo/descent/?lang=ko) | 두 방법의 경로와 수렴 곡선 |
 | | [Interior-Point Methods](https://robotics-study.github.io/control_and_optimizatin_basic/algo/interior-point/?lang=ko) | polytope 안의 central path |
-| Feedback Control | [State Space와 Lyapunov Stability](https://robotics-study.github.io/control_and_optimizatin_basic/algo/stability/?lang=ko) | torque가 제한된 진자의 region of attraction |
-| | [PID](https://robotics-study.github.io/control_and_optimizatin_basic/algo/pid/?lang=ko) | 멀티로터의 고도 제어와 integral windup |
+| Feedback Control | [State Space와 Lyapunov Stability](https://robotics-study.github.io/control_and_optimizatin_basic/algo/stability/?lang=ko) | torque가 제한된 pendulum의 region of attraction |
+| | [PID](https://robotics-study.github.io/control_and_optimizatin_basic/algo/pid/?lang=ko) | multirotor의 고도 제어와 integral windup |
+| | [Pole과 Routh–Hurwitz Criterion](https://robotics-study.github.io/control_and_optimizatin_basic/algo/poles/?lang=ko) | s-plane 위의 pole, root locus, sampling period |
+| | [Nyquist Criterion and Stability Margins](https://robotics-study.github.io/control_and_optimizatin_basic/algo/margins/?lang=ko) | 3D Nyquist plot과 time delay |
+| | [Controllability와 Observability](https://robotics-study.github.io/control_and_optimizatin_basic/algo/controllability/?lang=ko) | 카트 하나에 세운 inverted pendulum 두 개 |
 | Optimization-Based Control | [LQR](https://robotics-study.github.io/control_and_optimizatin_basic/algo/lqr/?lang=ko) | cart-pole의 균형 |
 | | [MPC](https://robotics-study.github.io/control_and_optimizatin_basic/algo/mpc/?lang=ko) | 짧은 트랙에서 MPC와 LQR의 비교 |
 | | [CBF](https://robotics-study.github.io/control_and_optimizatin_basic/algo/cbf/?lang=ko) | Husky의 장애물 회피 |
@@ -61,7 +64,7 @@ cd python && uv venv && uv pip install -e ".[dev]" && pytest
 ```
 python/copt/
 ├── convex/         집합, 함수, QP solver, descent, barrier, duality
-├── control/        plant, 안정성, PID, LQR, MPC, CBF, iLQR
+├── control/        plant, stability 분석, PID, LQR, MPC, CBF, iLQR
 └── measure.py      본문의 표
 document/src/
 ├── engine/         같은 계산의 TypeScript 구현
@@ -74,7 +77,7 @@ document/src/
 ```bash
 cd python
 python -m copt.measure                      # 모든 표
-python -m copt.measure balancing avoidance  # 표를 골라서 측정: iterations interior feet regions altitude balancing avoidance swinging
+python -m copt.measure balancing avoidance  # 표를 골라서 측정: iterations interior feet regions altitude balancing avoidance swinging roots tolerances lengths sensors robustness
 python -m copt.export_golden && (cd ../document && yarn check:parity)
 ```
 

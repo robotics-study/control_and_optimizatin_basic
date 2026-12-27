@@ -83,7 +83,7 @@ const CbfLab = () => {
                    range={[-1, 4]} series={thin[0].margins.map((_, i) => ({name: `${t("obstacle", "장애물")} ${i + 1}`, slot: ([1, 2, 3] as const)[i], values: thin.map((s) => s.margins[i])}))}/>
             <p className="hint">{t(
                 "Figure 1. Gray arrow: the velocity wanted by the goal controller. Blue arrow: the velocity after the filter. The red discs are the sets h < 0 that the controlled point must not enter. The chart is cut at h = 4.",
-                "그림 1. 회색 화살표: 목표 제어기가 원하는 속도. 파란 화살표: filter를 지난 속도. 빨간 원판은 제어점이 들어가면 안 되는 집합 h < 0이다. 그래프는 h = 4에서 잘랐다.")}</p>
+                "그림 1. 회색 화살표: nominal controller의 속도. 파란 화살표: filter를 지난 속도. 빨간 원판은 look-ahead point가 들어가면 안 되는 집합 h < 0이다. 그래프는 h = 4에서 잘랐다.")}</p>
         </div>
     )
 }

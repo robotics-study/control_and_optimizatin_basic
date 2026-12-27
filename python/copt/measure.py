@@ -6,7 +6,17 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 
-from copt.control import cbf, ilqr, pid, scenarios, stability
+from copt.control import (
+    cbf,
+    controllability,
+    ilqr,
+    margins,
+    pid,
+    plants,
+    poles,
+    scenarios,
+    stability,
+)
 from copt.convex import descent, functions, qp
 from copt.convex.barrier import barrier
 from copt.convex.forces import stance
@@ -82,7 +92,7 @@ RATES = np.linspace(-0.9, 0.9, 7).tolist()
 
 
 def recoveries(horizon: int, track: float = 0.6) -> str:
-    """Starts at p = 0.3 m on a grid of angles and rates. A horizon of 0 is the clipped LQR."""
+    """Starts at p = 0.3 m on a grid of angles and rates. A horizon of 0 is the saturated LQR."""
     mpc = scenarios.balance(max(horizon, 1), track=track)
     far = []
     for angle in ANGLES:
@@ -91,7 +101,7 @@ def recoveries(horizon: int, track: float = 0.6) -> str:
             if len(xs) == 101 and abs(xs[-1][1]) < 0.1:
                 far.append(max(abs(x[0]) for x in xs))
     within = sum(p <= 0.61 for p in far)
-    return f"{horizon or 'clipped LQR'} | {track} | {len(far)} | {within} | {np.mean(far):.3f}"
+    return f"{horizon or 'saturated LQR'} | {track} | {len(far)} | {within} | {np.mean(far):.3f}"
 
 
 def balancing() -> None:
@@ -116,6 +126,84 @@ def avoidance() -> None:
         print(alpha, time, round(clear, 4), round(float(change), 3), quick, sep=" | ")
 
 
+LOOPS = {
+    "P": poles.Loop(6, 0, 0), "PD": poles.Loop(6, 0, 4), "PID": poles.Loop(6, 4, 4),
+    "PID, Ki 20": poles.Loop(6, 20, 4), "PID, Ki 24": poles.Loop(6, 24, 4),
+}
+
+
+def roots() -> None:
+    print("loop | Routh column | sign changes | roots | largest stable sampling period s")
+    for name, k in LOOPS.items():
+        c = poles.characteristic(k)
+        column = poles.routh(c)
+        steps = np.arange(1, 201) * 0.005
+        bad = (float(t) for t in steps if poles.radius(poles.sampled(k, float(t))) >= 1)
+        print(
+            name, np.round(column, 3), poles.sign_changes(column), np.roots(c).round(2),
+            round(next(bad) - 0.005, 3), sep=" | ",
+        )
+
+
+def tolerances() -> None:
+    print("loop | delay s | crossover rad/s | phase deg | delay margin s | gain range | peak")
+    for name in ("PD", "PID", "PID, Ki 20"):
+        for delay in (0.0, 0.05, 0.1):
+            m = margins.margins(LOOPS[name], delay)
+            if m.delay <= 0:
+                print(name, delay, "unstable", sep=" | ")
+                continue
+            print(
+                name, delay, round(m.crossover, 2), round(float(np.degrees(m.phase)), 1),
+                round(m.delay, 3), f"{m.lower:.2f} to {m.upper:.2f}", round(m.peak, 2), sep=" | ",
+            )
+
+
+def lengths() -> None:
+    print("second length m | energy for 0.05 rad in 2 s | peak |a| m/s2 | largest theta1 rad")
+    for second in (0.5, 0.8, 0.9, 0.95):
+        pair = (1.0, second)
+        energy = controllability.least_energy(
+            *controllability.two_poles(pair), np.array([0.05, 0, 0, 0]), 2.0
+        )
+        us = controllability.simulate(pair, (0.01, 0.0), 8.0)[1]
+        good = [
+            a for a in np.arange(1, 61) * 0.005
+            if len(controllability.simulate(pair, (float(a), 0.0), 8.0)[1]) == 400
+        ]
+        print(second, round(energy, 1), round(max(map(abs, us)), 2), round(max(good), 3), sep=" | ")
+
+
+def sensors() -> None:
+    print("measured states of the cart-pole | rank of the observability matrix (of 4)")
+    a, _ = plants.jacobians(plants.cartpole, np.zeros(4), np.zeros(1))
+    rows = {"p": [0], "theta": [1], "v": [2], "omega": [3], "theta, v": [1, 2]}
+    for name, rows_used in rows.items():
+        o = controllability.observability(a, np.eye(4)[rows_used])
+        print(name, np.linalg.matrix_rank(o), sep=" | ")
+
+
+def robustness() -> None:
+    mpc = scenarios.balance(5)
+    a, b, k, p = mpc.a, mpc.b, mpc.terminal.K, mpc.terminal.P
+    good = [g for g in np.arange(1, 1001) / 100 if poles.radius(a - g * b @ k) < 1]
+    print("LQR gain factor", good[0], "to", good[-1])
+    print("samples of delay | spectral radius")
+    for late in range(4):
+        # The state is extended by the inputs that are still on their way.
+        closed = np.zeros((4 + late, 4 + late))
+        closed[:4, :4] = a if late else a - b @ k
+        if late:
+            closed[:4, 4:5] = b
+            closed[4:-1, 5:] = np.eye(late - 1)
+            closed[-1, :4] = -k
+        print(late, round(poles.radius(closed), 3), sep=" | ")
+    inverse = np.linalg.inv(p)
+    c = min(mpc.force**2 / float((k @ inverse @ k.T)[0, 0]), mpc.track**2 / inverse[0, 0])
+    angle = np.degrees(np.sqrt(c / p[1, 1]))
+    print("terminal set x'Px <=", round(c, 3), "angle at rest (deg)", round(float(angle), 2))
+
+
 def swinging() -> None:
     task = scenarios.swing_up()
     plans = ilqr.ilqr(task, scenarios.HANGING, [np.zeros(1)] * scenarios.SWING_STEPS)
@@ -126,6 +214,7 @@ def swinging() -> None:
 
 TABLES: tuple[Callable[[], None], ...] = (
     iterations, interior, feet, regions, altitude, balancing, avoidance, swinging,
+    roots, tolerances, lengths, sensors, robustness,
 )
 
 

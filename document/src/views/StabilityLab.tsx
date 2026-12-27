@@ -12,7 +12,7 @@ import {usePlayback} from "../ui/usePlayback"
 const DT = 0.02
 const [ANGLE, RATE] = [1.6, 6]          // 그래프가 덮는 각도(rad)와 각속도(rad/s)
 const WIDE = [1.6, 1.6]
-const PENDULUM = 2.9                    // 진자를 세우는 x 자리
+const PENDULUM = 2.9                    // pendulum을 세우는 x 자리
 
 interface State {
     p: Matrix
@@ -64,7 +64,7 @@ const StabilityLab = () => {
     return (
         <div className="lab">
             <Figure view={{from: [2.8, -6.4, 3.8], target: [0.7, 0, 0.6]}} build={build} state={state}
-                    label={t("Lyapunov function over the phase plane and the pendulum", "위상 평면 위의 Lyapunov function과 진자")}/>
+                    label={t("Lyapunov function over the phase plane and the pendulum", "phase plane 위의 Lyapunov function과 pendulum")}/>
             <Player play={play} unit={`${(play.frame * DT).toFixed(2)} s`}/>
             <div className="sliders">
                 <Slider name="kₚ" value={k.kp} range={[0, 40, 1]} onChange={(kp) => setK({...k, kp})}/>
@@ -75,14 +75,14 @@ const StabilityLab = () => {
             </div>
             <Readout items={[
                 ["eigenvalue", values.map(([re, im]) => `${re.toFixed(2)}${im ? ` ${im > 0 ? "+" : "−"} ${Math.abs(im).toFixed(2)}i` : ""}`).join(", ")],
-                [t("certified level c", "보장된 level c"), stable ? level.toFixed(3) : t("unstable linearisation", "선형화가 불안정")],
+                [t("level c", "level c"), stable ? level.toFixed(3) : t("unstable linearisation", "linearization이 불안정")],
                 ["V(x)", energy(p, x).toFixed(3)], ["dV/dt", decrease(p, k, x).toFixed(3)], ["u", `${torque(k, x)[0].toFixed(1)} N·m`],
             ]}/>
             <Chart x={path.map((_, i) => i * DT)} xLabel={t("time (s)", "시간(s)")} yLabel="V(x(t))" cursor={play.frame} range={[0, 1.2 * Math.max(energy(p, start), level, 0.01)]}
                    limits={level > 0 ? [{y: level, name: "c"}] : []} series={[{name: "V", slot: 2, values: path.map((s) => energy(p, s))}]}/>
             <p className="hint">{t(
                 "Figure 1. The surface is V(x) = xᵀPx over the phase plane, and the orange curve is the trajectory on it. The green ring bounds the largest sublevel set in which V decreases for the torque-limited nonlinear pendulum. A start outside the ring may still converge.",
-                "그림 1. 곡면은 위상 평면 위의 V(x) = xᵀPx이고 주황 곡선은 그 위의 궤적이다. 초록 고리는 torque가 제한된 비선형 진자에서 V가 감소하는 가장 큰 sublevel set의 경계이다. 고리 밖에서 시작해도 수렴할 수 있다.")}</p>
+                "그림 1. 곡면은 phase plane 위의 V(x) = xᵀPx이고 주황 곡선은 그 위의 trajectory이다. 초록 고리는 torque가 제한된 비선형 pendulum에서 V가 감소하는 가장 큰 sublevel set의 경계이다. 고리 밖에서 시작해도 수렴할 수 있다.")}</p>
         </div>
     )
 }

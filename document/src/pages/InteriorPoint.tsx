@@ -17,16 +17,16 @@ const InteriorPoint = () => {
                 the contact force, MPC and CBF pages.
             </p>} ko={<p>
                 Interior-point method는 부등식 제약이 있는 문제를 Newton step의 연속으로 바꾼다. 이 페이지에서는 barrier method(Boyd와
-                Vandenberghe, 2004, 11장)와 quadratic program을 위한 primal-dual method를 유도한다. 후자가 접촉력, MPC, CBF 페이지에서 쓰는
+                Vandenberghe, 2004, 11장)와 quadratic program을 위한 primal-dual method를 유도한다. 후자가 contact force, MPC, CBF 페이지에서 쓰는
                 solver이다.
             </p>}/>
 
             <h2>Logarithmic barrier</h2>
             <T en={<p>The constraints are moved into the objective through a function that grows without bound at the boundary:</p>}
-               ko={<p>경계에서 무한히 커지는 함수를 써서 제약을 목적 함수로 옮긴다.</p>}/>
+               ko={<p>경계에서 무한히 커지는 barrier function을 써서 제약을 objective function으로 옮긴다.</p>}/>
             <Equation x="x^\star(t) = \operatorname*{arg\,min}_x \; t f_0(x) - \sum_{i=1}^{m} \log(-f_i(x))" terms={[
-                ["f_0", t("convex objective", "convex 목적 함수")], ["f_i", t("constraint functions, negative inside", "제약 함수. 안쪽에서 음수")],
-                ["m", t("number of inequalities", "부등식의 수")], ["t", t("new term: weight of the objective against the barrier", "새로 추가된 항. barrier에 대한 목적 함수의 가중치")],
+                ["f_0", t("convex objective", "convex objective function")], ["f_i", t("constraint functions, negative inside", "제약 함수. 안쪽에서 음수")],
+                ["m", t("number of inequalities", "부등식의 수")], ["t", t("new term: weight of the objective against the barrier", "새로 추가된 항. barrier에 대한 objective function의 가중치")],
                 ["x^\\star(t)", t("new term: central point. The central path is the curve of these points for t > 0", "새로 추가된 항. central point. t > 0에 대한 이 점들의 곡선이 central path이다")],
             ]}/>
             <T en={<p>
@@ -37,7 +37,7 @@ const InteriorPoint = () => {
                 feasible이며, dual function에 대입하면 gap의 상한이 보장된다.
             </p>}/>
             <Equation x="f_0(x^\star(t)) - p^\star \;\le\; \frac{m}{t}" terms={[
-                ["p^\\star", t("optimal value", "최적값")], ["m / t", t("duality gap at the central point", "central point에서의 duality gap")],
+                ["p^\\star", t("optimal value", "optimal value")], ["m / t", t("duality gap at the central point", "central point에서의 duality gap")],
             ]}/>
             <T en={<p>
                 The barrier method increases t by a factor μ and re-centres with Newton's method from the previous point. The number of centring
@@ -47,7 +47,7 @@ const InteriorPoint = () => {
                 다음과 같다.
             </p>}/>
             <Equation x="\left\lceil \frac{\log\big(m / (\epsilon t^{(0)})\big)}{\log \mu} \right\rceil" terms={[
-                ["\\epsilon", t("required gap", "요구하는 gap")], ["t^{(0)}", t("initial value of t", "t의 초깃값")], ["\\mu", t("new term: growth factor of t", "새로 추가된 항. t의 증가 비율")],
+                ["\\epsilon", t("required gap", "요구하는 gap")], ["t^{(0)}", t("initial value of t", "t의 initial value")], ["\\mu", t("new term: growth factor of t", "새로 추가된 항. t의 증가 비율")],
                 ["m", t("number of inequalities", "부등식의 수")],
             ]}/>
 

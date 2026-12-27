@@ -23,19 +23,19 @@ const ConvexFunctions = () => {
                ko={<p>정의역이 convex이고 그래프가 어떤 현보다도 위로 올라가지 않으면 convex function이다.</p>}/>
             <Equation x="f(\theta x + (1 - \theta) y) \;\le\; \theta f(x) + (1 - \theta) f(y), \qquad 0 \le \theta \le 1" terms={[
                 ["f", t("real-valued function", "실수 값을 갖는 함수")], ["x, y", t("two points of the domain", "정의역의 두 점")],
-                ["\\theta", t("position on the chord", "현 위의 위치")],
+                ["\\theta", t("position on the chord", "chord 위의 위치")],
             ]}/>
             <T en={<p>
                 Equivalently, the epigraph <M x="\{(x, s) : f(x) \le s\}"/> is a convex set. The results of the previous page therefore apply, and
                 the supporting hyperplane of the epigraph is the tangent plane of f.
             </p>} ko={<p>
                 이는 epigraph <M x="\{(x, s) : f(x) \le s\}"/>가 convex set이라는 것과 같다. 따라서 앞 페이지의 결과를 쓸 수 있으며, epigraph의
-                supporting hyperplane은 f의 접평면이다.
+                supporting hyperplane은 f의 tangent plane이다.
             </p>}/>
 
             <h2>{t("First-Order Condition", "1차 조건")}</h2>
             <T en={<p>A differentiable f is convex if and only if every tangent plane lies below the graph:</p>}
-               ko={<p>미분 가능한 f가 convex일 필요충분조건은 모든 접평면이 그래프 아래에 놓이는 것이다.</p>}/>
+               ko={<p>미분 가능한 f가 convex일 필요충분조건은 모든 tangent plane이 그래프 아래에 놓이는 것이다.</p>}/>
             <Equation x="f(y) \;\ge\; f(x) + \nabla f(x)^\top (y - x) \qquad \forall x, y" terms={[
                 ["\\nabla f(x)", t("new term: gradient at x", "새로 추가된 항. x에서의 gradient")], ["x", t("point of tangency", "접점")], ["y", t("any other point", "다른 임의의 점")],
             ]}/>
@@ -43,7 +43,7 @@ const ConvexFunctions = () => {
                 Local information, the gradient at one point, thus yields a bound that holds globally. Setting ∇f(x) = 0 gives f(y) ≥ f(x) for all
                 y, so a stationary point of a convex function is a global minimiser.
             </p>} ko={<p>
-                한 점의 gradient라는 국소적인 정보에서 전역적인 하한이 나온다. ∇f(x) = 0을 대입하면 모든 y에서 f(y) ≥ f(x)이므로, convex
+                한 점의 gradient라는 local information에서 global underestimator를 얻는다. ∇f(x) = 0을 대입하면 모든 y에서 f(y) ≥ f(x)이므로, convex
                 function의 stationary point는 global minimiser이다.
             </p>}/>
 
@@ -60,7 +60,7 @@ const ConvexFunctions = () => {
                 softmax weights, which is positive semidefinite by construction:
             </p>} ko={<p>
                 Quadratic function <M x="\tfrac12 x^\top P x + q^\top x"/>의 Hessian은 P이므로 eigenvalue 계산 한 번으로 판별한다. Demo에 나오는
-                log-sum-exp는 여러 평면의 최댓값을 매끄럽게 만든 함수이다. 그 Hessian은 softmax 가중치에 대한 평면 법선의 covariance이므로 항상
+                log-sum-exp는 여러 평면의 최댓값을 매끄럽게 만든 함수이다. 그 Hessian은 softmax 가중치에 대한 평면 normal vector의 covariance이므로 항상
                 positive semidefinite이다.
             </p>}/>
             <Equation x="f(x) = \log \sum_i e^{a_i^\top x + b_i}, \qquad \nabla^2 f(x) = \sum_i w_i a_i a_i^\top - \Big(\sum_i w_i a_i\Big)\Big(\sum_i w_i a_i\Big)^{\!\top}" terms={[
@@ -84,10 +84,9 @@ const ConvexFunctions = () => {
             <FunctionLab/>
             <T en={<p>
                 For the double well, choose x near zero. The Hessian then has a negative eigenvalue, the tangent plane cuts through the graph and the
-                chord between the wells runs below the hump.
+                chord between the two minima lies below the graph.
             </p>} ko={<p>
-                Double well에서 x를 0 근처에 두면 Hessian에 음의 eigenvalue가 생기고, 접평면이 그래프를 가로지르며, 두 우물을 잇는 현이 가운데
-                언덕보다 아래로 지나간다.
+                Double well에서 x를 0 근처에 두면 Hessian에 음의 eigenvalue가 생기고, tangent plane이 그래프를 가로지르며, 두 minimum을 잇는 chord가 그 사이의 그래프보다 아래에 놓인다.
             </p>}/>
 
             <h2>{t("Limitations", "한계")}</h2>
@@ -97,7 +96,7 @@ const ConvexFunctions = () => {
                 condition number.
             </p>} ko={<p>
                 Convexity는 minimiser의 존재를 보장하지 않는다. <M x="e^{x}"/>는 convex이지만 minimiser가 없다. 빠른 수렴을 보장하지도 않는다.
-                곡률이 0에 가까워지거나 방향에 따라 크게 다를 수 있기 때문이다. Descent 페이지에서 이를 condition number로 정량화한다.
+                Curvature가 0에 가까워지거나 방향에 따라 크게 다를 수 있기 때문이다. Descent 페이지에서 이를 condition number로 정량화한다.
             </p>}/>
 
             <h2>Implementation</h2>

@@ -8,7 +8,7 @@ from copt.control.lqr import Regulator
 from copt.convex.qp import Problem, Solution, solve
 from copt.types import Array
 
-SOFT = 300.0  # price per metre and per squared metre of leaving the allowed range
+SOFT = 300.0  # penalty weight of the slack variables
 
 
 @dataclass(frozen=True)
@@ -43,7 +43,7 @@ class Mpc:
         cost, slope = SOFT * np.eye(2 * big), np.full(2 * big, SOFT)
         cost[:big, :big] = forced.T @ weight @ forced + self.r[0, 0] * np.eye(big)
         slope[:big] = forced.T @ weight @ free @ x
-        # A single slack for the whole horizon would price only the largest violation. A cart
+        # A single slack for the whole horizon would penalise only the largest violation. A cart
         # outside the range must first move outwards to lean back, so it would never return.
         first, eye, none = forced[::n], np.eye(big), np.zeros((big, big))
         drift = free[::n] @ x

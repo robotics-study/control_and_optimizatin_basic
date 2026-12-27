@@ -56,7 +56,7 @@ const MpcLab = () => {
     return (
         <div className="lab">
             <Figure view={{from: [1.7, -4.4, 2.3], target: [0, 0, 0.35]}} build={build} state={state}
-                    label={t("Two cart-poles, one with MPC and one with clipped LQR", "MPC와 잘라 낸 LQR로 움직이는 두 cart-pole")}/>
+                    label={t("Two cart-poles, one with MPC and one with saturated LQR", "MPC와 saturated LQR로 움직이는 두 cart-pole")}/>
             <Player play={play} unit={`${(play.frame * BALANCE_DT).toFixed(2)} s`}/>
             <div className="sliders">
                 <Slider name={t("horizon N", "horizon N")} value={horizon} range={[3, 30, 1]} onChange={setHorizon}/>
@@ -65,7 +65,7 @@ const MpcLab = () => {
                 <Slider name={t("start p₀", "시작 p₀")} unit="m" value={start[0]} range={[-0.4, 0.4, 0.05]} onChange={(v) => setStart([v, start[1], 0, 0])}/>
                 <Slider name={t("start θ₀", "시작 θ₀")} unit="rad" value={start[1]} range={[-0.4, 0.4, 0.02]} onChange={(v) => setStart([start[0], v, 0, 0])}/>
             </div>
-            <Readout items={[[t("largest |p|, MPC", "최대 |p|, MPC"), far(mpc)], [t("largest |p|, clipped LQR", "최대 |p|, 잘라 낸 LQR"), far(lqr)]]}/>
+            <Readout items={[[t("largest |p|, MPC", "최대 |p|, MPC"), far(mpc)], [t("largest |p|, saturated LQR", "최대 |p|, saturated LQR"), far(lqr)]]}/>
             <div className="charts">
                 <Chart compact x={time} xLabel={t("time (s)", "시간(s)")} yLabel="p (m)" cursor={play.frame} range={[-1.6 * track, 1.6 * track]}
                        limits={[{y: track, name: "p_max"}, {y: -track, name: "−p_max"}]} series={[
@@ -74,8 +74,8 @@ const MpcLab = () => {
                        series={[{name: "MPC", slot: 1, values: over(mpc, (m) => m.u)}, {name: "LQR", slot: 2, values: over(lqr, (m) => m.u)}]}/>
             </div>
             <p className="hint">{t(
-                "Figure 1. Front, blue: MPC with the predicted path of the pole tip in green. Back, orange: LQR whose force is clipped at the limit. The red walls mark the track limit, which only MPC knows. A solver step runs in the browser for every 0.05 s of motion.",
-                "그림 1. 앞쪽 파랑: MPC. 예측한 막대 끝의 경로를 초록으로 표시한다. 뒤쪽 주황: 힘을 제한값에서 잘라 낸 LQR. 빨간 벽은 트랙 제한이며 MPC만 이를 안다. 움직임 0.05초마다 브라우저에서 QP를 한 번 푼다.")}</p>
+                "Figure 1. Front, blue: MPC with the predicted path of the pole tip in green. Back, orange: saturated LQR. The red walls mark the track limit, which is a constraint of the MPC only. A solver step runs in the browser for every 0.05 s of motion.",
+                "그림 1. 앞쪽 파랑: MPC. 예측한 막대 끝의 경로를 초록으로 표시한다. 뒤쪽 주황: saturated LQR. 빨간 벽은 트랙 제한이며 MPC의 제약에만 들어 있다. 움직임 0.05초마다 브라우저에서 QP를 한 번 푼다.")}</p>
         </div>
     )
 }

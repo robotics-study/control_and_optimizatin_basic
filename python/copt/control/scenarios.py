@@ -35,7 +35,7 @@ def swing_up() -> Task:
 
 
 def run(mpc: Mpc, x: Array, steps: int, planned: bool) -> tuple[list[Array], list[float]]:
-    """Closed loop on the nonlinear cart-pole, with MPC or with the clipped LQR."""
+    """Closed loop on the nonlinear cart-pole, with MPC or with the saturated LQR."""
     xs, us = [x], []
     for _ in range(steps):
         u = mpc.plan(xs[-1])[0].x[0] if planned else float(-(mpc.terminal.K @ xs[-1])[0])

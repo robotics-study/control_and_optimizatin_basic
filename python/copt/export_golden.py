@@ -5,7 +5,16 @@ from pathlib import Path
 
 import numpy as np
 
-from copt.control import cbf, ilqr, pid, scenarios, stability
+from copt.control import (
+    cbf,
+    controllability,
+    ilqr,
+    margins,
+    pid,
+    poles,
+    scenarios,
+    stability,
+)
 from copt.convex import barrier, descent, duality, forces, functions, qp, sets
 from copt.measure import polytope
 from copt.types import Array
@@ -56,7 +65,22 @@ def control() -> Values:
         scenarios.swing_up(), scenarios.HANGING, [np.zeros(1)] * scenarios.SWING_STEPS, 12
     )
     flight = pid.simulate(pid.Gains(6, 4, 4), 3, 0.4, 5, 10)
+    loop = poles.Loop(6, 4, 4)
+    found = np.roots(poles.characteristic(loop))
+    spare = margins.margins(loop, 0.1)
+    a, b = controllability.two_poles((1.0, 0.6))
     return {
+        "poles": flat(np.sort(found.real), np.sort(np.abs(found.imag)),
+                      poles.routh(poles.characteristic(loop))),
+        "sampling": flat(poles.radius(poles.sampled(loop, 0.1)),
+                         poles.radius(poles.sampled(poles.Loop(6, 0, 4), 0.1)),
+                         poles.respond(loop, 0.1, 0.05, 2)[::20]),
+        "margins": flat(spare.crossover, spare.phase, spare.delay, spare.upper, spare.lower,
+                        spare.peak),
+        "two poles": flat(controllability.controllability(a, b),
+                          controllability.least_energy(a, b, np.array([0.05, 0, 0, 0]), 2),
+                          controllability.simulate((1.0, 0.6), (0.1, 0.0), 1)[0],
+                          controllability.gain((1.0, 1.0))),
         "lyapunov": flat(p, stability.region(p, k)),
         "pendulum": flat(stability.simulate(k, np.array([0.3, 0.0]), 0.02, 50)),
         "pid": flat([s.z for s in flight[::50]], [s.thrust for s in flight[::50]]),

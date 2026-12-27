@@ -22,7 +22,7 @@ const Lqr = () => {
             <h2>{t("Formulation", "정식화")}</h2>
             <Equation x="\min_{u_0, u_1, \dots} \; \sum_{k=0}^{\infty} \big( x_k^\top Q x_k + u_k^\top R u_k \big) \quad \text{s.t.} \quad x_{k+1} = A x_k + B u_k" terms={[
                 ["x_k", t("state at step k: cart position, pole angle and their rates", "step k의 상태. 카트의 위치, 막대의 각도와 각각의 속도")], ["u_k", t("force on the cart", "카트에 가하는 힘")],
-                ["A, B", t("dynamics linearised at the upright state, exactly discretised with 0.05 s", "선 자세에서 선형화하고 0.05초로 정확히 이산화한 dynamics")],
+                ["A, B", t("dynamics linearised at the upright state, exactly discretised with 0.05 s", "upright position에서 선형화하고 0.05초로 정확히 이산화한 dynamics")],
                 ["Q", t("positive semidefinite state cost", "positive semidefinite인 상태 비용")], ["R", t("positive definite input cost", "positive definite인 입력 비용")],
             ]}/>
 
@@ -56,9 +56,27 @@ const Lqr = () => {
                 V decreases along the closed loop by <M x="x^\top (Q + K^\top R K) x"/> per step, so P is also a Lyapunov matrix. Only the ratio of Q
                 to R matters. Scaling both by the same factor changes P but not K. A small R permits large forces and gives a fast response.
             </p>} ko={<p>
-                폐루프에서 V는 step마다 <M x="x^\top (Q + K^\top R K) x"/>만큼 감소하므로 P는 Lyapunov 행렬이기도 하다. 결과는 Q와 R의 비율에만
+                Closed loop에서 V는 step마다 <M x="x^\top (Q + K^\top R K) x"/>만큼 감소하므로 P는 Lyapunov 행렬이기도 하다. 결과는 Q와 R의 비율에만
                 의존한다. 둘을 같은 배수로 키우면 P는 변하지만 K는 변하지 않는다. R이 작으면 큰 힘을 허용하여 응답이 빨라진다.
             </p>}/>
+
+            <h2>{t("Robustness", "Robustness")}</h2>
+            <T en={<p>
+                For a single input, the continuous-time LQR has a phase margin of at least 60° and stays stable if the loop gain is multiplied by
+                any factor above 1/2 (Safonov and Athans, 1977). These guarantees do not carry over to the discrete-time LQR. Table 1 lists the
+                spectral radius of the linearised cart-pole for the gain K of this page. The loop is stable for gain factors between 0.48 and 3.68, tested in steps of 0.01.
+            </p>} ko={<p>
+                입력이 하나인 continuous-time LQR은 phase margin이 60° 이상이며, loop gain에 1/2보다 큰 어떤 배수를 곱해도 안정하다(Safonov and
+                Athans, 1977). 이 보장은 discrete-time LQR에는 그대로 적용되지 않는다. 표 1은 이 페이지의 gain K를 쓴 선형화 모델의 spectral
+                radius이다. Gain에 곱하는 배수를 0.01 간격으로 바꾸면 0.48–3.68에서 안정하다.
+            </p>}/>
+            <table>
+                <caption>{t("Table 1. Input delay in sampling periods of 0.05 s", "표 1. Sampling period 0.05 s를 단위로 한 input delay")}</caption>
+                <thead><tr><th>{t("delay (samples)", "delay (sample)")}</th><th>0</th><th>1</th><th>2</th><th>3</th></tr></thead>
+                <tbody><tr><th>{t("spectral radius", "spectral radius")}</th><td>0.942</td><td>0.946</td><td>1.080</td><td>1.162</td></tr></tbody>
+            </table>
+            <T en={<p>A delay of two samples, 0.1 s, makes the loop unstable. If the delay is known, the delayed inputs can be added to the state before the LQR is computed.</p>}
+               ko={<p>두 sample, 즉 0.1 s의 delay가 있으면 loop가 불안정해진다. Delay를 알고 있으면 지연된 입력을 상태에 추가하여 LQR을 계산할 수 있다.</p>}/>
 
             <h2>Demo</h2>
             <LqrLab/>
@@ -72,17 +90,15 @@ const Lqr = () => {
 
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>
-                Optimality holds for the linear model and without constraints. Far from the upright state the linearisation is wrong, and clipping the
-                force to a limit removes both optimality and the stability guarantee. MPC treats limits explicitly, and iLQR treats the nonlinear
+                Optimality holds for the linear model and without constraints. Far from the upright state the linearisation is wrong, and input saturation removes both optimality and the stability guarantee. MPC treats limits explicitly, and iLQR treats the nonlinear
                 dynamics.
             </p>} ko={<p>
-                최적성은 선형 모델에서 제약이 없을 때만 성립한다. 선 자세에서 멀어지면 선형화가 맞지 않으며, 힘을 제한값에서 자르면 최적성과 안정성
-                보장이 모두 사라진다. MPC는 제한을 직접 다루고, iLQR은 비선형 dynamics를 다룬다.
+                Optimality는 선형 모델에서 제약이 없을 때만 성립한다. Upright position에서 멀어지면 linearization이 맞지 않으며, 입력에 saturation이 있으면 optimality와 안정성이 모두 보장되지 않는다. MPC는 제한을 직접 다루고, iLQR은 비선형 dynamics를 다룬다.
             </p>}/>
 
             <h2>Implementation</h2>
             <Source files={[{path: "python/copt/control/lqr.py", code: python}, {path: "document/src/engine/lqr.ts", code: typescript}]}/>
-            <References works={["kalman", "murray"]}/>
+            <References works={["kalman", "safonov", "murray"]}/>
         </>
     )
 }

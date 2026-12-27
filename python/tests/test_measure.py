@@ -16,7 +16,7 @@ def test_balancing_reports_every_horizon(
 ) -> None:
     monkeypatch.setattr(measure, "ANGLES", [0.0])
     monkeypatch.setattr(measure, "RATES", [0.0])
-    assert measure.recoveries(0).startswith("clipped LQR | 0.6 | 1 | 1")
+    assert measure.recoveries(0).startswith("saturated LQR | 0.6 | 1 | 1")
     assert measure.recoveries(5).startswith("5 | 0.6 | 1 | 1")
     measure.balancing()
     assert len(capsys.readouterr().out.splitlines()) == 10

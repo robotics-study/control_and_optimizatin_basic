@@ -5,7 +5,8 @@ import {useTr} from "../i18n"
 import Chart from "../ui/Chart"
 import {Chips, Player, Readout, Slider, Toggle} from "../ui/controls"
 import Figure from "../ui/Figure"
-import {Arrow, block, dot, floor, INK, pillar, rod} from "../ui/solid"
+import {multirotor, ruler} from "../ui/multirotor"
+import {Arrow, block, floor, INK, rod} from "../ui/solid"
 import {usePlayback} from "../ui/usePlayback"
 
 const [HEIGHT, DROP, SECONDS, DT] = [3, 5, 10, 0.01]
@@ -16,19 +17,14 @@ interface State {
 }
 
 const build = (world: THREE.Group) => {
-    const drone = new THREE.Group()
-    drone.add(block([0.42, 0.28, 0.13], INK.steel), dot([0.2, 0, 0], 0.045, INK.orange))
-    for (const [x, y] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-        drone.add(rod([0, 0, 0], [0.42 * x, 0.42 * y, 0.04], 0.025, INK.gray), pillar([0.42 * x, 0.42 * y, 0.02], 0.04, 0.09, INK.steel), pillar([0.42 * x, 0.42 * y, 0.11], 0.25, 0.012, INK.blue, 0.45))
-    }
+    const drone = multirotor()
     const load = new THREE.Group()
     load.add(rod([0, 0, -0.06], [0, 0, -0.4], 0.008, INK.gray), block([0.24, 0.24, 0.2], INK.orange, [0, 0, -0.5]))
     drone.add(load)
     const thrust = new Arrow(0.03, INK.red)
     const target = new THREE.Mesh(new THREE.TorusGeometry(0.95, 0.018, 12, 64), new THREE.MeshBasicMaterial({color: INK.aqua}))
     target.position.z = HEIGHT
-    world.add(floor(2.4, 0.6, -0.65), drone, thrust.group, target, rod([-1.3, 0, -0.65], [-1.3, 0, 5], 0.015, INK.gray))
-    for (let z = 0; z <= 5; z++) world.add(rod([-1.38, 0, z], [-1.22, 0, z], 0.012, INK.gray))
+    world.add(floor(2.4, 0.6, -0.65), drone, thrust.group, target, ruler(-1.3, -0.65, 5))
     return {
         show: ({sample: {z, thrust: force}, loaded}: State) => {
             drone.position.z = z
@@ -59,13 +55,13 @@ const PidLab = () => {
                 setGains({...gains, kp, ki, kd})
             }}/>
             <Figure view={{from: [4.6, -9, 4.2], target: [0, 0, 2.1]}} build={build} state={state}
-                    label={t("Multirotor climbing to the target height", "목표 높이로 올라가는 멀티로터")}/>
+                    label={t("Multirotor climbing to the target height", "목표 높이로 올라가는 multirotor")}/>
             <Player play={play} unit={`${now.time.toFixed(2)} s`}/>
             <div className="sliders">
                 <Slider name="Kₚ" value={gains.kp} range={[0, 20, 0.5]} onChange={(kp) => setGains({...gains, kp})}/>
                 <Slider name="Kᵢ" value={gains.ki} range={[0, 12, 0.5]} onChange={(ki) => setGains({...gains, ki})}/>
                 <Slider name="K_d" value={gains.kd} range={[0, 12, 0.5]} onChange={(kd) => setGains({...gains, kd})}/>
-                <Slider name={t("payload at 5 s", "5초에 매다는 짐")} unit="kg" value={payload} range={[0, 0.8, 0.1]} onChange={setPayload}/>
+                <Slider name={t("payload at 5 s", "5초에 추가하는 payload")} unit="kg" value={payload} range={[0, 0.8, 0.1]} onChange={setPayload}/>
             </div>
             <Toggle name="anti-windup" value={gains.antiWindup} onChange={(antiWindup) => setGains({...gains, antiWindup})}/>
             <Readout items={[
@@ -82,7 +78,7 @@ const PidLab = () => {
             </div>
             <p className="hint">{t(
                 `Figure 1. The green ring is the target height and the red arrow the commanded thrust, limited to 0–${THRUST} N. The payload is unknown to the controller.`,
-                `그림 1. 초록 고리는 목표 높이, 빨간 화살표는 명령한 추력이며 0~${THRUST} N으로 제한된다. 제어기는 짐의 무게를 모른다.`)}</p>
+                `그림 1. 초록 고리는 목표 높이, 빨간 화살표는 명령한 추력이며 0~${THRUST} N으로 제한된다. 제어기는 payload를 모른다.`)}</p>
         </div>
     )
 }

@@ -1,8 +1,8 @@
 import {GRAVITY} from "./plants"
 
-const MASS = 1
+export const MASS = 1
 export const THRUST = 20        // newtons
-const LAG = 0.05                // time constant of the motors in seconds
+export const LAG = 0.05                // time constant of the motors in seconds
 const FILTER = 0.02             // time constant of the derivative filter in seconds
 
 export interface Gains {

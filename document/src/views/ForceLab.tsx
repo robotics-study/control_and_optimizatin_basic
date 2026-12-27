@@ -95,7 +95,7 @@ const ForceLab = () => {
     return (
         <div className="lab">
             <Figure view={{from: [0.62, -1.15, 0.5], target: [0, 0, 0.17]}} build={build} state={state}
-                    label={t("Go2 standing with the contact force of each foot", "발마다 접촉력을 표시한 Go2")}/>
+                    label={t("Go2 standing with the contact force of each foot", "발마다 contact force를 표시한 Go2")}/>
             {error && <p className="hint">{t("The robot model could not be loaded", "로봇 모델을 불러오지 못했습니다")}: {error}</p>}
             <div className="sliders">
                 <Slider name={t("body x", "몸통 x")} unit="m" value={com[0]} range={[-0.24, 0.24, 0.01]} onChange={set(com, setCom, 0)}/>
@@ -119,7 +119,7 @@ const ForceLab = () => {
             ]}/>
             <p className="hint">{t(
                 "Figure 1. Orange: the contact forces that solve the QP. Violet: the external push. Blue: friction cones. The dot on the floor is the projection of the centre of mass and turns red when no admissible forces exist. The numbers are normal forces.",
-                "그림 1. 주황: QP를 푼 접촉력. 보라: 외부에서 미는 힘. 파랑: friction cone. 바닥의 점은 질량중심의 투영이며, 조건을 만족하는 힘이 없으면 빨갛게 바뀐다. 숫자는 수직력이다.")}</p>
+                "그림 1. 주황: QP를 푼 contact force. 보라: 외부에서 미는 힘. 파랑: friction cone. 바닥의 점은 center of mass의 projection이며, 조건을 만족하는 힘이 없으면 빨갛게 바뀐다. 숫자는 normal force이다.")}</p>
         </div>
     )
 }

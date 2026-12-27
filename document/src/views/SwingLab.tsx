@@ -68,7 +68,7 @@ const SwingLab = () => {
             </div>
             <p className="hint">{t(
                 "Figure 1. The optimisation runs in the browser from an input of zero. Select an iteration to replay its trajectory. The gray curve is the whole path of the pole tip.",
-                "그림 1. 입력 0에서 시작하는 최적화를 브라우저에서 실행한다. 반복을 고르면 그 궤적을 재생한다. 회색 곡선은 막대 끝의 전체 경로이다.")}</p>
+                "그림 1. 입력 0에서 시작하는 최적화를 브라우저에서 실행한다. 반복을 고르면 그 trajectory를 재생한다. 회색 곡선은 막대 끝의 전체 경로이다.")}</p>
         </div>
     )
 }

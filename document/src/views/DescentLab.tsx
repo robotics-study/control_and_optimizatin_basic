@@ -66,7 +66,7 @@ const DescentLab = () => {
         <div className="lab">
             <Chips value={name} onChange={setName} options={[["quadratic", "quadratic"], ["logSumExp", "log-sum-exp"], ["smoothNorm", "√(1+‖x‖²)"]]}/>
             <Figure view={{from: [3.4, -6.4, 5], target: [0, 0, 0.6]}} build={build} state={shown}
-                    label={t("Iterates on the graph of the function", "함수의 그래프 위에 표시한 반복점")}/>
+                    label={t("Iterates on the graph of the function", "함수의 그래프 위에 표시한 iterate")}/>
             <Player play={play} unit={`${t("iteration", "반복")} ${play.frame}`}/>
             <div className="sliders">
                 {name === "quadratic" && <Slider name="γ" value={gamma} range={[1, 100, 1]} onChange={setGamma}/>}

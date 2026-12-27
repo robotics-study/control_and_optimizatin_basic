@@ -74,7 +74,7 @@ const BarrierLab = () => {
                 {name: "primal-dual, sᵀz", slot: 3, values: Array.from({length: steps}, (_, i) => exact.gaps[i] ?? NaN)}]}/>
             <p className="hint">{t(
                 "Figure 1. Orange: points of the central path for increasing t. Green: iterates of the primal-dual method, which may start outside the feasible set. Red: the optimum. The arrow is the descent direction −c.",
-                "그림 1. 주황: t를 키우며 구한 central path의 점. 초록: primal-dual method의 반복점. 이 방법은 feasible set 밖에서도 시작할 수 있다. 빨강: optimum. 화살표는 목적 함수가 줄어드는 방향 −c이다.")}</p>
+                "그림 1. 주황: t를 키우며 구한 central path의 점. 초록: primal-dual method의 iterate. 이 방법은 feasible set 밖에서도 시작할 수 있다. 빨강: optimum. 화살표는 objective function이 줄어드는 방향 −c이다.")}</p>
         </div>
     )
 }

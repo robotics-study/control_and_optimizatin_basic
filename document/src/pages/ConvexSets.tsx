@@ -19,7 +19,7 @@ const ConvexSets = () => {
                 최적화 문제는 어떤 집합에서 가장 좋은 점을 찾는 문제이다. 문제를 풀 수 있는지는 그 집합의 모양에 크게 좌우된다. 이 페이지에서는
                 Boyd와 Vandenberghe(2004)의 2장을 따라 convex set을 정의하고, 이후 모든 페이지에서 쓰는 성질을 유도한다. 닫힌 convex set 밖의
                 점은 hyperplane으로 집합과 분리할 수 있다는 성질이다. 주된 예는 friction cone, 즉 발이나 손끝이 미끄러지지 않고 낼 수 있는
-                접촉력의 집합이다.
+                contact force의 집합이다.
             </p>}/>
 
             <h2>{t("Definition", "정의")}</h2>
@@ -52,26 +52,25 @@ const ConvexSets = () => {
                 자유 공간은 일반적으로 convex가 아니며, CBF 페이지에서 충돌 회피를 따로 다루는 이유가 이것이다.
             </p>}/>
 
-            <h2>{t("Projection", "투영")}</h2>
+            <h2>{t("Projection", "projection")}</h2>
             <T en={<p>The projection of a point onto a closed set is its nearest point. If the set is convex, the nearest point exists and is unique.</p>}
-               ko={<p>닫힌 집합으로의 투영은 가장 가까운 점이다. 집합이 convex이면 가장 가까운 점이 존재하고 유일하다.</p>}/>
+               ko={<p>닫힌 집합으로의 projection은 가장 가까운 점이다. 집합이 convex이면 가장 가까운 점이 존재하고 유일하다.</p>}/>
             <Equation x="\Pi_C(x) = \operatorname*{arg\,min}_{z \in C} \; \lVert z - x \rVert_2" terms={[
                 ["\\Pi_C", t("new term: Euclidean projection onto C", "새로 추가된 항. C로의 Euclidean projection")],
-                ["x", t("the point to project", "투영할 점")], ["z", t("candidate in the set", "집합 안의 후보")],
+                ["x", t("the point to project", "projection을 구할 점")], ["z", t("candidate in the set", "집합 안의 후보")],
             ]}/>
             <T en={<p>
                 For the friction cone the projection has a closed form. A force inside is unchanged, a force in the polar cone maps to zero, and any
                 other force maps to the boundary ray, with normal component <M x="(\mu \lVert f_{xy} \rVert + f_z)/(1+\mu^2)"/>.
             </p>} ko={<p>
-                Friction cone으로의 투영은 닫힌 식으로 구한다. 안쪽의 힘은 그대로 두고, polar cone 안의 힘은 0으로 보내며, 그 밖의 힘은 경계의
-                반직선 위로 보낸다. 이때 수직 성분은 <M x="(\mu \lVert f_{xy} \rVert + f_z)/(1+\mu^2)"/>이다.
+                Friction cone으로의 projection은 closed form으로 구한다. 안쪽의 힘은 그대로 두고, polar cone 안의 힘은 0으로 보내며, 그 밖의 힘은 cone의 경계로 보낸다. 이때 수직 성분은 <M x="(\mu \lVert f_{xy} \rVert + f_z)/(1+\mu^2)"/>이다.
             </p>}/>
 
             <h2>{t("Separating Hyperplane", "Separating hyperplane")}</h2>
             <T en={<p>Let x be a point outside the closed convex set C and p its projection. The direction from p to x separates them:</p>}
-               ko={<p>x를 닫힌 convex set C 밖의 점, p를 그 투영이라고 하자. p에서 x로 향하는 방향이 둘을 분리한다.</p>}/>
+               ko={<p>x를 닫힌 convex set C 밖의 점, p를 그 projection이라고 하자. p에서 x로 향하는 방향이 둘을 분리한다.</p>}/>
             <Equation x="a = \frac{x - p}{\lVert x - p \rVert}, \quad b = a^\top p \quad\Longrightarrow\quad a^\top z \le b \;\; \forall z \in C, \qquad a^\top x > b" terms={[
-                ["p", t("projection of x onto C", "x를 C로 투영한 점")], ["a", t("new term: unit normal of the hyperplane", "새로 추가된 항. hyperplane의 단위 법선")],
+                ["p", t("projection of x onto C", "x의 C로의 projection")], ["a", t("new term: unit normal of the hyperplane", "새로 추가된 항. hyperplane의 unit normal")],
                 ["b", t("offset of the hyperplane", "hyperplane의 위치")], ["z", t("any point of the set", "집합의 임의의 점")],
             ]}/>
             <T en={<p>
@@ -87,7 +86,7 @@ const ConvexSets = () => {
                 The hyperplane is a certificate. To prove that x is not in C it suffices to present a and b, without searching the set. The duality
                 page turns the same argument into a lower bound for optimisation problems.
             </p>} ko={<p>
-                이 hyperplane은 증명서 역할을 한다. x가 C에 속하지 않음을 보이려면 집합을 탐색할 필요 없이 a와 b를 제시하면 된다. Duality
+                이 hyperplane은 x ∉ C의 certificate이다. x가 C에 속하지 않음을 보이려면 집합을 탐색할 필요 없이 a와 b를 제시하면 된다. Duality
                 페이지에서는 같은 논리로 최적화 문제의 하한을 만든다.
             </p>}/>
 
@@ -107,8 +106,8 @@ const ConvexSets = () => {
                 quadratic program for a polyhedron. The friction cone also assumes a point contact with known μ and says nothing about torsional
                 friction.
             </p>} ko={<p>
-                닫힌 식의 투영은 단순한 집합에만 있다. 교집합으로의 투영은 그 자체가 최적화 문제이며, polyhedron이라면 quadratic program이다. 또한
-                friction cone은 μ를 아는 점 접촉을 가정하며 비틀림 마찰은 다루지 않는다.
+                Closed-form projection은 단순한 집합에만 있다. 교집합으로의 projection은 그 자체가 최적화 문제이며, polyhedron이라면 quadratic program이다. 또한
+                friction cone은 μ를 아는 점 접촉을 가정하며 torsional friction은 다루지 않는다.
             </p>}/>
 
             <h2>Implementation</h2>
