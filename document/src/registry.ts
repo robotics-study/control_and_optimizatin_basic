@@ -2,6 +2,7 @@ import {ComponentType, lazy} from "react"
 import {Localized} from "./i18n"
 
 export const REPO = "https://github.com/robotics-study/control_and_optimizatin_basic"
+export const HOME = "https://robotics-study.github.io/control_and_optimizatin_basic/"
 
 export type SectionId = "convex" | "algorithms" | "feedback" | "optimal"
 
