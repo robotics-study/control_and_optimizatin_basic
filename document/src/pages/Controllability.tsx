@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
@@ -107,7 +108,7 @@ const Controllability = () => {
             ]}/>
 
             <h2>Demo</h2>
-            <TwoPolesLab/>
+            <DemoBoundary><TwoPolesLab/></DemoBoundary>
 
             <h2>Observability</h2>
             <T en={<p>

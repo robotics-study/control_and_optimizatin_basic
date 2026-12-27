@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import DemoBoundary from "../ui/DemoBoundary"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
@@ -91,7 +92,7 @@ const ConvexSets = () => {
             </p>}/>
 
             <h2>Demo</h2>
-            <SetLab/>
+            <DemoBoundary><SetLab/></DemoBoundary>
             <T en={<p>
                 For the shell the violet plane still touches the nearest point, but parts of the set lie beyond it and part of the chord leaves the
                 set. Both statements above fail without convexity. At the centre of the shell the nearest point is not even unique.

@@ -5,7 +5,7 @@ import {fileURLToPath} from "node:url"
 import {build} from "esbuild"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
-const names = ["sets", "functions", "descent", "qp", "barrier", "forces", "duality", "stability", "pid", "mpc", "cbf", "ilqr", "scenarios", "poles", "margins", "controllability"]
+const names = ["sets", "functions", "descent", "qp", "barrier", "forces", "duality", "stability", "pid", "mpc", "cbf", "ilqr", "scenarios", "poles", "margins", "controllability", "clock"]
 const {outputFiles} = await build({
     stdin: {contents: names.map((n) => `export * as ${n} from "./src/engine/${n}"`).join("\n"), resolveDir: root},
     bundle: true, format: "esm", write: false,
@@ -67,4 +67,10 @@ for (const [name, want] of Object.entries(golden)) {
     if (!ok) failed++
     console.log(`${ok ? "ok  " : "FAIL"} ${name} (${want.length} values, largest gap ${gap.toExponential(1)})`)
 }
+// 첫 화면의 시각이 시작 시각보다 앞서도 재생 위치가 뒤로 가지 않아야 한다.
+const elapse = e.clock.clock(0.25)
+const passed = [940, 1100, 1190, 1700].map(elapse)
+const steady = passed.join() === "0,0,1,2"
+if (!steady) failed++
+console.log(`${steady ? "ok  " : "FAIL"} playback clock (${passed.join(", ")})`)
 process.exit(failed ? 1 : 0)

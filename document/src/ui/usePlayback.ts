@@ -1,4 +1,5 @@
 import {useCallback, useEffect, useState} from "react"
+import {clock} from "../engine/clock"
 
 export interface Playback {
     frame: number
@@ -17,13 +18,9 @@ export const usePlayback = (trace: unknown[], dt: number): Playback => {
     useEffect(() => {
         if (!playing) return
         let id = 0
-        let before = performance.now()
-        let left = 0
+        const elapse = clock(dt)
         const tick = (now: number) => {
-            left += (now - before) / 1000
-            before = now
-            const passed = Math.floor(left / dt)
-            left -= passed * dt
+            const passed = elapse(now)
             if (passed) setState((s) => (s.frame + passed >= last ? {frame: last, playing: false} : {...s, frame: s.frame + passed}))
             id = requestAnimationFrame(tick)
         }
