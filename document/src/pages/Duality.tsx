@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
@@ -106,7 +107,7 @@ const Duality = () => {
             ]}/>
 
             <h2>Demo</h2>
-            <DualLab/>
+            <DemoBoundary><DualLab/></DemoBoundary>
             <T en={<p>
                 The iterates approach the optimum from inside the walls. They are infeasible until convergence, while g(λ) increases towards p* from
                 below. A target in free space leaves all multipliers at zero.

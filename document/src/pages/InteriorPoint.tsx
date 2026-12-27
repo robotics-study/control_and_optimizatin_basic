@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
@@ -113,7 +114,7 @@ const InteriorPoint = () => {
             <h2>Demo</h2>
             <T en={<p>The demo solves a linear program over a cube with one corner cut off, with seven inequalities.</p>}
                ko={<p>Demo에서는 모서리 하나를 잘라 낸 정육면체 위의 linear program을 푼다. 부등식은 7개이다.</p>}/>
-            <BarrierLab/>
+            <DemoBoundary><BarrierLab/></DemoBoundary>
 
             <h2>{t("Comparison", "비교")}</h2>
             <table>

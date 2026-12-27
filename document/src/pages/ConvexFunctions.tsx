@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import DemoBoundary from "../ui/DemoBoundary"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
@@ -81,7 +82,7 @@ const ConvexFunctions = () => {
             </p>}/>
 
             <h2>Demo</h2>
-            <FunctionLab/>
+            <DemoBoundary><FunctionLab/></DemoBoundary>
             <T en={<p>
                 For the double well, choose x near zero. The Hessian then has a negative eigenvalue, the tangent plane cuts through the graph and the
                 chord between the two minima lies below the graph.

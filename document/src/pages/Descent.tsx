@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
@@ -95,7 +96,7 @@ const Descent = () => {
             ]}/>
 
             <h2>Demo</h2>
-            <DescentLab/>
+            <DemoBoundary><DescentLab/></DemoBoundary>
 
             <h2>{t("Comparison", "비교")}</h2>
             <table>

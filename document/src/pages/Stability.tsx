@@ -1,5 +1,6 @@
 import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
+import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
@@ -143,7 +144,7 @@ const Stability = () => {
             ]}/>
 
             <h2>Demo</h2>
-            <StabilityLab/>
+            <DemoBoundary><StabilityLab/></DemoBoundary>
 
             <h2>{t("Effect of the Torque Limit", "Torque 제한의 영향")}</h2>
             <T en={<p>

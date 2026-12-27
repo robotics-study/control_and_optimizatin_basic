@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
@@ -121,7 +122,7 @@ const Poles = () => {
             ]}/>
 
             <h2>Demo</h2>
-            <PolesLab/>
+            <DemoBoundary><PolesLab/></DemoBoundary>
 
             <h2>{t("Results", "결과")}</h2>
             <table>

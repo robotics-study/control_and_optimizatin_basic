@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
@@ -105,7 +106,7 @@ const Lqr = () => {
             ]}/>
 
             <h2>Demo</h2>
-            <LqrLab/>
+            <DemoBoundary><LqrLab/></DemoBoundary>
             <T en={<p>
                 From a tilted start the cart first moves in the direction of the lean and afterwards returns to the origin. To move back it must
                 first tilt the pole towards the origin. No gain can avoid this order, which becomes important once the track is bounded.

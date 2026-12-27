@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import DemoBoundary from "../ui/DemoBoundary"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
@@ -80,7 +81,7 @@ const Problems = () => {
             </table>
 
             <h2>Demo</h2>
-            <ForceLab/>
+            <DemoBoundary><ForceLab/></DemoBoundary>
             <T en={<p>
                 The problem becomes infeasible when the required force cannot be produced: when the centre of mass leaves the support polygon, when a
                 push exceeds the friction, or when only two diagonal feet remain and the centre of mass is not above the line between them.
