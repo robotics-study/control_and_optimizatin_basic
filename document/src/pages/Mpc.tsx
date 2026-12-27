@@ -1,5 +1,6 @@
 import {T, useTr} from "../i18n"
-import {Equation} from "../ui/math"
+import Algorithm from "../ui/Algorithm"
+import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
 import MpcLab from "../views/MpcLab"
@@ -68,12 +69,12 @@ const Mpc = () => {
 
             <h2>{t("Stability", "안정성")}</h2>
             <T en={<p>
-                The optimal cost serves as Lyapunov function. Consider hard constraints and a terminal constraint x_N ∈ X_f. Mayne et al. (2000) require
-                that, for every state in X_f, the terminal controller u = −Kx satisfies the constraints, keeps the state in X_f and decreases the terminal cost by
+                The optimal cost serves as Lyapunov function. Consider hard constraints and a terminal constraint <M x="x_N \in \mathcal{X}_f"/>. Mayne et al. (2000) require
+                that, for every state in <M x="\mathcal{X}_f"/>, the terminal controller u = −Kx satisfies the constraints, keeps the state in <M x="\mathcal{X}_f"/> and decreases the terminal cost by
                 at least the stage cost:
             </p>} ko={<p>
-                Optimal cost를 Lyapunov function으로 쓴다. Hard constraint와 terminal constraint x_N ∈ X_f가 있는 MPC를 생각하자. Mayne et
-                al.(2000)의 조건은 X_f의 모든 상태에서 terminal controller u = −Kx가 제약을 만족하고, 상태를 X_f 안에 유지하며, terminal
+                Optimal cost를 Lyapunov function으로 쓴다. Hard constraint와 terminal constraint <M x="x_N \in \mathcal{X}_f"/>가 있는 MPC를 생각하자. Mayne et
+                al.(2000)의 조건은 <M x="\mathcal{X}_f"/>의 모든 상태에서 terminal controller u = −Kx가 제약을 만족하고, 상태를 <M x="\mathcal{X}_f"/> 안에 유지하며, terminal
                 cost를 stage cost 이상 줄이는 것이다.
             </p>}/>
             <Equation x="V_f(A_K x) - V_f(x) \le -\ell(x, -Kx) \;\; \forall x \in \mathcal{X}_f \quad\Longrightarrow\quad V_N^\star(x_{k+1}) - V_N^\star(x_k) \le -\ell(x_k, u_k)" terms={[
@@ -81,23 +82,42 @@ const Mpc = () => {
                 ["\\ell", t("stage cost ½(xᵀQx + uᵀRu)", "stage cost ½(xᵀQx + uᵀRu)")], ["V_N^\\star", t("optimal cost with horizon N", "horizon이 N일 때의 optimal cost")],
             ]}/>
             <T en={<p>
-                <b>Proof.</b> Shift the optimal input sequence of step k by one and append −Kx_N. The result satisfies all constraints at step k + 1, which is
-                called recursive feasibility. Its cost is V_N*(x_k) − ℓ(x_k, u_k) + [V_f(A_K x_N) − V_f(x_N) + ℓ(x_N, −Kx_N)], and the bracket is not positive.
+                <b>Proof.</b> Shift the optimal input sequence of step k by one and append <M x="-K x_N"/>. The result satisfies all constraints at step k + 1, which is
+                called recursive feasibility. Its cost is <M x="V_N^\star(x_k) - \ell(x_k, u_k) + [V_f(A_K x_N) - V_f(x_N) + \ell(x_N, -K x_N)]"/>, and the bracket is not positive.
                 The optimal cost at step k + 1 cannot be larger. ∎
             </p>} ko={<p>
-                <b>증명.</b> Step k의 optimal input sequence를 한 step 당기고 끝에 −Kx_N을 붙인다. 이 sequence는 step k + 1에서 모든 제약을
-                만족하며, 이 성질을 recursive feasibility라고 한다. 그 비용은 V_N*(x_k) − ℓ(x_k, u_k) + [V_f(A_K x_N) − V_f(x_N) + ℓ(x_N,
-                −Kx_N)]이고 대괄호 안은 0 이하이다. Step k + 1의 optimal cost는 이보다 클 수 없다. ∎
+                <b>증명.</b> Step k의 optimal input sequence를 한 step 당기고 끝에 <M x="-K x_N"/>을 붙인다. 이 sequence는 step k + 1에서 모든 제약을
+                만족하며, 이 성질을 recursive feasibility라고 한다. 그 비용은 <M x="V_N^\star(x_k) - \ell(x_k, u_k) + [V_f(A_K x_N) - V_f(x_N) + \ell(x_N, -K x_N)]"/>이고 대괄호 안은 0 이하이다. Step k + 1의 optimal cost는 이보다 클 수 없다. ∎
             </p>}/>
             <T en={<p>
-                With P from the Riccati equation the condition on V_f holds with equality. A terminal set is then given by a sublevel set of xᵀPx on which −Kx
+                With P from the Riccati equation the condition on <M x="V_f"/> holds with equality. A terminal set is then given by a sublevel set of xᵀPx on which −Kx
                 respects the limits. For the linearised cart-pole with 6 N and 0.6 m this is xᵀPx ≤ 3.94, which contains poles at rest up to 6.7° at p = 0. The demo does
                 not impose this terminal constraint.
             </p>} ko={<p>
-                P가 Riccati equation의 해이면 V_f의 조건은 등호로 성립한다. 이때 −Kx가 제한을 지키는 xᵀPx의 sublevel set을 terminal set으로 쓸 수
+                P가 Riccati equation의 해이면 <M x="V_f"/>의 조건은 등호로 성립한다. 이때 −Kx가 제한을 지키는 xᵀPx의 sublevel set을 terminal set으로 쓸 수
                 있다. 6 N, 0.6 m 제한이 있는 cart-pole의 선형화 모델에서는 xᵀPx ≤ 3.94이며, p = 0에서 정지한 막대라면 6.7°까지 포함한다. Demo에서는 이
                 terminal constraint를 쓰지 않는다.
             </p>}/>
+
+            <Algorithm code={`def mpc(A, B, Q, R, P, N):
+    F, H ← prediction matrices with X = F x₀ + H U       # 1
+    at every sampling instant:
+        x₀ ← measured state
+        U, ε ← solve the QP built from x₀                # 2
+        apply u₀, the first input of U                   # 3`} steps={[
+                {
+                    en: "The dynamics are eliminated, so the decision variables are the inputs and the slack variables only. P is the cost matrix of the LQR.",
+                    ko: "Dynamics를 소거하므로 decision variable은 입력과 slack variable만 남는다. P는 LQR의 cost matrix이다.",
+                },
+                {
+                    en: "The interior-point method solves the QP with the input limits and the soft limits on the position.",
+                    ko: "입력 제한과 위치의 soft constraint가 있는 QP를 interior-point method로 푼다.",
+                },
+                {
+                    en: "The remaining inputs are discarded and the problem is solved again from the next measured state. This receding horizon turns the open-loop plan into feedback.",
+                    ko: "나머지 입력은 버리고 다음에 측정한 상태에서 문제를 다시 푼다. 이 receding horizon 방식으로 open-loop 계획이 feedback이 된다.",
+                },
+            ]}/>
 
             <h2>Demo</h2>
             <MpcLab/>

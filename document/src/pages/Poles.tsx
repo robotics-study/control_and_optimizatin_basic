@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
@@ -58,11 +59,11 @@ const Poles = () => {
             ]}/>
             <T en={<p>
                 All entries are positive if and only if <M x="K_i > 0"/>, <M x="K_d > \tau_m K_p"/> and{" "}
-                <M x="(K_d - \tau_m K_p) K_p > m K_i"/>. For Kₚ = 6 and K_d = 4 the last condition gives Kᵢ &lt; 22.2. Table 1 agrees: the
+                <M x="(K_d - \tau_m K_p) K_p > m K_i"/>. For <M x="K_p = 6"/> and <M x="K_d = 4"/> the last condition gives Kᵢ &lt; 22.2. Table 1 agrees: the
                 loop is stable for Kᵢ = 20 and has two poles in the right half-plane for Kᵢ = 24.
             </p>} ko={<p>
                 모든 원소가 양수일 필요충분조건은 <M x="K_i > 0"/>, <M x="K_d > \tau_m K_p"/>,{" "}
-                <M x="(K_d - \tau_m K_p) K_p > m K_i"/>이다. Kₚ = 6, K_d = 4이면 마지막 조건에서 Kᵢ &lt; 22.2를 얻는다. 표 1에서도 Kᵢ = 20이면
+                <M x="(K_d - \tau_m K_p) K_p > m K_i"/>이다. <M x="K_p = 6, K_d = 4"/>이면 마지막 조건에서 Kᵢ &lt; 22.2를 얻는다. 표 1에서도 Kᵢ = 20이면
                 안정하고, Kᵢ = 24이면 right half-plane에 pole이 두 개 있다.
             </p>}/>
 
@@ -79,10 +80,10 @@ const Poles = () => {
 
             <h2>{t("Discrete-Time Systems", "Discrete-time system")}</h2>
             <T en={<p>
-                A digital controller reads the state every T_s seconds and holds its output in between (zero-order hold). Exact discretisation of the
+                A digital controller reads the state every <M x="T_s"/> seconds and holds its output in between (zero-order hold). Exact discretisation of the
                 plant gives a difference equation, whose stability is decided by the unit circle:
             </p>} ko={<p>
-                디지털 제어기는 T_s초마다 상태를 읽고 그 사이에는 출력을 유지한다(zero-order hold). Plant를 정확히 이산화하면 difference equation을
+                디지털 제어기는 <M x="T_s"/>초마다 상태를 읽고 그 사이에는 출력을 유지한다(zero-order hold). Plant를 정확히 이산화하면 difference equation을
                 얻으며, 안정성은 unit circle로 판별한다.
             </p>}/>
             <Equation x="x_{k+1} = (A_d - B_d K) x_k, \quad A_d = e^{A T_s}, \quad B_d = \int_0^{T_s} e^{A\tau} d\tau \, B, \qquad x_k \to 0 \iff \rho(A_d - B_d K) < 1" terms={[
@@ -90,12 +91,34 @@ const Poles = () => {
                 ["\\rho", t("new term: spectral radius, the largest eigenvalue magnitude", "새로 추가된 항. spectral radius. eigenvalue 절댓값의 최댓값")], ["A, B", t("continuous-time plant", "continuous-time plant")],
             ]}/>
             <T en={<p>
-                A continuous-time pole s corresponds to <M x="z = e^{s T_s}"/> only as T_s tends to zero, because the input is held between
+                A continuous-time pole s corresponds to <M x="z = e^{s T_s}"/> only as <M x="T_s"/> tends to zero, because the input is held between
                 samples. A continuous-time design that is stable may lose stability at a finite sampling period.
             </p>} ko={<p>
-                샘플 사이에서 입력을 유지하므로 continuous-time pole s와 <M x="z = e^{s T_s}"/>의 관계는 T_s가 0에 가까워질 때만 성립한다. 따라서
+                샘플 사이에서 입력을 유지하므로 continuous-time pole s와 <M x="z = e^{s T_s}"/>의 관계는 <M x="T_s"/>가 0에 가까워질 때만 성립한다. 따라서
                 continuous-time에서 안정한 설계도 sampling period가 커지면 불안정해질 수 있다.
             </p>}/>
+
+            <Algorithm code={`def routh_hurwitz(a₀, …, aₙ):
+    row₀ ← (a₀, a₂, a₄, …)                              # 1
+    row₁ ← (a₁, a₃, a₅, …)
+    for i in 2, …, n:
+        p ← first entry of rowᵢ₋₁, or a small ε if zero  # 2
+        for each column j:
+            rowᵢ[j] ← (p · rowᵢ₋₂[j+1] − rowᵢ₋₂[0] · rowᵢ₋₁[j+1]) / p
+    return number of sign changes in the first column    # 3`} steps={[
+                {
+                    en: "The coefficients of the characteristic polynomial, highest power first, fill the first two rows alternately.",
+                    ko: "Characteristic polynomial의 계수를 최고차항부터 처음 두 행에 번갈아 적는다.",
+                },
+                {
+                    en: "Every further entry is a 2 × 2 determinant divided by the first entry of the row above. A zero first entry is replaced by a small positive number.",
+                    ko: "나머지 원소는 2 × 2 determinant를 바로 위 행의 첫 원소로 나눈 값이다. 첫 원소가 0이면 작은 양수로 바꾼다.",
+                },
+                {
+                    en: "The number of sign changes equals the number of roots with positive real part. The system is stable if there is no sign change and no zero in the first column.",
+                    ko: "부호 변화의 수는 실수부가 양수인 근의 수와 같다. 첫 열에 부호 변화와 0이 없으면 시스템은 안정하다.",
+                },
+            ]}/>
 
             <h2>Demo</h2>
             <PolesLab/>
@@ -103,13 +126,13 @@ const Poles = () => {
             <h2>{t("Results", "결과")}</h2>
             <table>
                 <caption>{t("Table 1. Kₚ = 6. Sampling period searched in steps of 0.005 s up to 1 s", "표 1. Kₚ = 6. Sampling period는 1 s까지 0.005 s 간격으로 탐색")}</caption>
-                <thead><tr><th>{t("controller", "제어기")}</th><th>{t("sign changes", "부호가 바뀌는 횟수")}</th><th>{t("dominant poles", "dominant pole")}</th><th>{t("largest stable T_s (s)", "안정한 최대 T_s (s)")}</th></tr></thead>
+                <thead><tr><th>{t("controller", "제어기")}</th><th>{t("sign changes", "부호가 바뀌는 횟수")}</th><th>{t("dominant poles", "dominant pole")}</th><th>{t("largest stable", "안정한 최대")} <M x="T_s"/> (s)</th></tr></thead>
                 <tbody>
                     <tr><th>P</th><td>2</td><td>0.15 ± 2.43j</td><td>–</td></tr>
-                    <tr><th>PD, K_d = 4</th><td>0</td><td>−2.36 ± 1.51j</td><td>0.640</td></tr>
-                    <tr><th>PID, Kᵢ = 4, K_d = 4</th><td>0</td><td>−1.04 ± 0.94j</td><td>0.650</td></tr>
-                    <tr><th>PID, Kᵢ = 20, K_d = 4</th><td>0</td><td>−0.07 ± 2.36j</td><td>0.375</td></tr>
-                    <tr><th>PID, Kᵢ = 24, K_d = 4</th><td>2</td><td>0.05 ± 2.52j</td><td>–</td></tr>
+                    <tr><th>PD, <M x="K_d = 4"/></th><td>0</td><td>−2.36 ± 1.51j</td><td>0.640</td></tr>
+                    <tr><th>PID, <M x="K_i = 4, K_d = 4"/></th><td>0</td><td>−1.04 ± 0.94j</td><td>0.650</td></tr>
+                    <tr><th>PID, <M x="K_i = 20, K_d = 4"/></th><td>0</td><td>−0.07 ± 2.36j</td><td>0.375</td></tr>
+                    <tr><th>PID, <M x="K_i = 24, K_d = 4"/></th><td>2</td><td>0.05 ± 2.52j</td><td>–</td></tr>
                 </tbody>
             </table>
 

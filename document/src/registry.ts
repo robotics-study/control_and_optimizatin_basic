@@ -3,13 +3,44 @@ import {Localized} from "./i18n"
 
 export const REPO = "https://github.com/robotics-study/control_and_optimizatin_basic"
 
-type SectionId = "convex" | "algorithms" | "feedback" | "optimal"
+export type SectionId = "convex" | "algorithms" | "feedback" | "optimal"
 
-export const SECTIONS: Array<{id: SectionId; title: Localized}> = [
-    {id: "convex", title: {en: "Convex Optimization", ko: "Convex Optimization"}},
-    {id: "algorithms", title: {en: "Optimization Algorithms", ko: "Optimization Algorithms"}},
-    {id: "feedback", title: {en: "Feedback Control", ko: "Feedback Control"}},
-    {id: "optimal", title: {en: "Optimization-Based Control", ko: "Optimization-Based Control"}},
+export interface SectionInfo {
+    id: SectionId
+    title: Localized
+    desc: Localized
+    body: ComponentType
+}
+
+export const SECTIONS: SectionInfo[] = [
+    {
+        id: "convex", title: {en: "Convex Optimization", ko: "Convex Optimization"}, body: lazy(() => import("./pages/intro/Convex")),
+        desc: {
+            en: "Convex sets, convex functions and convex problems, with the optimality conditions that the later pages use.",
+            ko: "Convex set, convex function, convex problem과 이후 페이지에서 쓰는 optimality condition.",
+        },
+    },
+    {
+        id: "algorithms", title: {en: "Optimization Algorithms", ko: "Optimization Algorithms"}, body: lazy(() => import("./pages/intro/Algorithms")),
+        desc: {
+            en: "Iterative methods for unconstrained problems and for problems with inequality constraints.",
+            ko: "Unconstrained problem과 inequality constraint가 있는 문제를 푸는 iterative method.",
+        },
+    },
+    {
+        id: "feedback", title: {en: "Feedback Control", ko: "Feedback Control"}, body: lazy(() => import("./pages/intro/Feedback")),
+        desc: {
+            en: "PID control and the analysis of stability, robustness, controllability and observability.",
+            ko: "PID 제어와 stability, robustness, controllability, observability의 분석.",
+        },
+    },
+    {
+        id: "optimal", title: {en: "Optimization-Based Control", ko: "Optimization-Based Control"}, body: lazy(() => import("./pages/intro/Optimal")),
+        desc: {
+            en: "Controllers defined by an optimization problem: LQR, MPC, CBF and iLQR.",
+            ko: "Optimization problem으로 정의하는 제어기. LQR, MPC, CBF, iLQR을 다룬다.",
+        },
+    },
 ]
 
 export interface PageInfo {

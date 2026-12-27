@@ -1,0 +1,9 @@
+{
+  "name": "Control · Study",
+  "short_name": "Control",
+  "description": "Study notes on convex optimisation and control: duality, Newton and interior-point methods, Lyapunov stability, PID, LQR, MPC, control barrier functions and iLQR, with 3D robot demos.",
+  "start_url": "/control_and_optimizatin_basic/",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020"
+}

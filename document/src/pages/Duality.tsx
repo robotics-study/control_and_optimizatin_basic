@@ -1,4 +1,5 @@
 import {T, useTr} from "../i18n"
+import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import Source from "../ui/Source"
@@ -85,6 +86,23 @@ const Duality = () => {
             <Equation x="x(\lambda) = c - \tfrac1k \sum_i \lambda_i n_i, \qquad \lambda_i \leftarrow \max\!\big(0, \; \lambda_i + \eta \, (n_i^\top x(\lambda) - h_i)\big)" terms={[
                 ["x(\\lambda)", t("minimiser of the Lagrangian for fixed λ", "λ를 고정했을 때 Lagrangian을 최소화하는 점")],
                 ["\\eta", t("new term: step size in N/m", "새로 추가된 항. step size(N/m)")], ["n_i^\\top x - h_i", t("penetration depth of wall i", "i번째 벽의 penetration depth")],
+            ]}/>
+
+            <Algorithm code={`def dual_ascent(c, k, n, h, η):
+    λ ← 0
+    for each iteration:
+        x ← c − (1/k) Σᵢ λᵢ nᵢ                 # 1
+        for each wall i:
+            λᵢ ← max(0, λᵢ + η (nᵢᵀx − hᵢ))     # 2
+    return x, λ`} steps={[
+                {
+                    en: "The Lagrangian is minimised over x for the current multipliers. For this quadratic objective the minimiser has a closed form.",
+                    ko: "현재 multiplier에 대해 Lagrangian을 x로 최소화한다. 이 quadratic objective에서는 minimizer가 closed form으로 주어진다.",
+                },
+                {
+                    en: "The multipliers move along the gradient of the dual function, which is the constraint value. The projection onto λ ≥ 0 keeps the dual function a lower bound.",
+                    ko: "Dual function의 gradient, 즉 제약 함수의 값을 따라 multiplier를 갱신한다. λ ≥ 0으로 projection하므로 dual function은 계속 lower bound가 된다.",
+                },
             ]}/>
 
             <h2>Demo</h2>

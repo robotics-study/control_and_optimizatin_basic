@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://robotics-study.github.io/control_and_optimizatin_basic/sitemap.xml
