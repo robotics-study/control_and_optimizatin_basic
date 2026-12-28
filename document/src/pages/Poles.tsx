@@ -325,7 +325,7 @@ const Poles = () => {
                 디지털 제어기는 <M x="T_s"/>초마다 상태를 읽고 그 사이에는 출력을 유지한다(zero-order hold). 입력이 일정하면 한 주기 동안의 해를 정확히 알 수 있으므로 difference equation을
                 얻는다. 지수 함수 대신 행렬의 거듭제곱이 나타나므로 허수축의 역할을 unit circle이 한다.
             </p>}/>
-            <Equation x="x_{k+1} = (A_d - B_d K) x_k, \quad A_d = e^{A T_s}, \quad B_d = \int_0^{T_s} e^{A\tau} d\tau \, B, \qquad x_k \to 0 \iff \rho(A_d - B_d K) < 1" terms={[
+            <Equation x="\begin{gathered} x_{k+1} = (A_d - B_d K) x_k, \quad A_d = e^{A T_s}, \quad B_d = \int_0^{T_s} e^{A\tau} d\tau \, B, \\[6pt] x_k \to 0 \iff \rho(A_d - B_d K) < 1 \end{gathered}" terms={[
                 ["T_s", t("new term: sampling period", "새로 추가된 항. sampling period")], ["A_d, B_d", t("discretised plant", "이산화한 plant")], ["K", t("feedback gain", "feedback gain")],
                 ["\\rho", t("spectral radius, the largest eigenvalue magnitude", "spectral radius. eigenvalue 절댓값의 최댓값")], ["A, B", t("continuous-time plant", "continuous-time plant")],
             ]}/>
