@@ -340,10 +340,10 @@ const Ilqr = () => {
 
             <h2>{t("Results", "결과")}</h2>
             <T en={<p>
-                Starting from zero input the cost falls from 2010.9 to 41.5 in 94 accepted iterations, with a stopping tolerance of 1e-5 relative
+                Starting from zero input the cost falls from 2010.9 to 41.5 in 94 accepted iterations, with a stopping tolerance of 10⁻⁵ relative
                 decrease. The final state is within 0.01 of the goal in every component, and the largest force is 13.2 N. The back-and-forth motion of the cart, which pumps energy into the pole, is not prescribed by the cost and results from the optimization.
             </p>} ko={<p>
-                입력 0에서 시작하여 비용이 2010.9에서 41.5로 줄어든다. 받아들인 반복은 94회이고, 상대 감소량이 1e-5보다 작아지면 멈춘다. 마지막
+                입력 0에서 시작하여 비용이 2010.9에서 41.5로 줄어든다. 받아들인 반복은 94회이고, 상대 감소량이 10⁻⁵보다 작아지면 멈춘다. 마지막
                 상태는 모든 성분에서 목표와의 차이가 0.01 이내이고 최대 힘은 13.2 N이다. 카트를 좌우로 움직여 막대의 에너지를 키우는 동작은 cost에 따로 넣지 않았으며 최적화의 결과로 나온다.
             </p>}/>
             <T en={<p>

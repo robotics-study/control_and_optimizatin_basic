@@ -13,6 +13,7 @@ import {dot, floor, INK, refill, trail} from "../ui/solid"
 import {usePlayback} from "../ui/usePlayback"
 import {useWorker} from "../ui/useWorker"
 import {Reply, Request} from "./collocation.worker"
+import {scientific} from "../ui/numbers"
 
 const DT = 0.02                     // 재생 간격(s)
 const TIMES = Array.from({length: 151}, (_, i) => i * DT)
@@ -97,10 +98,10 @@ const Solution = ({run, reference, compare}: {run: Reply; reference: Reference; 
             </div>
             <Readout items={[
                 ["SQP", `${status}, ${last}`],
-                [t("cost of the iterate", "이 반복의 비용"), step.cost < 1e5 ? step.cost.toFixed(3) : step.cost.toExponential(1)],
+                [t("cost of the iterate", "이 반복의 비용"), step.cost < 1e5 ? step.cost.toFixed(3) : scientific(step.cost)],
                 [t("cost of iLQR, no track limit", "track 제한이 없는 iLQR의 비용"), reference.cost.toFixed(3)],
-                [t("sum of |defects|", "|defect|의 합"), step.violation.toExponential(1)],
-                [t("largest relative error of an interval", "구간의 상대 오차의 최댓값"), drawn.worst.toExponential(1)],
+                [t("sum of |defects|", "|defect|의 합"), scientific(step.violation)],
+                [t("largest relative error of an interval", "구간의 상대 오차의 최댓값"), scientific(drawn.worst)],
                 [t("intervals", "구간의 수"), `${h.length}, ${Math.min(...h).toFixed(3)}–${Math.max(...h).toFixed(3)} s`],
                 [t("pole leaves the plan without feedback", "feedback이 없을 때 막대가 계획을 벗어나는 시각"), drawn.left === null ? t("not within 3 s", "3 s 안에 없음") : seconds(drawn.left)],
                 [t("largest jump of the costate of p", "p의 costate의 최대 불연속"), jump.toFixed(2)],

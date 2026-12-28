@@ -305,7 +305,7 @@ const InteriorPoint = () => {
                     <li>The slack reaches 0 at a full step, so ρ = 0 · 1/1 = 0 and σ = 0. As Δs Δz = 0, the corrector repeats the predictor.</li>
                     <li>The step size is 0.99, which gives x = 0.99, s = 0.01 and z = 1. The gap is 0.01, and both residuals are multiplied by 0.01.</li>
                 </ol><p>
-                    The implementation continues with x = 0.9999, 0.999999, and so on. The gap falls by the factor 100 per iteration, which is the limit set by the factor 0.99, and the tolerance 1e-9
+                    The implementation continues with x = 0.9999, 0.999999, and so on. The gap falls by the factor 100 per iteration, which is the limit set by the factor 0.99, and the tolerance 10⁻⁹
                     is reached after 5 iterations.
                 </p></>} ko={<><p>
                     x ≥ 1을 지키며 ½x²을 최소화한다. 기호로 쓰면 P = 1, q = 0, G = −1, h = −1이고, 해는 x = 1, z = 1이다. 구현에서는 x = 0, z = 1, s = max(h, 1) = 1에서
@@ -318,7 +318,7 @@ const InteriorPoint = () => {
                     <li>크기 1인 step에서 slack이 0이 되므로 ρ = 0 · 1/1 = 0, σ = 0이다. Δs Δz = 0이므로 corrector의 결과는 predictor와 같다.</li>
                     <li>Step size는 0.99이고 x = 0.99, s = 0.01, z = 1을 얻는다. Gap은 0.01이고 두 residual도 0.01배가 된다.</li>
                 </ol><p>
-                    구현을 계속 실행하면 x = 0.9999, 0.999999, …이다. Gap은 반복마다 100분의 1이 되며, 이는 계수 0.99가 정하는 한계이다. 5회 반복 뒤에 tolerance 1e-9에
+                    구현을 계속 실행하면 x = 0.9999, 0.999999, …이다. Gap은 반복마다 100분의 1이 되며, 이는 계수 0.99가 정하는 한계이다. 5회 반복 뒤에 tolerance 10⁻⁹에
                     이른다.
                 </p></>}/>
             </Example>
@@ -363,7 +363,7 @@ const InteriorPoint = () => {
 
             <h2>{t("Comparison", "비교")}</h2>
             <table>
-                <caption>{t("Table 1. Work of the barrier method on the demo problem (t⁽⁰⁾ = 1, gap below 1e-6)", "표 1. Demo 문제에서 barrier method의 계산량(t⁽⁰⁾ = 1, gap 1e-6 미만)")}</caption>
+                <caption>{t("Table 1. Work of the barrier method on the demo problem (t⁽⁰⁾ = 1, gap below 10⁻⁶)", "표 1. Demo 문제에서 barrier method의 계산량(t⁽⁰⁾ = 1, gap 10⁻⁶ 미만)")}</caption>
                 <thead><tr><th>μ</th><th>2</th><th>5</th><th>20</th><th>100</th></tr></thead>
                 <tbody>
                     <tr><th>{t("centering steps", "centering 횟수")}</th><td>24</td><td>11</td><td>7</td><td>5</td></tr>
@@ -373,14 +373,14 @@ const InteriorPoint = () => {
                 </tbody>
             </table>
             <T en={<p>
-                The centering counts equal the formula plus the initial step: for μ = 5, log(7e6)/log 5 = 9.8 is rounded up to 10. The total work varies much less than μ does, because a larger μ needs
+                The centering counts equal the formula plus the initial step: for μ = 5, log(7·10⁶)/log 5 = 9.8 is rounded up to 10. The total work varies much less than μ does, because a larger μ needs
                 more Newton steps per centering. The last row shows how strongly the bound on the distance between central points grows compared with the steps that are actually needed. The
-                primal-dual method solves the same problem in 7 iterations to a tolerance of 1e-9 on residuals and gap, relative to the size of the data, with two solves with the same
+                primal-dual method solves the same problem in 7 iterations to a tolerance of 10⁻⁹ on residuals and gap, relative to the size of the data, with two solves with the same
                 matrix per iteration.
             </p>} ko={<p>
-                Centering 횟수는 위 식에 처음 한 번을 더한 값과 일치한다. μ = 5이면 log(7e6)/log 5 = 9.8을 올림하여 10이다. μ를 키우면 centering 한 번에 필요한 Newton step이
+                Centering 횟수는 위 식에 처음 한 번을 더한 값과 일치한다. μ = 5이면 log(7·10⁶)/log 5 = 9.8을 올림하여 10이다. μ를 키우면 centering 한 번에 필요한 Newton step이
                 늘어나므로 전체 계산량은 μ만큼 크게 변하지 않는다. 마지막 행은 central point 사이의 거리에 대한 상한이며, 실제로 필요한 step 수보다 훨씬 빠르게 커진다.
-                Primal-dual method는 같은 문제를 7회 반복으로 풀고, residual과 gap은 데이터 크기에 대한 상대 tolerance 1e-9를 만족한다. 반복마다 같은 행렬로 방정식을 두 번 푼다.
+                Primal-dual method는 같은 문제를 7회 반복으로 풀고, residual과 gap은 데이터 크기에 대한 상대 tolerance 10⁻⁹를 만족한다. 반복마다 같은 행렬로 방정식을 두 번 푼다.
             </p>}/>
             <table>
                 <caption>{t("Table 2. Methods for quadratic programs", "표 2. Quadratic program을 푸는 방법")}</caption>

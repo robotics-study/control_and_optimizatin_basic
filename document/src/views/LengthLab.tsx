@@ -10,6 +10,7 @@ import Figure from "../ui/Figure"
 import {M} from "../ui/math"
 import {block, dot, floor, INK, label, refill, rod, surface, trail} from "../ui/solid"
 import {usePlayback} from "../ui/usePlayback"
+import {scientific} from "../ui/numbers"
 
 const [DT, STEPS, EVERY] = [0.01, 1000, 2]
 const [ANGLE, SPIN] = [1.6, 6]          // 그래프가 덮는 각도(rad)와 angular momentum(kg m²/s)
@@ -90,7 +91,7 @@ const LengthLab = () => {
                 [t("common Lyapunov function", "common Lyapunov function"), bound ? t("exists", "있음") : t("does not exist", "없음")],
                 [t("slowest pole at a constant length", "길이가 일정할 때 가장 느린 pole"), slowest.toFixed(2)],
                 [t("P (trace 1)", "P (trace 1)"), `[${p[0][0].toFixed(3)}, ${p[0][1].toFixed(3)}, ${p[1][1].toFixed(3)}]`],
-                [t("result", "결과"), fell ? t("beyond 90°", "90°를 넘음") : `|θ| = ${Math.abs(run.path[run.path.length - 1][0]).toExponential(1)} rad`],
+                [t("result", "결과"), fell ? t("beyond 90°", "90°를 넘음") : `|θ| = ${scientific(Math.abs(run.path[run.path.length - 1][0]))} rad`],
             ]}/>
             <div className="charts">
                 <Chart compact x={time} xLabel={t("time (s)", "시간(s)")} yLabel="V(x(t))" cursor={play.frame} limits={bound ? [{y: bound, name: "c"}] : []}

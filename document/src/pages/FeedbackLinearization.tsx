@@ -242,10 +242,10 @@ const FeedbackLinearization = () => {
             </ul>}/>
             <T en={<p>
                 In general an error of the model leaves a term δ(x, v) in the equation for <M x="y^{(r)}"/>. If its size is bounded, the linear part is ISS with respect to it, and the state stays near the target within a distance that decreases with the gains. If δ grows with x or with v, as it does here, the closed loop can become unstable. Integral action removes a constant resting error, and an estimate of the mass during
-                operation leads to adaptive control.
+                operation leads to <Link to={to("/algo/adaptive-control")}>adaptive control</Link>.
             </p>} ko={<p>
                 일반적으로 모델 오차가 있으면 <M x="y^{(r)}"/>의 식에 항 δ(x, v)가 남는다. δ의 크기가 유계이면 선형 부분은 δ에 대해 ISS이므로, 상태는 목표 근처에 머물고 그 거리는 gain을 키울수록 줄어든다. 여기처럼 δ가 x나 v에 따라 커지면 closed loop가 unstable이 될 수 있다. 상수인 정지 오차는 integral action으로 없앨 수 있고, 동작 중에 질량을
-                추정하면 adaptive control이 된다.
+                추정하면 <Link to={to("/algo/adaptive-control")}>adaptive control</Link>이 된다.
             </p>}/>
 
             <Algorithm code={`def input_output_linearization(f, g, h):

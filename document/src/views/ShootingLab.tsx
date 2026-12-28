@@ -10,6 +10,7 @@ import {Player, Readout, Slider, Toggle} from "../ui/controls"
 import Figure from "../ui/Figure"
 import {block, dot, floor, INK, label, Point, refill, rod, surface, trail} from "../ui/solid"
 import {usePlayback} from "../ui/usePlayback"
+import {scientific} from "../ui/numbers"
 
 const DT = 0.02
 const [SPAN, RATE] = [3, 2.4]           // 그래프가 덮는 위치(m)와 속도(m/s)
@@ -112,7 +113,7 @@ const ShootingLab = () => {
             }}/>
             <Readout items={[
                 ["shooting", run.solved ? t("converged", "수렴") : t("not converged", "수렴하지 않음")],
-                [t("residual", "residual"), error.toExponential(1)],
+                [t("residual", "residual"), scientific(error)],
                 [t("λ(0), T of the iterate", "이 반복의 λ(0), T"), z.map(show).join(", ")],
                 [t("closed form", "해석해"), [...exact, shortest].map(show).join(", ")],
             ]}/>

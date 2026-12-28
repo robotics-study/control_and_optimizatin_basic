@@ -9,6 +9,7 @@ import {Chips, Player, Readout, Slider} from "../ui/controls"
 import Figure from "../ui/Figure"
 import {block, dot, floor, INK, label, Point, refill, rod, trail} from "../ui/solid"
 import {usePlayback} from "../ui/usePlayback"
+import {scientific} from "../ui/numbers"
 
 const [SECONDS, LATE, FRAME] = [6, 3, 0.02]
 const [ANGLE, RATE, HALF] = [1.2, 3.6, 1.6]         // phase plane이 덮는 각도, 각속도와 그림에서의 반폭
@@ -78,7 +79,7 @@ const SlidingLab = () => {
                 <Slider name={t("unknown motor lag", "모델에 없는 motor lag")} unit="ms" value={Math.round(c.lag * 1000)} range={[0, 50, 5]} onChange={(v) => set({lag: v / 1000})}/>
             </div>
             <Readout items={[
-                [t("largest |θ|, last 3 s", "마지막 3 s의 최대 |θ|"), `${found.angle.toExponential(1)} rad`], [t("largest |s|, last 3 s", "마지막 3 s의 최대 |s|"), `${found.surface.toExponential(1)} rad/s`],
+                [t("largest |θ|, last 3 s", "마지막 3 s의 최대 |θ|"), `${scientific(found.angle)} rad`], [t("largest |s|, last 3 s", "마지막 3 s의 최대 |s|"), `${scientific(found.surface)} rad/s`],
                 [t("change of u per second", "1초 동안 u의 변화량"), `${found.switching.toFixed(0)} N·m`],
                 ["KT/Φ", c.law === "layer" ? `${(c.gain * c.period / c.layer).toFixed(2)}${c.gain * c.period > 2 * c.layer ? t(" > 2, chattering", " > 2, chattering") : ""}` : "–"],
             ]}/>

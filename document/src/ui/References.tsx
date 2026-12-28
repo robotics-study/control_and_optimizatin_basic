@@ -120,7 +120,7 @@ const WORKS = {
     admm: ["S. Boyd, N. Parikh, E. Chu, B. Peleato, J. Eckstein", "Distributed Optimization and Statistical Learning via the Alternating Direction Method of Multipliers", "2011", "https://doi.org/10.1561/2200000016"],
     eckstein: ["J. Eckstein, D. P. Bertsekas", "On the Douglas-Rachford splitting method and the proximal point algorithm for maximal monotone operators", "1992", "https://doi.org/10.1007/BF01581204"],
     banjac: ["G. Banjac, P. Goulart, B. Stellato, S. Boyd", "Infeasibility Detection in the Alternating Direction Method of Multipliers for Convex Optimization", "2019", "https://doi.org/10.1007/s10957-019-01575-y"],
-    ruiz: ["D. Ruiz", "A Scaling Algorithm to Equilibrate Both Rows and Columns Norms in Matrices", "Technical Report RAL-TR-2001-034, Rutherford Appleton Laboratory, 2001", "https://numerical.rl.ac.uk/media/reports/drRAL2001034.pdf"],
+    ruiz: ["D. Ruiz", "A Scaling Algorithm to Equilibrate Both Rows and Columns Norms in Matrices", "Technical Report RAL-TR-2001-034, Rutherford Appleton Laboratory, 2001", "https://epubs.stfc.ac.uk/work/29557"],
     sequential: ["P. T. Boggs, J. W. Tolle", "Sequential Quadratic Programming", "1995", "https://doi.org/10.1017/S0962492900002518"],
     han: ["S. P. Han", "A globally convergent method for nonlinear programming", "1977", "https://doi.org/10.1007/BF00932858"],
     maratos: ["N. Maratos", "Exact Penalty Function Algorithms for Finite Dimensional and Control Optimization Problems", "Ph.D. thesis, University of London, 1978", ""],

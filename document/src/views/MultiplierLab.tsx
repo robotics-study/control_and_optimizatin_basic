@@ -10,6 +10,7 @@ import {Chips, Player, Readout, Slider} from "../ui/controls"
 import Figure from "../ui/Figure"
 import {arrow, dot, floor, INK, label, plate, Point, refill, rod, trail} from "../ui/solid"
 import {usePlayback} from "../ui/usePlayback"
+import {scientific} from "../ui/numbers"
 
 const STIFFNESS = 200               // N/m
 const [ROUNDS, FORCE] = [16, 0.0035]  // 화살표 길이는 뉴턴당 m
@@ -95,7 +96,7 @@ const MultiplierLab = () => {
                 ...["λ₁", "λ₂", "λ₃"].map((name, i): [string, string] => [name, `${now.z[i].toFixed(2)} N (${best.z[i].toFixed(2)} N)`]),
                 [t("largest penetration depth", "최대 penetration depth"), `${(1000 * Math.max(0, ...WALLS.map((n, i) => n.reduce((s, v, j) => s + v * now.x[j], 0) - OFFSETS[i]))).toFixed(3)} mm`],
                 [t("error factor of the first ρ", "첫 ρ에서 오차의 비율"), slowest.toFixed(3)],
-                [t("condition number of the Hessian", "Hessian의 condition number"), kind === "ascent" ? "1" : runs[kind][play.frame].condition.toExponential(1)],
+                [t("condition number of the Hessian", "Hessian의 condition number"), kind === "ascent" ? "1" : scientific(runs[kind][play.frame].condition)],
             ]}/>
             <Chart log x={runs.augmented.map((_, i) => i + 1)} start={1} xLabel={t("round", "반복")} yLabel={t("error of the contact forces (N)", "contact force의 오차(N)")} cursor={play.frame}
                    series={kinds.map((k, i) => ({name: names[k], slot: ([1, 2, 3] as const)[i], values: error(runs[k])}))}/>

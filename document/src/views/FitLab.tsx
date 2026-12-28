@@ -10,6 +10,7 @@ import {Chips, Player, Readout, Slider} from "../ui/controls"
 import Figure from "../ui/Figure"
 import {INK, refill, trail} from "../ui/solid"
 import {usePlayback} from "../ui/usePlayback"
+import {scientific} from "../ui/numbers"
 
 const STEPS = 50
 const RAIL = 1.6
@@ -78,9 +79,9 @@ const FitLab = () => {
             </div>
             <Readout items={[
                 [t("result", "결과"), endings[fit.status]],
-                ...NAMES.map((name, i): [string, string] => [name, `${at.x[i] < 100 ? at.x[i].toFixed(3) : at.x[i].toExponential(1)} ${UNITS[i]}`]),
-                [t("cost ½|r|²", "비용 ½|r|²"), at.cost < 1e4 ? at.cost.toFixed(2) : at.cost.toExponential(2)],
-                ["λ", at.damping.toExponential(1)],
+                ...NAMES.map((name, i): [string, string] => [name, `${at.x[i] < 100 ? at.x[i].toFixed(3) : scientific(at.x[i])} ${UNITS[i]}`]),
+                [t("cost ½|r|²", "비용 ½|r|²"), at.cost < 1e4 ? at.cost.toFixed(2) : scientific(at.cost, 2)],
+                ["λ", scientific(at.damping)],
             ]}/>
             <div className="charts">
                 <Chart compact log x={fit.steps.map((_, i) => i)} xLabel={t("trial", "시도")} yLabel="½|r|²" cursor={trial}

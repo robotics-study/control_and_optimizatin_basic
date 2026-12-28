@@ -344,8 +344,8 @@ const InvariantSets = () => {
             </p>}/>
             <table>
                 <caption>{t(
-                    "Table 1. Areas of terminal and feasible sets in the state plane. Mass on a track: sampling period 0.2 s, −2 m ≤ p ≤ 0.05 m, |v| ≤ 1.5 m/s, |u| ≤ 1 N, Q = diag(1, 0.01), R = 0.01. Pendulum: 0.1 s, |θ| ≤ 0.6 rad, |ω| ≤ 2 rad/s, |u| ≤ 3 N·m, Q = diag(10, 1), R = 0.1. The origin is replaced by a square of side 2e-4",
-                    "표 1. State plane에서 terminal set과 feasible set의 넓이. Track 위의 질량: sampling period 0.2 s, −2 m ≤ p ≤ 0.05 m, |v| ≤ 1.5 m/s, |u| ≤ 1 N, Q = diag(1, 0.01), R = 0.01. Pendulum: 0.1 s, |θ| ≤ 0.6 rad, |ω| ≤ 2 rad/s, |u| ≤ 3 N·m, Q = diag(10, 1), R = 0.1. 원점은 한 변이 2e-4인 정사각형으로 대신했다")}</caption>
+                    "Table 1. Areas of terminal and feasible sets in the state plane. Mass on a track: sampling period 0.2 s, −2 m ≤ p ≤ 0.05 m, |v| ≤ 1.5 m/s, |u| ≤ 1 N, Q = diag(1, 0.01), R = 0.01. Pendulum: 0.1 s, |θ| ≤ 0.6 rad, |ω| ≤ 2 rad/s, |u| ≤ 3 N·m, Q = diag(10, 1), R = 0.1. The origin is replaced by a square of side 2·10⁻⁴",
+                    "표 1. State plane에서 terminal set과 feasible set의 넓이. Track 위의 질량: sampling period 0.2 s, −2 m ≤ p ≤ 0.05 m, |v| ≤ 1.5 m/s, |u| ≤ 1 N, Q = diag(1, 0.01), R = 0.01. Pendulum: 0.1 s, |θ| ≤ 0.6 rad, |ω| ≤ 2 rad/s, |u| ≤ 3 N·m, Q = diag(10, 1), R = 0.1. 원점은 한 변이 2·10⁻⁴인 정사각형으로 대신했다")}</caption>
                 <thead><tr><th/><th>{t("track, unit m²/s", "track, 단위 m²/s")}</th><th>{t("pendulum, unit rad²/s", "pendulum, 단위 rad²/s")}</th></tr></thead>
                 <tbody>
                     <tr><th>{t("largest ellipse", "가장 큰 타원")}</th><td>0.021</td><td>0.324</td></tr>

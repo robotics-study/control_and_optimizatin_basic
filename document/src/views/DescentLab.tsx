@@ -78,8 +78,8 @@ const DescentLab = () => {
             <Chart x={frames} log range={[-13, 2]} xLabel={t("iteration", "반복")} yLabel="f(x) − p*" cursor={play.frame} series={[
                 {name: "gradient descent", slot: 2, values: errors(gradient)}, {name: "Newton", slot: 1, values: errors(newton)}]}/>
             <p className="hint">{t(
-                `Figure 1. Orange: gradient descent. Red: Newton's method. Both use α = 0.1 and β = 0.5 and stop when the predicted decrease falls below 1e-10. The figure and the chart show at most ${SHOWN} iterations.`,
-                `그림 1. 주황: gradient descent. 빨강: Newton's method. 둘 다 α = 0.1, β = 0.5를 쓰고, 예측한 감소량이 1e-10보다 작아지면 멈춘다. 그림과 그래프는 최대 ${SHOWN}회 반복까지 나타낸다.`)}</p>
+                `Figure 1. Orange: gradient descent. Red: Newton's method. Both use α = 0.1 and β = 0.5 and stop when the predicted decrease falls below 10⁻¹⁰. The figure and the chart show at most ${SHOWN} iterations.`,
+                `그림 1. 주황: gradient descent. 빨강: Newton's method. 둘 다 α = 0.1, β = 0.5를 쓰고, 예측한 감소량이 10⁻¹⁰보다 작아지면 멈춘다. 그림과 그래프는 최대 ${SHOWN}회 반복까지 나타낸다.`)}</p>
         </div>
     )
 }

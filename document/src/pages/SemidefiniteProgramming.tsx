@@ -217,14 +217,14 @@ const SemidefiniteProgramming = () => {
                 δ &gt; 0에서 optimal value는 −1 − δ로 뛴다. Rounding error도 이런 perturbation과 같은 작용을 하므로, strictly feasible point가 없는 문제에서는 계산한 값이 정확한 값과 크게 다를 수 있다(표 1).
             </p>}/>
             <table>
-                <caption>{t("Table 1. Solver of this page on the example with F₀ + δI, tolerance 1e-8", "표 1. F₀ + δI로 바꾼 예제를 이 페이지의 solver로 푼 결과, tolerance 1e-8")}</caption>
+                <caption>{t("Table 1. Solver of this page on the example with F₀ + δI, tolerance 10⁻⁸", "표 1. F₀ + δI로 바꾼 예제를 이 페이지의 solver로 푼 결과, tolerance 10⁻⁸")}</caption>
                 <thead><tr><th>δ</th><th>{t("status", "상태")}</th><th>{t("iterations", "반복 수")}</th><th>x<sub>1</sub></th><th>x<sub>2</sub></th></tr></thead>
                 <tbody>
-                    <tr><td>1e-1</td><td>{t("solved", "해를 구함")}</td><td>12</td><td>−1.100000</td><td>12.5</td></tr>
-                    <tr><td>1e-2</td><td>{t("solved", "해를 구함")}</td><td>15</td><td>−1.010000</td><td>105</td></tr>
-                    <tr><td>1e-4</td><td>{t("solved", "해를 구함")}</td><td>18</td><td>−1.000100</td><td>3.3e4</td></tr>
-                    <tr><td>1e-6</td><td>{t("solved", "해를 구함")}</td><td>31</td><td>−1.000001</td><td>1.1e6</td></tr>
-                    <tr><td>0</td><td>{t("stopped, iterates diverge", "iterate가 발산하여 멈춤")}</td><td>31</td><td>−0.714</td><td>1.1e9</td></tr>
+                    <tr><td>10⁻¹</td><td>{t("solved", "해를 구함")}</td><td>12</td><td>−1.100000</td><td>12.5</td></tr>
+                    <tr><td>10⁻²</td><td>{t("solved", "해를 구함")}</td><td>15</td><td>−1.010000</td><td>105</td></tr>
+                    <tr><td>10⁻⁴</td><td>{t("solved", "해를 구함")}</td><td>18</td><td>−1.000100</td><td>3.3·10⁴</td></tr>
+                    <tr><td>10⁻⁶</td><td>{t("solved", "해를 구함")}</td><td>31</td><td>−1.000001</td><td>1.1·10⁶</td></tr>
+                    <tr><td>0</td><td>{t("stopped, iterates diverge", "iterate가 발산하여 멈춤")}</td><td>31</td><td>−0.714</td><td>1.1·10⁹</td></tr>
                 </tbody>
             </table>
             <T en={<p>
@@ -419,10 +419,10 @@ const SemidefiniteProgramming = () => {
             ]}/>
             <T en={<p>
                 Building M costs <M x="O(mn^3 + m^2 n^2)"/> operations and solving with it <M x="O(m^3)"/>. The number of iterations hardly depends on the size. For random symmetric matrices of order 2, 4, 8 and 16, three of each, the largest-eigenvalue problem took 7 to 9 iterations, and the relative error against
-                the Jacobi method was at most 9e-9. The first cost is the limit in practice: a symmetric matrix variable of order k has <M x="m = k(k + 1)/2"/> entries, so <M x="m^2 n^2"/> grows with the sixth power of the order.
+                the Jacobi method was at most 9·10⁻⁹. The first cost is the limit in practice: a symmetric matrix variable of order k has <M x="m = k(k + 1)/2"/> entries, so <M x="m^2 n^2"/> grows with the sixth power of the order.
             </p>} ko={<p>
                 M을 만드는 데 <M x="O(mn^3 + m^2 n^2)"/>, 이를 푸는 데 <M x="O(m^3)"/>의 연산이 든다. 반복 수는 크기에 거의 의존하지 않는다. 2차, 4차, 8차, 16차의 random 대칭행렬 세 개씩에 대해 가장 큰 eigenvalue를 구하는 SDP를 풀면 반복 수가 7회 이상 9회 이하였고, Jacobi method로 구한 값에 대한 상대
-                오차는 9e-9 이하였다. 실제 한계는 첫째 비용에서 온다. k차 대칭행렬 변수의 성분은 <M x="m = k(k + 1)/2"/>개이므로 <M x="m^2 n^2"/>은 차수의 여섯제곱으로 커진다.
+                오차는 9·10⁻⁹ 이하였다. 실제 한계는 첫째 비용에서 온다. k차 대칭행렬 변수의 성분은 <M x="m = k(k + 1)/2"/>개이므로 <M x="m^2 n^2"/>은 차수의 여섯제곱으로 커진다.
             </p>}/>
             <h3>{t("Symmetric Eigenvalue Problem", "대칭행렬의 eigenvalue 계산")}</h3>
             <T en={<p>
@@ -489,10 +489,10 @@ const SemidefiniteProgramming = () => {
             <Example title={t("two stable matrices without a common Lyapunov function", "각각 안정하지만 common Lyapunov function이 없는 두 행렬")}>
                 <T en={<p>
                     Let <M x="A_1"/> have the rows (−1, a) and (0, −1), and let <M x="A_2 = A_1^\top"/>. Both have the eigenvalue −1 twice and are stable for every a. With P = I both inequalities ask that the matrix with diagonal −2 and off-diagonal entry a is negative definite, which holds for |a| &lt; 2.
-                    For a ≥ 2 no P exists: the mean <M x="\tfrac12 (A_1 + A_2)"/> belongs to the hull and has the eigenvalue −1 + a/2 ≥ 0. At a = 2 the solver returns t* = 3e-11.
+                    For a ≥ 2 no P exists: the mean <M x="\tfrac12 (A_1 + A_2)"/> belongs to the hull and has the eigenvalue −1 + a/2 ≥ 0. At a = 2 the solver returns t* = 3·10⁻¹¹.
                 </p>} ko={<p>
                     <M x="A_1"/>의 행이 (−1, a), (0, −1)이고 <M x="A_2 = A_1^\top"/>이라고 하자. 두 행렬 모두 eigenvalue가 −1(중근)이므로 모든 a에서 안정하다. P = I이면 두 부등식은 모두 대각 성분이 −2이고 비대각 성분이 a인 행렬이 negative definite이라는 조건이며, |a| &lt; 2이면 성립한다. a ≥ 2이면
-                    P가 존재하지 않는다. 평균 <M x="\tfrac12 (A_1 + A_2)"/>가 convex hull에 속하고 eigenvalue −1 + a/2 ≥ 0을 갖기 때문이다. a = 2에서 solver가 구한 값은 t* = 3e-11이다.
+                    P가 존재하지 않는다. 평균 <M x="\tfrac12 (A_1 + A_2)"/>가 convex hull에 속하고 eigenvalue −1 + a/2 ≥ 0을 갖기 때문이다. a = 2에서 solver가 구한 값은 t* = 3·10⁻¹¹이다.
                 </p>}/>
             </Example>
 
@@ -544,11 +544,11 @@ const SemidefiniteProgramming = () => {
                     "표 2. Common Lyapunov function과 비선형 pendulum의 simulation. Pole은 모든 일정한 길이에 대한 실수부의 최댓값이다. Simulation은 정지 상태 θ = 0.15 rad에서 시작하여 0.01 s step으로 15 s 동안, V가 가장 빨리 커지는 길이를 쓴 결과이다")}</caption>
                 <thead><tr><th>k<sub>p</sub></th><th>k<sub>d</sub></th><th>{t("lengths (m)", "길이(m)")}</th><th>pole</th><th>t*</th><th>{t("|θ| in the last second (rad)", "마지막 1 s의 |θ|(rad)")}</th></tr></thead>
                 <tbody>
-                    <tr><td>20</td><td>6</td><td>0.7–1.1</td><td>−2.48</td><td>−0.572</td><td>{t("below 1e-15", "1e-15 미만")}</td></tr>
-                    <tr><td>20</td><td>2</td><td>0.7–1.1</td><td>−0.83</td><td>−0.177</td><td>1.6e-6</td></tr>
-                    <tr><td>20</td><td>1</td><td>0.7–1.1</td><td>−0.41</td><td>−0.017</td><td>2.1e-3</td></tr>
-                    <tr><td>20</td><td>2</td><td>0.6–1.2</td><td>−0.69</td><td>−0.102</td><td>1.2e-5</td></tr>
-                    <tr><td>20</td><td>1</td><td>0.6–1.2</td><td>−0.35</td><td>0.066</td><td>1.6e-2</td></tr>
+                    <tr><td>20</td><td>6</td><td>0.7–1.1</td><td>−2.48</td><td>−0.572</td><td>{t("below 10⁻¹⁵", "10⁻¹⁵ 미만")}</td></tr>
+                    <tr><td>20</td><td>2</td><td>0.7–1.1</td><td>−0.83</td><td>−0.177</td><td>1.6·10⁻⁶</td></tr>
+                    <tr><td>20</td><td>1</td><td>0.7–1.1</td><td>−0.41</td><td>−0.017</td><td>2.1·10⁻³</td></tr>
+                    <tr><td>20</td><td>2</td><td>0.6–1.2</td><td>−0.69</td><td>−0.102</td><td>1.2·10⁻⁵</td></tr>
+                    <tr><td>20</td><td>1</td><td>0.6–1.2</td><td>−0.35</td><td>0.066</td><td>1.6·10⁻²</td></tr>
                     <tr><td>20</td><td>0.5</td><td>0.6–1.2</td><td>−0.17</td><td>0.199</td><td>{t("falls, 14.5 s", "14.5 s에 넘어짐")}</td></tr>
                     <tr><td>30</td><td>0.5</td><td>0.6–1.2</td><td>−0.17</td><td>0.276</td><td>{t("falls, 4.2 s", "4.2 s에 넘어짐")}</td></tr>
                 </tbody>
@@ -588,10 +588,10 @@ const SemidefiniteProgramming = () => {
                 수에 따라 exponential하게 늘고, 계산량은 상태 차원의 높은 거듭제곱에 비례한다. 상태가 수십 개를 넘으면 구조를 이용하는 solver가 필요하다.
             </p>}/>
             <T en={<p>
-                An SDP solver returns a P that satisfies the inequalities up to its tolerance. A value of t* close to zero decides nothing. For an unstable matrix with one stable eigenvalue, t* = 0 is attained by the singular matrix <M x="P = ww^\top"/>, where w is the left eigenvector of the stable eigenvalue, and rounding may produce −1e-7. The implementation therefore
-                accepts only t* &lt; −1e-6, and the eigenvalues of P and of the inequalities should be checked afterward. Problems without a strictly feasible point need a reformulation, because Table 1 shows that the solver cannot be trusted there.
+                An SDP solver returns a P that satisfies the inequalities up to its tolerance. A value of t* close to zero decides nothing. For an unstable matrix with one stable eigenvalue, t* = 0 is attained by the singular matrix <M x="P = ww^\top"/>, where w is the left eigenvector of the stable eigenvalue, and rounding may produce −10⁻⁷. The implementation therefore
+                accepts only t* &lt; −10⁻⁶, and the eigenvalues of P and of the inequalities should be checked afterward. Problems without a strictly feasible point need a reformulation, because Table 1 shows that the solver cannot be trusted there.
             </p>} ko={<p>
-                SDP solver가 구한 P는 tolerance 안에서만 부등식을 만족한다. t*가 0에 가까우면 아무 결론도 내릴 수 없다. 안정한 eigenvalue가 하나 있는 불안정한 행렬에서는, 그 eigenvalue의 left eigenvector w로 만든 singular matrix <M x="P = ww^\top"/>에서 t* = 0이 되고 rounding error 때문에 −1e-7이 나오기도 한다. 그래서 구현에서는 t* &lt; −1e-6일
+                SDP solver가 구한 P는 tolerance 안에서만 부등식을 만족한다. t*가 0에 가까우면 아무 결론도 내릴 수 없다. 안정한 eigenvalue가 하나 있는 불안정한 행렬에서는, 그 eigenvalue의 left eigenvector w로 만든 singular matrix <M x="P = ww^\top"/>에서 t* = 0이 되고 rounding error 때문에 −10⁻⁷이 나오기도 한다. 그래서 구현에서는 t* &lt; −10⁻⁶일
                 때에만 존재한다고 판정한다. 구한 P와 부등식의 eigenvalue는 따로 확인하는 것이 좋다. 표 1에서 보듯 strictly feasible point가 없는 문제에서는 solver의 결과를 믿을 수 없으므로 문제를 다시 세워야 한다.
             </p>}/>
             <T en={<p>

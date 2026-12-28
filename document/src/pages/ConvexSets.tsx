@@ -470,7 +470,7 @@ const ConvexSets = () => {
                     polyhedron a quadratic program.</li>
                 <li>The theorems require a closed set. The open interval (0, 1) is convex, but the point 2 has no nearest point in it.</li>
                 <li>In floating-point arithmetic a projected point can violate the constraint by rounding. Membership is therefore tested with a tolerance,
-                    here 1e-9 on the distance between a point and its projection. When x is closer to the set than this, the direction x − p consists
+                    here 10⁻⁹ on the distance between a point and its projection. When x is closer to the set than this, the direction x − p consists
                     of rounding errors and no normal should be computed from it.</li>
                 <li>The friction cone assumes a point contact with known μ and says nothing about torsional friction. A robot uses a value of μ below the
                     estimate, because a force on the boundary of the cone has no margin.</li>
@@ -481,7 +481,7 @@ const ConvexSets = () => {
                 <li>Closed-form projection은 단순한 집합에만 있다. 교집합으로의 projection은 그 자체가 최적화 문제이며, polyhedron이라면 quadratic program이다.</li>
                 <li>위의 정리에는 닫힌 집합이라는 조건이 필요하다. 열린 구간 (0, 1)은 convex이지만 점 2에서 가장 가까운 점이 없다.</li>
                 <li>부동소수점 연산에서는 projection한 점이 반올림 오차만큼 제약을 어길 수 있다. 따라서 집합에 속하는지는 tolerance를 두고 판정하며, 여기서는 점과 그
-                    projection 사이의 거리에 1e-9를 쓴다. x가 이보다 집합에 가까우면 x − p가 반올림 오차로 이루어지므로 여기서 normal을 구해서는 안 된다.</li>
+                    projection 사이의 거리에 10⁻⁹를 쓴다. x가 이보다 집합에 가까우면 x − p가 반올림 오차로 이루어지므로 여기서 normal을 구해서는 안 된다.</li>
                 <li>Friction cone은 μ를 아는 점 접촉을 가정하며 torsional friction은 다루지 않는다. Cone의 경계에 있는 힘에는 여유가 없으므로 로봇에서는 추정한 값보다 작은
                     μ를 쓴다.</li>
                 <li>Friction cone은 second-order cone이므로 polyhedron만 다루는 solver에 그대로 넣을 수 없다. 이후 페이지에서는 cone을 pyramid로 바꾼다. Lobo et

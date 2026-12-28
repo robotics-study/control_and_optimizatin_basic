@@ -403,7 +403,7 @@ const Duality = () => {
                 감소 비율이 가장 작은 값 0.479가 되는 것은 <M x="\eta = 2k/(\sigma_{\min} + \sigma_{\max}) = 200"/> N/m일 때이다. 표 1의 결과가 두 값과 일치한다.
             </p>}/>
             <table>
-                <caption>{t("Table 1. Iterations of dual ascent from λ = 0 until p* − g < 1e-3 J and the penetration is below 1 mm, c = (1.1, 0.9, −0.3), at most 2000 iterations", "표 1. λ = 0에서 시작한 dual ascent가 p* − g < 1e-3 J, penetration 1 mm 미만에 이를 때까지의 반복 수. c = (1.1, 0.9, −0.3), 최대 2000회")}</caption>
+                <caption>{t("Table 1. Iterations of dual ascent from λ = 0 until p* − g < 10⁻³ J and the penetration is below 1 mm, c = (1.1, 0.9, −0.3), at most 2000 iterations", "표 1. λ = 0에서 시작한 dual ascent가 p* − g < 10⁻³ J, penetration 1 mm 미만에 이를 때까지의 반복 수. c = (1.1, 0.9, −0.3), 최대 2000회")}</caption>
                 <thead><tr><th>η (N/m)</th><th>10</th><th>60</th><th>135</th><th>200</th><th>260</th><th>280</th></tr></thead>
                 <tbody><tr><th>{t("iterations", "반복 수")}</th><td>192</td><td>30</td><td>12</td><td>9</td><td>37</td><td>{t("no convergence", "수렴하지 않음")}</td></tr></tbody>
             </table>

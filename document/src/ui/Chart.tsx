@@ -1,5 +1,6 @@
 import {PointerEvent, useState} from "react"
 import {useTr} from "../i18n"
+import {scientific} from "./numbers"
 
 export interface Series {
     name: string
@@ -27,7 +28,7 @@ const nice = (span: number): number => {
     return power * ([1, 2, 5, 10].find((m) => m * power >= span) ?? 10)
 }
 
-const show = (v: number): string => (v === 0 ? "0" : Math.abs(v) < 1e-3 || Math.abs(v) >= 1e4 ? v.toExponential(1) : String(Number(v.toPrecision(3))))
+const show = (v: number): string => (v === 0 ? "0" : Math.abs(v) < 1e-3 || Math.abs(v) >= 1e4 ? scientific(v).replace(/^1\.0·/, "") : String(Number(v.toPrecision(3))))
 
 // 여러 값을 같은 축에 그린 꺾은선. 포인터를 올리면 그 위치의 값을 읽는다.
 const Chart = ({x, series, xLabel, yLabel, limits = [], cursor, log = false, range, start = 0, compact = false}: ChartProps) => {

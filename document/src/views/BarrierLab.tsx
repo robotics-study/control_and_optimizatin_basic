@@ -10,6 +10,7 @@ import {Chips, Player, Readout} from "../ui/controls"
 import Figure from "../ui/Figure"
 import {arrow, at, dot, INK, label, paint, refill, trail} from "../ui/solid"
 import {usePlayback} from "../ui/usePlayback"
+import {scientific} from "../ui/numbers"
 
 const {c, G, h} = POLYTOPE
 
@@ -64,8 +65,8 @@ const BarrierLab = () => {
             <Player play={play} unit={`t = ${now.t.toPrecision(3)}`}/>
             <Readout items={[
                 [t("Newton steps at this t", "이 t에서의 Newton step"), now.newton],
-                [t("bound m/t", "상한 m/t"), now.gap.toExponential(1)],
-                [t("actual cᵀx − p*", "실제 cᵀx − p*"), Math.max(inner(c, now.x) - best, 0).toExponential(1)],
+                [t("bound m/t", "상한 m/t"), scientific(now.gap)],
+                [t("actual cᵀx − p*", "실제 cᵀx − p*"), scientific(Math.max(inner(c, now.x) - best, 0))],
                 [t("total Newton steps", "Newton step 합계"), central.reduce((s, p) => s + p.newton, 0)],
                 [t("primal-dual iterations", "primal-dual 반복 수"), exact.gaps.length - 1],
             ]}/>

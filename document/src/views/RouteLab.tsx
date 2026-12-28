@@ -12,6 +12,7 @@ import {block, dot, INK, lines, pillar, Point, refill, rod, trail} from "../ui/s
 import {usePlayback} from "../ui/usePlayback"
 import {useWorker} from "../ui/useWorker"
 import type {Reply, Request} from "./route.worker"
+import {scientific} from "../ui/numbers"
 
 const [BODY, HUSKY] = [0.2, 0.99]       // 로봇의 반지름과 원래 모델의 길이(m)
 
@@ -90,7 +91,7 @@ const Run = ({run: {task, steps, status}, robot, children}: {run: Reply; robot: 
             <Readout items={[
                 [t("result", "결과"), endings[status]],
                 [t("cost of the path", "경로의 비용"), `${now.cost.toFixed(3)} m²`],
-                [t("sum of the violations", "제약 위반량의 합"), now.violation.toExponential(1)],
+                [t("sum of the violations", "제약 위반량의 합"), scientific(now.violation)],
                 [t("QP of the next step", "다음 step의 QP"), play.frame === steps.length - 1 ? "–" : following.elastic ? t("infeasible, relaxed", "infeasible, 완화해서 풂") : "feasible"],
                 [t("step size t", "step size t"), play.frame ? `${now.length.toFixed(3)}${now.corrected ? t(", corrected", ", correction 적용") : ""}` : "–"],
                 [t("clearance of the segments", "선분과 장애물의 간격"), `${(100 * clearance(task, now.x)).toFixed(1)} cm`],
