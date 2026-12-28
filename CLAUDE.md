@@ -1,6 +1,18 @@
 # control_and_optimizatin_basic
 
-Convex optimization과 제어 학습 사이트. 읽는 순서는 convex set, function, problem, least squares, duality, descent, KKT system, interior point, linear system, stability, PID, pole, stability margin, controllability, system identification, LQR, LQG, iLQR, MPC, CBF이다.
+Convex optimization과 제어 학습 사이트. 읽는 순서는 다음과 같다.
+
+- convex optimization: convex set, function, problem, least squares, duality, semidefinite programming
+- optimization algorithm: descent, KKT system, nonlinear least squares, interior point, augmented Lagrangian, ADMM, SQP
+- classical feedback control: linear system, stability, PID, pole, stability margin, loop shaping, cascade control, digital control
+- state space: controllability, observer, Kalman filter, system identification
+- optimal control: HJB equation, LQR, LQG, minimum principle, time-varying LQR, iLQR, direct transcription
+- MPC: MPC, invariant set과 안정성, nonlinear MPC
+- nonlinear control: input-to-state stability와 passivity, feedback linearization, sliding mode, adaptive control
+- robust control: model uncertainty
+- safety와 robot: CBF, whole-body control, 다리 로봇의 convex MPC
+
+구조와 규칙은 다음과 같다.
 
 - `python/copt/`: numpy 구현. 사이트에 소스로 그대로 보이므로 주석은 영어로 쓴다. 외부 solver를 쓰지 않으며, 모든 QP는 `convex/qp.py`로 푼다.
 - `document/src/engine/`: 같은 계산의 TypeScript 구현. 주석은 영어. 두 구현이 같은 숫자를 내는지 `yarn check:parity`로 확인한다. Python을 고치면 `python -m copt.export_golden`으로 `document/scripts/golden.json`을 다시 만든다.
