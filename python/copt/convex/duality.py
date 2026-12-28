@@ -1,6 +1,6 @@
-"""A fingertip pulled by a spring towards a target behind rigid walls.
+"""A fingertip pulled by a spring toward a target behind rigid walls.
 
-minimise (k/2) |x - c|^2   subject to   Gx <= h
+minimize (k/2) |x - c|^2   subject to   Gx <= h
 
 The rows of G are the unit normals of the walls, so a multiplier is a contact force in newtons.
 """
@@ -20,7 +20,7 @@ OFFSETS = np.array([0.0, 0.5, 0.6])
 @dataclass(frozen=True)
 class Ascent:
     multipliers: Array
-    x: Array  # minimiser of the Lagrangian
+    x: Array  # minimizer of the Lagrangian
     dual: float  # g(multipliers), a lower bound on the optimal value
 
 

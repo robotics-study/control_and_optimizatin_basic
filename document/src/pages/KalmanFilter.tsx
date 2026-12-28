@@ -49,7 +49,7 @@ const KalmanFilter = () => {
                     x와 y가 jointly Gaussian이고 평균이 <M x="\mu_x, \mu_y"/>, covariance의 블록이 <M x="\Sigma_{xx}, \Sigma_{xy}, \Sigma_{yy}"/>이며 <M x="\Sigma_{yy}"/>의 역행렬이 있다고 하자. y가 주어지면 x는 다음의 평균과 covariance를 갖는 Gaussian이다.
                 </p>}/>
                 <Equation x="\mathbb{E}[x \mid y] = \mu_x + \Sigma_{xy}\Sigma_{yy}^{-1}(y - \mu_y), \qquad \operatorname{cov}(x \mid y) = \Sigma_{xx} - \Sigma_{xy}\Sigma_{yy}^{-1}\Sigma_{xy}^\top" terms={[
-                    ["\\mu_x, \\mu_y", t("means of x and y", "x와 y의 평균")], ["\\Sigma_{xx}, \\Sigma_{yy}", t("covariances of x and y", "x와 y의 covariance")], ["\\Sigma_{xy}", t("cross-covariance E[(x − μₓ)(y − μ_y)ᵀ]", "cross-covariance E[(x − μₓ)(y − μ_y)ᵀ]")],
+                    ["\\mu_x, \\mu_y", t("means of x and y", "x와 y의 평균")], ["\\Sigma_{xx}, \\Sigma_{yy}", t("covariances of x and y", "x와 y의 covariance")], ["\\Sigma_{xy}", <T en={<>cross-covariance E[(x − μₓ)(y − μ<sub>y</sub>)ᵀ]</>} ko={<>cross-covariance E[(x − μₓ)(y − μ<sub>y</sub>)ᵀ]</>}/>],
                 ]}/>
             </Theorem>
             <Proof>
@@ -108,7 +108,7 @@ const KalmanFilter = () => {
 
             <h2>{t("Derivation by Least Squares", "Least squares를 이용한 유도")}</h2>
             <T en={<p>
-                The same result follows without conditional distributions. The most probable trajectory given the measurements maximises the product of all Gaussian densities. Taking −2 log turns this into a weighted <Link to={to("/algo/least-squares")}>least-squares</Link> problem in <M x="x_0, \dots, x_k"/>:
+                The same result follows without conditional distributions. The most probable trajectory given the measurements maximizes the product of all Gaussian densities. Taking −2 log turns this into a weighted <Link to={to("/algo/least-squares")}>least-squares</Link> problem in <M x="x_0, \dots, x_k"/>:
             </p>} ko={<p>
                 Conditional distribution을 쓰지 않아도 같은 결과를 얻을 수 있다. 측정값이 주어졌을 때 가장 확률이 높은 trajectory는 모든 Gaussian density의 곱을 최대로 한다. −2 log를 취하면 이는 <M x="x_0, \dots, x_k"/>에 대한 weighted <Link to={to("/algo/least-squares")}>least-squares</Link> problem이 된다.
             </p>}/>
@@ -133,11 +133,11 @@ const KalmanFilter = () => {
             <Proof>
                 <T en={<>
                     <p>
-                        <b>One minimisation.</b> Consider <M x="\min_\xi \lVert \xi \rVert^2_{P^{-1}} + \lVert e - H\xi \rVert^2_{M^{-1}}"/> and let <M x="S = HPH^\top + M"/>. Setting the gradient to zero gives <M x="(P^{-1} + H^\top M^{-1}H)\xi = H^\top M^{-1}e"/>. The vector <M x="\xi^\star = PH^\top S^{-1}e"/> solves it, because{" "}
-                        <M x="(P^{-1} + H^\top M^{-1}H)PH^\top = H^\top M^{-1}(M + HPH^\top) = H^\top M^{-1}S"/>. At the minimiser <M x="e - H\xi^\star = MS^{-1}e"/>, and the minimum is <M x="e^\top S^{-1}(HPH^\top + M)S^{-1}e = e^\top S^{-1}e"/>.
+                        <b>One minimization.</b> Consider <M x="\min_\xi \lVert \xi \rVert^2_{P^{-1}} + \lVert e - H\xi \rVert^2_{M^{-1}}"/> and let <M x="S = HPH^\top + M"/>. Setting the gradient to zero gives <M x="(P^{-1} + H^\top M^{-1}H)\xi = H^\top M^{-1}e"/>. The vector <M x="\xi^\star = PH^\top S^{-1}e"/> solves it, because{" "}
+                        <M x="(P^{-1} + H^\top M^{-1}H)PH^\top = H^\top M^{-1}(M + HPH^\top) = H^\top M^{-1}S"/>. At the minimizer <M x="e - H\xi^\star = MS^{-1}e"/>, and the minimum is <M x="e^\top S^{-1}(HPH^\top + M)S^{-1}e = e^\top S^{-1}e"/>.
                     </p>
                     <p>
-                        <b>Update.</b> Adding the term of <M x="y_k"/> to <M x="\lVert x - \hat x_k^- \rVert^2"/> is this problem with <M x="\xi = x - \hat x_k^-"/>, e = νₖ, H = C and M = V. The minimiser is <M x="\hat x_k^- + K_k\nu_k"/>. The Hessian of a quadratic function determines it up to minimiser and constant, and here it is{" "}
+                        <b>Update.</b> Adding the term of <M x="y_k"/> to <M x="\lVert x - \hat x_k^- \rVert^2"/> is this problem with <M x="\xi = x - \hat x_k^-"/>, e = νₖ, H = C and M = V. The minimizer is <M x="\hat x_k^- + K_k\nu_k"/>. The Hessian of a quadratic function determines it up to minimizer and constant, and here it is{" "}
                         <M x="(P_k^-)^{-1} + C^\top V^{-1}C"/>. Its inverse is <M x="(I - K_kC)P_k^-"/>, since <M x="((P_k^-)^{-1} + C^\top V^{-1}C)K_k = C^\top V^{-1}"/> by the identity above.
                     </p>
                     <p>
@@ -158,7 +158,7 @@ const KalmanFilter = () => {
                 </>}/>
             </Proof>
             <T en={<p>
-                In the scalar example the first update minimises x²/4 + (5 − x)². The derivative x/2 − 2(5 − x) vanishes at x = 4, and half of the second derivative is 1/4 + 1 = 1/0.8. The inverse covariances add, so every measurement reduces the uncertainty. The least-squares view also shows how the filter can be changed. A constraint or a robust loss can be added
+                In the scalar example the first update minimizes x²/4 + (5 − x)². The derivative x/2 − 2(5 − x) vanishes at x = 4, and half of the second derivative is 1/4 + 1 = 1/0.8. The inverse covariances add, so every measurement reduces the uncertainty. The least-squares view also shows how the filter can be changed. A constraint or a robust loss can be added
                 to the objective, and several past states can be kept, but the recursion with a mean and a covariance is then no longer exact.
             </p>} ko={<p>
                 Scalar 예제의 첫 update는 x²/4 + (5 − x)²을 최소화하는 것이다. 도함수 x/2 − 2(5 − x)는 x = 4에서 0이 되고, 2차 도함수의 절반은 1/4 + 1 = 1/0.8이다. Covariance의 역행렬이 더해지므로 측정할 때마다 불확실성이 줄어든다. Least squares로 보면 filter를 어떻게 바꿀 수 있는지도 알 수 있다. 목적 함수에 제약이나 robust loss를 넣거나 과거의
@@ -175,7 +175,7 @@ const KalmanFilter = () => {
                 ["P(K)", t("new term: covariance of the error after an update with the gain K", "새로 추가된 항. gain K로 update한 뒤의 오차 covariance")], ["K^\\star", t("the Kalman gain", "Kalman gain")], ["P^-", t("covariance before the update", "update 전의 covariance")], ["S", t("covariance CP⁻Cᵀ + V of the innovation", "innovation의 covariance CP⁻Cᵀ + V")], ["C, V", t("output matrix and covariance of the measurement noise", "output matrix와 measurement noise의 covariance")],
             ]}/>
             <T en={<p>
-                The second line follows by expanding the first one to <M x="P^- - KCP^- - P^-C^\top K^\top + KSK^\top"/> and completing the square with <M x="P^-C^\top = K^\star S"/>. Since S is positive definite, P(K) − P(K*) is positive semidefinite for every K. The Kalman gain therefore minimises the variance of every linear combination of the states at once. This argument uses only means and
+                The second line follows by expanding the first one to <M x="P^- - KCP^- - P^-C^\top K^\top + KSK^\top"/> and completing the square with <M x="P^-C^\top = K^\star S"/>. Since S is positive definite, P(K) − P(K*) is positive semidefinite for every K. The Kalman gain therefore minimizes the variance of every linear combination of the states at once. This argument uses only means and
                 covariances. Without the assumption of Gaussian noise the filter is still the best linear estimator, although a nonlinear one can be better.
             </p>} ko={<p>
                 첫 줄을 전개하면 <M x="P^- - KCP^- - P^-C^\top K^\top + KSK^\top"/>이고, <M x="P^-C^\top = K^\star S"/>를 써서 completing the square를 하면 둘째 줄을 얻는다. S가 positive definite이므로 모든 K에서 P(K) − P(K*)는 positive semidefinite이다. 따라서 Kalman gain은 상태의 모든 선형 결합의 variance를 한꺼번에 최소로 한다. 이 논증은 평균과
@@ -219,7 +219,7 @@ const KalmanFilter = () => {
             </table>
             <T en={<p>
                 The convergence theorem of LQR transfers as well. If (A, C) is detectable, V ≻ 0 and (A, G) with W = GG<sup>⊤</sup> is stabilizable, then the covariance converges to the same matrix from every <M x="P_0^- \succeq 0"/>, and the error dynamics are stable. The condition on G is important in practice. With W = 0 the model is
-                assumed to be perfect. The gain for a constant state then tends to zero, and the effect of every unmodelled disturbance accumulates.
+                assumed to be perfect. The gain for a constant state then tends to zero, and the effect of every unmodeled disturbance accumulates.
             </p>} ko={<p>
                 LQR의 수렴 정리도 그대로 옮겨진다. (A, C)가 detectable이고 V ≻ 0이며 W = GG<sup>⊤</sup>인 (A, G)가 stabilizable이면, covariance는 모든 <M x="P_0^- \succeq 0"/>에서 같은 행렬로 수렴하고 오차 dynamics는 안정하다. G에 대한 조건은 실제로도 중요하다. W = 0이면 모델이 완벽하다고 가정하는 것이므로 상수인 상태에서는 K가 0으로 수렴하고,
                 모델에 없는 disturbance의 영향이 계속 쌓인다.
@@ -232,7 +232,7 @@ const KalmanFilter = () => {
                 구한 최솟값과 같다. 표 2는 cart-pole에서 두 설계를 비교한 것이다.
             </p>}/>
             <table>
-                <caption>{t("Table 2. Stationary standard deviation of the predicted state, computed from the linearised cart-pole. Period 0.02 s, p and θ measured with 2 mm and 0.005 rad, disturbances of 0.01 m/s and 0.02 rad/s per period. The observers have all poles at −α.",
+                <caption>{t("Table 2. Stationary standard deviation of the predicted state, computed from the linearized cart-pole. Period 0.02 s, p and θ measured with 2 mm and 0.005 rad, disturbances of 0.01 m/s and 0.02 rad/s per period. The observers have all poles at −α.",
                     "표 2. 선형화한 cart-pole에서 계산한 예측 상태의 stationary 표준편차. 주기 0.02 s, p와 θ를 2 mm와 0.005 rad의 표준편차로 측정, disturbance는 주기마다 0.01 m/s와 0.02 rad/s. Observer의 pole은 모두 −α에 있다.")}</caption>
                 <thead><tr><th/><th>p (mm)</th><th>θ (mrad)</th><th><M x="\dot p"/> (mm/s)</th><th><M x="\dot\theta"/> (mrad/s)</th></tr></thead>
                 <tbody>
@@ -256,7 +256,7 @@ const KalmanFilter = () => {
             </p>}/>
             <Equation x="\begin{gathered} \hat x_{k+1}^- = f(\hat x_k, u_k), \quad P_{k+1}^- = A_k P_k A_k^\top + W, \quad \nu_k = y_k - h(\hat x_k^-), \\ A_k = \frac{\partial f}{\partial x}(\hat x_k, u_k), \qquad C_k = \frac{\partial h}{\partial x}(\hat x_k^-) \end{gathered}" terms={[
                 ["f, h", t("new term: nonlinear dynamics over one period and measurement function", "새로 추가된 항. 한 주기 동안의 비선형 dynamics와 measurement function")], ["A_k, C_k", t("new term: Jacobians at the current estimate, used in place of A and C in the gain and the covariance", "새로 추가된 항. 현재 추정값에서의 Jacobian. gain과 covariance의 식에서 A와 C 대신 쓴다")],
-                ["\\hat x_k^-, \\hat x_k", t("estimate before and after the measurement yₖ", "측정값 yₖ를 쓰기 전과 쓴 뒤의 추정값")], ["P_k", t("covariance computed from the linearisation", "linearization으로 계산한 covariance")], ["\\nu_k", t("innovation", "innovation")], ["W, u_k", t("covariance of the process noise and input", "process noise의 covariance와 입력")],
+                ["\\hat x_k^-, \\hat x_k", t("estimate before and after the measurement yₖ", "측정값 yₖ를 쓰기 전과 쓴 뒤의 추정값")], ["P_k", t("covariance computed from the linearization", "linearization으로 계산한 covariance")], ["\\nu_k", t("innovation", "innovation")], ["W, u_k", t("covariance of the process noise and input", "process noise의 covariance와 입력")],
             ]}/>
             <T en={<p>
                 The mean is propagated through the nonlinear functions, and only the covariance uses the Jacobians. The update equals one <Link to={to("/algo/nonlinear-least-squares")}>Gauss-Newton step</Link> from the predicted state. Three properties of the linear filter are lost. The matrix P is an approximation and not the covariance of the error. The gain depends on the estimate, so it cannot be computed in advance. The optimality and the stability
@@ -298,7 +298,7 @@ const KalmanFilter = () => {
 
             <h2>{t("Divergence of the Extended Filter", "Extended filter의 발산")}</h2>
             <T en={<p>
-                In the demo the pole falls from 1.5 rad, the cart rolls freely, and only the cart position is measured. The linearised plant is observable from p, so the angle can be inferred from the reaction of the cart. Table 3 varies the error of the first estimate of the angle. The filter assumes the standard deviation <M x="\sigma_0"/> for this error.
+                In the demo the pole falls from 1.5 rad, the cart rolls freely, and only the cart position is measured. The linearized plant is observable from p, so the angle can be inferred from the reaction of the cart. Table 3 varies the error of the first estimate of the angle. The filter assumes the standard deviation <M x="\sigma_0"/> for this error.
             </p>} ko={<p>
                 데모에서는 카트가 자유롭게 구르는 동안 막대가 1.5 rad에서 떨어지고, 카트의 위치만 측정한다. 선형화한 plant는 p만으로 observable이므로 카트의 반작용에서 각도를 추정할 수 있다. 표 3은 각도의 첫 추정값에 오차를 준 결과이다. Filter는 이 오차의 표준편차를 <M x="\sigma_0"/>으로 가정한다.
             </p>}/>
@@ -339,7 +339,7 @@ const KalmanFilter = () => {
 
             <h2>{t("Choice of the Covariances", "Covariance의 선택")}</h2>
             <T en={<p>
-                V can be measured as the variance of a sensor at rest. W stands for all that the model omits, such as friction, unknown forces and discretisation, and is mostly a design parameter. Scaling both matrices by the same factor does not change the gain, so only the ratio matters for the estimate, and the absolute size matters for P.
+                V can be measured as the variance of a sensor at rest. W stands for all that the model omits, such as friction, unknown forces and discretization, and is mostly a design parameter. Scaling both matrices by the same factor does not change the gain, so only the ratio matters for the estimate, and the absolute size matters for P.
                 The average of <M x="\nu^\top S^{-1}\nu"/> serves as a check. A value well above q shows that W or V is too small or that the model is wrong. A value well below q shows that they are too large.
             </p>} ko={<p>
                 V는 정지한 상태에서 sensor 값의 variance를 재어 정할 수 있다. W는 마찰, 모델에 없는 힘, 이산화 오차처럼 모델에서 빠진 모든 것을 나타내며, 대개 설계 변수로 다룬다. 두 행렬에 같은 배수를 곱해도 gain은 변하지 않는다. 따라서 추정값에는 둘의 비율만 영향을 주고, 절대적인 크기는 P에 영향을 준다.

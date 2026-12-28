@@ -80,7 +80,7 @@ const UncertaintyLab = () => {
             <Player play={play} unit={`${seconds(play.frame).toFixed(2)} s`}/>
             <div className="sliders">
                 <Slider name="Kₚ" unit="N/m" value={d.kp} range={[0.5, 20, 0.5]} onChange={(kp) => setD({...d, kp})}/>
-                <Slider name="K_d" unit="N s/m" value={d.kd} range={[0.5, 12, 0.25]} onChange={(kd) => setD({...d, kd})}/>
+                <Slider name={<>K<sub>d</sub></>} unit="N s/m" value={d.kd} range={[0.5, 12, 0.25]} onChange={(kd) => setD({...d, kd})}/>
                 <Slider name="time delay T" unit="s" value={d.delay} range={[0, 0.3, 0.005]} onChange={(delay) => setD({...d, delay})}/>
                 <Slider name={t("spread of 1/m", "1/m의 변동 폭")} value={f.spread} range={[0, 0.8, 0.05]} onChange={(spread) => setF({...f, spread})}/>
                 <Slider name={t("largest motor lag", "가장 큰 motor lag")} unit="s" value={f.slowest} range={[0.05, 0.4, 0.01]} onChange={(slowest) => setF({...f, slowest})}/>

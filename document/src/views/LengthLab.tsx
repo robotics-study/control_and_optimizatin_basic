@@ -30,7 +30,7 @@ const build = (world: THREE.Group) => {
     const [graph, marks, swing] = [new THREE.Group(), new THREE.Group(), new THREE.Group()]
     swing.position.set(PENDULUM, 0, 0.5)
     world.add(floor(HALF, 0.4, -0.02), graph, marks, swing, block([0.5, 0.3, 0.5], INK.steel, [PENDULUM, 0, 0.23]),
-        label("θ", [HALF + 0.2, -HALF, 0], 0.22), label("l²ω", [-HALF, HALF + 0.3, 0], 0.22))
+        label("θ", [HALF + 0.2, -HALF, 0], 0.22), label("l²ω", [-HALF - 0.35, 0, 0], 0.22))
     let drawn: Matrix | null = null
     return {
         show: ({p, bound, path, now, length}: State) => {

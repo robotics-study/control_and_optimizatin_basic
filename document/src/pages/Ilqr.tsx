@@ -17,8 +17,8 @@ const Ilqr = () => {
     return (
         <>
             <T en={<p>
-                Swinging a pole up from its hanging position is outside the reach of a single linearisation. The iterative linear quadratic
-                regulator (iLQR) linearises the dynamics along a trajectory, solves an LQR problem for the deviation and repeats (Li and Todorov, 2004).
+                Swinging a pole up from its hanging position is outside the reach of a single linearization. The iterative linear quadratic
+                regulator (iLQR) linearizes the dynamics along a trajectory, solves an LQR problem for the deviation and repeats (Li and Todorov, 2004).
                 It is Newton's method adapted to the structure of optimal control.
             </p>} ko={<p>
                 매달린 막대를 세우는 swing-up은 한 점에서의 linearization으로 다룰 수 없다. iLQR(iterative linear quadratic regulator)은 trajectory를 따라
@@ -86,20 +86,20 @@ const Ilqr = () => {
 
             <h2>Backward pass</h2>
             <T en={<p>
-                At the last step the cost-to-go is the final cost, so <M x="V_x = Q_f \tilde x_N"/> and <M x="V_{xx} = Q_f"/>. For the earlier steps the model is minimised over δu. Its gradient{" "}
+                At the last step the cost-to-go is the final cost, so <M x="V_x = Q_f \tilde x_N"/> and <M x="V_{xx} = Q_f"/>. For the earlier steps the model is minimized over δu. Its gradient{" "}
                 <M x="Q_u + Q_{ux}\delta x + Q_{uu}\delta u"/> vanishes for
             </p>} ko={<p>
                 마지막 step의 cost-to-go는 마지막 상태의 비용이므로 <M x="V_x = Q_f \tilde x_N"/>, <M x="V_{xx} = Q_f"/>이다. 그 앞의 step에서는 이 모델을 δu에 대해 최소화한다. Gradient{" "}
                 <M x="Q_u + Q_{ux}\delta x + Q_{uu}\delta u"/>를 0으로 두면 다음을 얻는다.
             </p>}/>
             <Equation x="\begin{gathered} \delta u = -k - K \delta x, \qquad k = Q_{uu}^{-1} Q_u, \qquad K = Q_{uu}^{-1} Q_{ux}, \\ V_x = Q_x - Q_{ux}^\top k, \qquad V_{xx} = Q_{xx} - Q_{ux}^\top K \end{gathered}" terms={[
-                ["k", t("new term: feedforward correction", "새로 추가된 항. feedforward 보정")], ["K", t("feedback gain, the LQR gain of the linearised problem", "feedback gain. linearized problem의 LQR gain")],
+                ["k", t("new term: feedforward correction", "새로 추가된 항. feedforward 보정")], ["K", t("feedback gain, the LQR gain of the linearized problem", "feedback gain. linearized problem의 LQR gain")],
                 ["V_x, V_{xx}", t("derivatives of the cost-to-go at step k", "step k에서 cost-to-go의 도함수")], ["\\delta x, \\delta u", t("deviations from the current trajectory", "현재 trajectory에서의 deviation")], ["Q_{(\\cdot)}", t("derivatives of 𝒬 as above", "위에서 정의한 𝒬의 도함수")],
             ]}/>
             <Proof title={t("value update and positive definiteness", "value update와 positive definite 여부")}>
                 <T en={<p>
                     Completing the square turns the terms with δu into{" "}
-                    <M x="\tfrac12 (\delta u + k + K\delta x)^\top Q_{uu} (\delta u + k + K\delta x) - \tfrac12 (k + K\delta x)^\top Q_{uu} (k + K\delta x)"/>. At the minimiser the first part is zero. Expanding the second with{" "}
+                    <M x="\tfrac12 (\delta u + k + K\delta x)^\top Q_{uu} (\delta u + k + K\delta x) - \tfrac12 (k + K\delta x)^\top Q_{uu} (k + K\delta x)"/>. At the minimizer the first part is zero. Expanding the second with{" "}
                     <M x="Q_{uu}k = Q_u"/> and <M x="Q_{uu}K = Q_{ux}"/> gives the constant <M x="-\tfrac12 Q_u^\top k"/>, the linear term <M x="-(Q_{ux}^\top k)^\top \delta x"/> and the quadratic term{" "}
                     <M x="-\tfrac12 \delta x^\top Q_{ux}^\top K \delta x"/>. Adding <M x="Q_x"/> and <M x="Q_{xx}"/> yields the update. If <M x="V'_{xx} \succeq 0"/>, then <M x="Q_{uu} \succeq R \succ 0"/>, so the inverse exists. The quadratic part
                     of 𝒬 is then a sum of nonnegative terms, and so is its minimum <M x="\tfrac12\delta x^\top V_{xx}\delta x"/>. By induction from <M x="Q_f \succeq 0"/> this holds for all steps. ∎
@@ -148,7 +148,7 @@ const Ilqr = () => {
             <Proof>
                 <T en={<>
                     <p>
-                        <b>Model.</b> Insert δu = −sk − Kδx into the square of the previous proof. The first part becomes <M x="\tfrac12 (1 - s)^2 k^\top Q_{uu} k"/>, which does not depend on δx. Compared with the minimiser, each step thus adds
+                        <b>Model.</b> Insert δu = −sk − Kδx into the square of the previous proof. The first part becomes <M x="\tfrac12 (1 - s)^2 k^\top Q_{uu} k"/>, which does not depend on δx. Compared with the minimizer, each step thus adds
                         this constant, and the gradients and Hessians of V are those of the backward pass for every s. A step contributes <M x="-\tfrac12 k^\top Q_{uu} k + \tfrac12 (1 - s)^2 k^\top Q_{uu} k = (\tfrac{s^2}{2} - s) k^\top Q_{uu} k"/>, and{" "}
                         <M x="Q_{uu}k = Q_u"/> gives both forms.
                     </p>
@@ -244,7 +244,7 @@ const Ilqr = () => {
             </p>}/>
             <T en={<p>
                 The omission has a precise meaning. The cost is a sum of squares, J(U) = ½‖ρ(U)‖², where the residual ρ stacks <M x="Q^{1/2}\tilde x_k"/>, <M x="R^{1/2}u_k"/> and <M x="Q_f^{1/2}\tilde x_N"/>. Its Hessian is <M x="G^\top G + \sum_i \rho_i \nabla^2 \rho_i"/> with the Jacobian G of ρ.
-                The <Link to={to("/algo/nonlinear-least-squares")}>Gauss-Newton method</Link> keeps only <M x="G^\top G"/>. This is the Hessian obtained when the states are replaced by their linearisation in U, which is exactly the model of iLQR. The backward pass thus solves the Gauss-Newton system without forming it, and only the
+                The <Link to={to("/algo/nonlinear-least-squares")}>Gauss-Newton method</Link> keeps only <M x="G^\top G"/>. This is the Hessian obtained when the states are replaced by their linearization in U, which is exactly the model of iLQR. The backward pass thus solves the Gauss-Newton system without forming it, and only the
                 rollout with feedback on the nonlinear dynamics differs (Giftthaler et al., 2018).
             </p>} ko={<p>
                 이 생략에는 분명한 의미가 있다. 비용은 제곱의 합 J(U) = ½‖ρ(U)‖²이다. Residual ρ는 <M x="Q^{1/2}\tilde x_k"/>, <M x="R^{1/2}u_k"/>, <M x="Q_f^{1/2}\tilde x_N"/>을 쌓은 벡터이다. ρ의 Jacobian을 G라고 하면 J의 Hessian은{" "}
@@ -276,17 +276,17 @@ const Ilqr = () => {
 
             <h2>Regularization</h2>
             <T en={<p>
-                Far from the solution a full step can leave the region in which the linearisation is valid. The implementation then penalises the change of the input. Adding <M x="\tfrac{\nu}{2}\lVert\delta u\rVert^2"/> to 𝒬 changes only one matrix:
+                Far from the solution a full step can leave the region in which the linearization is valid. The implementation then penalizes the change of the input. Adding <M x="\tfrac{\nu}{2}\lVert\delta u\rVert^2"/> to 𝒬 changes only one matrix:
             </p>} ko={<p>
                 해에서 먼 곳에서 full step을 쓰면 linearization이 유효한 영역을 벗어날 수 있다. 이때 구현에서는 입력의 변화에 penalty를 둔다. 𝒬에 <M x="\tfrac{\nu}{2}\lVert\delta u\rVert^2"/>을 더하면 행렬 하나만 바뀐다.
             </p>}/>
             <Equation x="\tilde Q_{uu} = R + B^\top V'_{xx} B + \nu I, \qquad k = \tilde Q_{uu}^{-1} Q_u, \quad K = \tilde Q_{uu}^{-1} Q_{ux}" terms={[
-                ["\\nu", t("new term: regularization parameter, raised when a step fails and lowered when it succeeds", "새로 추가된 항. regularization parameter. step이 실패하면 키우고 성공하면 줄인다")], ["\\tilde Q_{uu}", t("new term: regularised second derivative with respect to the input", "새로 추가된 항. 입력에 대한 2차 도함수에 νI를 더한 것")],
+                ["\\nu", t("new term: regularization parameter, raised when a step fails and lowered when it succeeds", "새로 추가된 항. regularization parameter. step이 실패하면 키우고 성공하면 줄인다")], ["\\tilde Q_{uu}", t("new term: regularized second derivative with respect to the input", "새로 추가된 항. 입력에 대한 2차 도함수에 νI를 더한 것")],
                 ["Q_u, Q_{ux}", t("derivatives of 𝒬 as above", "위에서 정의한 𝒬의 도함수")], ["R, B, V'_{xx}", t("input cost, input Jacobian and Hessian of the cost-to-go", "입력 비용, 입력에 대한 Jacobian, cost-to-go의 Hessian")], ["k, K", t("feedforward correction and feedback gain", "feedforward 보정과 feedback gain")], ["I", t("identity matrix", "단위행렬")],
             ]}/>
             <T en={<p>
                 For ν = 0 this is the Gauss-Newton step. For large ν the correction tends to <M x="Q_u/\nu"/>, a short gradient step, and K tends to zero. The second part of the theorem above holds for every ν, because its proof uses only <M x="V_x = Q_x - K^\top Q_u"/>. The value update of the
-                implementation keeps the formulas <M x="V_x = Q_x - Q_{ux}^\top k"/> and <M x="V_{xx} = Q_{xx} - Q_{ux}^\top K"/>, so <M x="V_{xx}"/> includes the penalty. Tassa et al. (2012) subtract it again and add the regularization to <M x="V'_{xx}"/> instead. This penalises deviations of the
+                implementation keeps the formulas <M x="V_x = Q_x - Q_{ux}^\top k"/> and <M x="V_{xx} = Q_{xx} - Q_{ux}^\top K"/>, so <M x="V_{xx}"/> includes the penalty. Tassa et al. (2012) subtract it again and add the regularization to <M x="V'_{xx}"/> instead. This penalizes deviations of the
                 state, and the feedback gains do not vanish for large values.
             </p>} ko={<p>
                 ν = 0이면 Gauss-Newton step이다. ν가 크면 보정은 짧은 gradient step인 <M x="Q_u/\nu"/>에 가까워지고 K는 0에 가까워진다. 위 정리의 둘째 부분은 증명에서 <M x="V_x = Q_x - K^\top Q_u"/>만 쓰므로 모든 ν에서 성립한다. 구현의 value update는{" "}
@@ -298,7 +298,7 @@ const Ilqr = () => {
     X ← rollout of U from x₀;   ν ← 1
     repeat:
         for k in N−1, …, 0:                              # 1
-            linearise f at (xₖ, uₖ) and compute kₖ, Kₖ
+            linearize f at (xₖ, uₖ) and compute kₖ, Kₖ
         for a in 1, 0.5, 0.25, 0.1, 0.03:                # 2
             x̂₀ ← x₀
             for k in 0, …, N−1:
@@ -310,7 +310,7 @@ const Ilqr = () => {
         else: ν ← 10 ν                                   # 4
     until the relative decrease is small`} steps={[
                 {
-                    en: "The backward pass is a Riccati recursion along the current trajectory, regularised by ν.",
+                    en: "The backward pass is a Riccati recursion along the current trajectory, regularized by ν.",
                     ko: "Backward pass는 현재 trajectory를 따르는 Riccati recursion이며 ν로 regularization한다.",
                 },
                 {
@@ -318,11 +318,11 @@ const Ilqr = () => {
                     ko: "Forward pass는 비선형 dynamics를 시뮬레이션한다. Line search는 feedforward 항의 크기만 조절한다.",
                 },
                 {
-                    en: "An accepted trajectory becomes the next linearisation point, and the regularisation decreases.",
+                    en: "An accepted trajectory becomes the next linearization point, and the regularization decreases.",
                     ko: "받아들인 trajectory가 다음 linearization 지점이 되며, regularization을 줄인다.",
                 },
                 {
-                    en: "If no step size lowers the cost, the regularisation increases and the backward pass is repeated.",
+                    en: "If no step size lowers the cost, the regularization increases and the backward pass is repeated.",
                     ko: "어떤 step size로도 비용이 줄지 않으면 regularization을 늘리고 backward pass를 다시 계산한다.",
                 },
             ]}/>
@@ -341,7 +341,7 @@ const Ilqr = () => {
             <h2>{t("Results", "결과")}</h2>
             <T en={<p>
                 Starting from zero input the cost falls from 2010.9 to 41.5 in 94 accepted iterations, with a stopping tolerance of 1e-5 relative
-                decrease. The final state is within 0.01 of the goal in every component, and the largest force is 13.2 N. The back-and-forth motion of the cart, which pumps energy into the pole, is not prescribed by the cost and results from the optimisation.
+                decrease. The final state is within 0.01 of the goal in every component, and the largest force is 13.2 N. The back-and-forth motion of the cart, which pumps energy into the pole, is not prescribed by the cost and results from the optimization.
             </p>} ko={<p>
                 입력 0에서 시작하여 비용이 2010.9에서 41.5로 줄어든다. 받아들인 반복은 94회이고, 상대 감소량이 1e-5보다 작아지면 멈춘다. 마지막
                 상태는 모든 성분에서 목표와의 차이가 0.01 이내이고 최대 힘은 13.2 N이다. 카트를 좌우로 움직여 막대의 에너지를 키우는 동작은 cost에 따로 넣지 않았으며 최적화의 결과로 나온다.
@@ -363,7 +363,7 @@ const Ilqr = () => {
             </table>
             <T en={<p>
                 The gains K are a by-product of the backward pass. Table 3 perturbs the start angle. The plan alone misses the goal even for an error of 0.01 rad, because the upright state is unstable and the error grows during the last part of the motion. With{" "}
-                <M x="u = u_k - K_k(x - x_k)"/> the state returns to the planned trajectory. This holds for the model used in the optimisation and without a force limit. The page on{" "}
+                <M x="u = u_k - K_k(x - x_k)"/> the state returns to the planned trajectory. This holds for the model used in the optimization and without a force limit. The page on{" "}
                 <Link to={to("/algo/tvlqr")}>time-varying LQR</Link> designs separate gains for this plan and tests them with pushes, friction and a force limit.
             </p>} ko={<p>
                 Gain K는 backward pass에서 함께 얻는다. 표 3에서는 시작 각도에 오차를 준다. 계획한 입력만 쓰면 오차가 0.01 rad여도 목표를 놓친다. Upright position이 불안정하여 운동의 마지막 부분에서 오차가 커지기 때문이다.{" "}
@@ -381,7 +381,7 @@ const Ilqr = () => {
 
             <h2>{t("Constraints", "제약")}</h2>
             <T en={<p>
-                The basic algorithm has no constraints. Clipping the inputs in the forward pass alone is not a good remedy, since the backward pass would still count on corrections that are never applied. Tassa et al. (2014) minimise the model of every step subject to the input limits, which is a small box-constrained QP. For a single input
+                The basic algorithm has no constraints. Clipping the inputs in the forward pass alone is not a good remedy, since the backward pass would still count on corrections that are never applied. Tassa et al. (2014) minimize the model of every step subject to the input limits, which is a small box-constrained QP. For a single input
                 its solution is the unconstrained δu at δx = 0, clipped to the admissible interval. If it is clipped, the row of K is set to zero, because the input cannot react to δx.
             </p>} ko={<p>
                 기본 알고리즘에는 제약이 없다. Forward pass에서 입력을 자르기만 하는 것은 좋은 방법이 아니다. Backward pass에서는 여전히 실제로 적용되지 않을 보정을 전제로 계산하기 때문이다. Tassa et al.(2014)은 입력의 제한 아래에서 각 step의 모델을 최소화하며, 이는 작은
@@ -396,16 +396,16 @@ const Ilqr = () => {
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>
                 The method finds local solutions only. The coordinates matter as well: the cost of this page measures the distance to θ = 0, and the same pose reached by the opposite rotation, θ = 2π, would cost ½ · 400 · (2π)² ≈ 7900. The choice of the angle at the start thus fixes the direction of the swing. The first rollout uses the initial inputs without feedback, so for an unstable system over a long horizon it can diverge before the
-                optimisation begins. Multiple shooting methods, which keep the states as variables, address this (Giftthaler et al., 2018). Contacts and other discontinuities violate the assumption that f is differentiable.
+                optimization begins. <Link to={to("/algo/direct-transcription")}>Multiple shooting</Link> methods, which keep the states as variables, address this (Giftthaler et al., 2018). Contacts and other discontinuities violate the assumption that f is differentiable.
             </p>} ko={<p>
                 이 방법으로는 local solution만 구할 수 있다. 좌표의 선택도 영향을 준다. 이 페이지의 비용은 θ = 0까지의 거리를 재므로, 반대로 돌아 같은 자세에 도달한 θ = 2π의 비용은 ½ · 400 · (2π)² ≈ 7900이 된다. 따라서 시작 각도를 어떻게 적는지에 따라 회전 방향이 정해진다.
-                첫 rollout은 feedback 없이 초기 입력만 쓰므로, 불안정한 시스템에서 horizon이 길면 최적화를 시작하기도 전에 발산할 수 있다. 상태를 변수로 남기는 multiple shooting은 이 문제를 다룬다(Giftthaler et al., 2018). 접촉과 같은 불연속이 있으면 f가 미분 가능하다는 가정이
+                첫 rollout은 feedback 없이 초기 입력만 쓰므로, 불안정한 시스템에서 horizon이 길면 최적화를 시작하기도 전에 발산할 수 있다. 상태를 변수로 남기는 <Link to={to("/algo/direct-transcription")}>multiple shooting</Link>은 이 문제를 다룬다(Giftthaler et al., 2018). 접촉과 같은 불연속이 있으면 f가 미분 가능하다는 가정이
                 성립하지 않는다.
             </p>}/>
             <T en={<p>
-                Tassa et al. (2012) run the method as MPC. The solution of the previous sampling instant is the initial guess, and a single iteration is then often sufficient.
+                Tassa et al. (2012) run the method as MPC. The solution of the previous sampling instant is the initial guess, and a single iteration is then often sufficient. The page on <Link to={to("/algo/nonlinear-mpc")}>nonlinear MPC</Link> analyzes this principle for SQP.
             </p>} ko={<p>
-                Tassa et al.(2012)은 이 방법을 MPC로 실행한다. 이전 sampling instant의 해를 초기 추정으로 쓰며, 그러면 iteration 한 번으로 충분한 경우가 많다.
+                Tassa et al.(2012)은 이 방법을 MPC로 실행한다. 이전 sampling instant의 해를 초기 추정으로 쓰며, 그러면 iteration 한 번으로 충분한 경우가 많다. SQP에 대한 분석은 <Link to={to("/algo/nonlinear-mpc")}>nonlinear MPC</Link> 페이지에 있다.
             </p>}/>
 
             <h2>Implementation</h2>

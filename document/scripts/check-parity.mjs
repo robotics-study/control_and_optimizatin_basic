@@ -5,7 +5,7 @@ import {fileURLToPath} from "node:url"
 import {build} from "esbuild"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..")
-const names = ["sets", "functions", "descent", "qp", "barrier", "forces", "duality", "stability", "pid", "mpc", "cbf", "ilqr", "scenarios", "poles", "margins", "controllability", "clock", "noise", "observer", "kalman", "tracking", "linear", "regression", "kkt", "bode", "hjb", "pmp", "lqg", "dissipativity", "feedbackLinearization", "sliding", "leastSquares", "identify", "augmented", "admm", "limits", "detour", "sqp", "sysid", "cascade", "digital", "uncertainty", "adaptive", "quadruped", "wholeBody", "trot", "sdp", "commonLyapunov", "polytope", "invariant"]
+const names = ["sets", "functions", "descent", "qp", "barrier", "forces", "duality", "stability", "pid", "mpc", "cbf", "ilqr", "scenarios", "poles", "margins", "controllability", "clock", "noise", "observer", "kalman", "tracking", "linear", "regression", "kkt", "bode", "hjb", "pmp", "lqg", "dissipativity", "feedbackLinearization", "sliding", "leastSquares", "identify", "augmented", "admm", "limits", "detour", "sqp", "sysid", "cascade", "digital", "uncertainty", "adaptive", "quadruped", "wholeBody", "trot", "sdp", "commonLyapunov", "polytope", "invariant", "transcription", "nonlinearMpc"]
 const {outputFiles} = await build({
     stdin: {contents: names.map((n) => `export * as ${n} from "./src/engine/${n}"`).join("\n"), resolveDir: root},
     bundle: true, format: "esm", write: false,
@@ -274,6 +274,22 @@ got["equality newton"] = [centring.map((s) => s.x), centring.map((s) => s.y)]
         const {xs, plans} = invariant.simulate(mpc, start, 20)
         got[`feasible sets ${name}`] = [sets.map(polytope.vertices), sets.map(polytope.area)]
         got[`feasible sets ${name} loop`] = [xs, plans.map((p) => p.cost), plans[0].states]
+    }
+}
+{
+    const {transcription: t, nonlinearMpc: m, scenarios} = e
+    for (const method of ["shooting", "trapezoidal", "simpson"]) {
+        const at = scenarios.swingProgram(12, method, 0.7)
+        const s = t.optimize(at)
+        const some = every(7, t.between(at, s.plan))
+        got[`transcription ${method}`] = [s.steps.at(-1).cost, s.plan.xs, s.plan.us, s.before, s.after, t.errors(at, s.plan), some.map((r) => r.rest), some.map((r) => r.time), s.steps.length, s.switch]
+    }
+    const rounds = t.adapt(scenarios.swingProgram(12, "simpson", 0.7), 2e-3)
+    got["mesh refinement"] = [rounds.map((r) => r.t.mesh), rounds.at(-1).solved.plan.xs]
+    for (const [name, programs] of [["real-time", 1], ["converged", 20]]) {
+        const c = scenarios.swingMpc(12)
+        const loop = m.run(c, [0.1, 0.2, 0, 0], m.still(c, [0, 0, 0, 0]), 30, programs, {10: 0.1})
+        got[`nonlinear mpc ${name}`] = [loop.map((p) => p.x), loop.map((p) => p.u), loop[12].plan.xs, loop.map((p) => p.programs), m.cost(c, loop)]
     }
 }
 

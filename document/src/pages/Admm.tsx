@@ -226,7 +226,7 @@ const Admm = () => {
                 {en: "Convergence is guaranteed only if ρ changes finitely often, so practical implementations limit the number of changes.", ko: "ρ를 유한한 횟수만 바꿀 때 수렴이 보장되므로, 실제 구현에서는 바꾸는 횟수를 제한한다."},
             ]}/>
 
-            <h2>{t("Demo", "데모")}</h2>
+            <h2>Demo</h2>
             <T en={<p>
                 The problem is the QP of the cart-pole <Link to={to("/algo/mpc")}>MPC</Link> with N = 15 and hard limits on position and force: 15 variables and 60 rows. It is posed in two sets of variables. In the first the unknowns are the inputs u. In the second they are the deviations <M x="v_k = u_k + K x_k"/> from the{" "}
                 <Link to={to("/algo/lqr")}>LQR</Link> input along the prediction. Since the terminal cost is that of the LQR, completing the square at every stage leaves the cost <M x="\tfrac12 \sum_k v_k^\top (R + B^\top P B) v_k"/> plus a constant. Its condition number is 1, compared with 2923 for u.
@@ -296,7 +296,7 @@ const Admm = () => {
                 <li><b>Convex가 아닌 문제.</b> 증명에서 비용과 제약 집합의 convexity를 썼다. 제약 집합이 convex가 아니어도 같은 iteration을 실행할 수는 있지만 수렴이 보장되지 않는 heuristic이다.</li>
             </ul>}/>
 
-            <h2>{t("Implementation", "구현")}</h2>
+            <h2>Implementation</h2>
             <Source files={[{path: "python/copt/convex/admm.py", code: python}, {path: "python/copt/control/limits.py", code: limits}, {path: "document/src/engine/admm.ts", code: typescript}]}/>
             <References works={["osqp", "admm", "eckstein", "banjac", "ruiz", "proximal"]}/>
         </>

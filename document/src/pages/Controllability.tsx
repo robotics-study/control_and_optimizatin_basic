@@ -129,7 +129,7 @@ const Controllability = () => {
             <T en={<p>
                 The test has a direct meaning. The coordinate q = v*x along a left eigenvector obeys <M x="\dot q = \lambda q + v^*Bu"/>. If v*B = 0, no input affects q. Step 3 also shows what feedback can change: with
                 u = −Kx the block A₂₂ stays as it is, so its eigenvalues remain closed-loop poles for every K. The system is <b>stabilizable</b> if these uncontrollable modes are stable, that is, if the
-                rank condition holds for all λ with Re λ ≥ 0. Only then does a stabilising gain exist.
+                rank condition holds for all λ with Re λ ≥ 0. Only then does a stabilizing gain exist.
             </p>} ko={<p>
                 이 조건의 의미는 분명하다. Left eigenvector 방향의 좌표 q = v*x는 <M x="\dot q = \lambda q + v^*Bu"/>를 따르므로 v*B = 0이면 어떤 입력도 q에 영향을 주지 못한다. 증명 3에서는
                 feedback으로 바꿀 수 있는 범위도 알 수 있다. u = −Kx를 써도 A₂₂는 그대로이므로, 어떤 K를 쓰더라도 A₂₂의 eigenvalue는 closed-loop pole로 남는다. 이 uncontrollable
@@ -137,7 +137,7 @@ const Controllability = () => {
             </p>}/>
 
             <h2>{t("Two Inverted Pendulums on a Cart", "카트 위의 inverted pendulum 두 개")}</h2>
-            <T en={<p>With the cart acceleration a as input, the linearised pendulums share the input but not their states:</p>}
+            <T en={<p>With the cart acceleration a as input, the linearized pendulums share the input but not their states:</p>}
                ko={<p>카트의 가속도 a를 입력으로 하면, 선형화한 두 pendulum은 상태를 공유하지 않고 입력만 공유한다.</p>}/>
             <Equation x="\ddot\theta_i = \frac{g}{\ell_i} \theta_i - \frac{1}{\ell_i} a, \quad i = 1, 2, \qquad |\det \mathcal{C}| = \frac{g^2 (\ell_1 - \ell_2)^2}{\ell_1^4 \, \ell_2^4}" terms={[
                 ["\\theta_i", t("angle of pendulum i from the upright position", "i번째 pendulum이 upright position에서 기운 각도")], ["\\ell_i", t("length of pendulum i", "i번째 pendulum의 길이")],
@@ -212,7 +212,7 @@ const Controllability = () => {
                ko={<p>네 시스템 모두 full rank이다. 두 길이가 가까워질수록 minimum energy가 커지고, 복구할 수 있는 초기 상태의 범위는 줄어든다.</p>}/>
 
             <Algorithm code={`def minimum_energy(A, B, x₀, T):
-    A_d, B_d ← exact discretisation of (A, B)           # 1
+    A_d, B_d ← exact discretization of (A, B)           # 1
     W ← 0;   x ← x₀
     for each sampling period in [0, T]:
         W ← A_d W A_dᵀ + B_d B_dᵀ                       # 2
@@ -340,12 +340,12 @@ const Controllability = () => {
                 쓰면 앞의 결과를 모두 옮겨 올 수 있다. PBH test에서는 λI − A와 C를 위아래로 쌓은 행렬을 쓰며, unobservable mode가 모두 안정하면 시스템이 <b>detectable</b>하다고 한다.
             </p>}/>
             <table>
-                <caption>{t("Table 3. Cart-pole of the LQR page linearised at the upright position, n = 4", "표 3. LQR 페이지의 cart-pole을 upright position에서 선형화한 모델. n = 4")}</caption>
+                <caption>{t("Table 3. Cart-pole of the LQR page linearized at the upright position, n = 4", "표 3. LQR 페이지의 cart-pole을 upright position에서 선형화한 모델. n = 4")}</caption>
                 <thead><tr><th>{t("measurement", "측정값")}</th><th>p</th><th>θ</th><th>ṗ</th><th>θ̇</th><th>θ, ṗ</th></tr></thead>
                 <tbody><tr><th>rank 𝒪</th><td>4</td><td>2</td><td>3</td><td>2</td><td>3</td></tr></tbody>
             </table>
             <T en={<p>
-                The cart position alone suffices to reconstruct the full state. In the linearised model p̈ = −1.96θ for zero force, so the derivatives of p successively reveal ṗ, θ and θ̇, and
+                The cart position alone suffices to reconstruct the full state. In the linearized model p̈ = −1.96θ for zero force, so the derivatives of p successively reveal ṗ, θ and θ̇, and
                 the four rows of 𝒪 are independent. The pole angle alone does not suffice, because the dynamics do not depend on the position p, so p can only be observed if it is measured. Whether a
                 state can be reconstructed is thus a matter of the dynamics and not of the number of sensors.
             </p>} ko={<p>
@@ -364,9 +364,9 @@ const Controllability = () => {
 
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>
-                The rank condition concerns the linearised model without input limits. A nonlinear system can be controllable although its
-                linearisation is not. A wheeled robot that cannot slip sideways is an example. With <M x="\dot x = v\cos\theta, \; \dot y = v\sin\theta, \; \dot\theta = \omega"/>, the linearisation at rest has A = 0, so
-                𝒞 has the rank of B, which is 2 for three states. The sideways direction is missing, although the robot reaches it by a sequence of manoeuvres. A linear feedback from the linearised model
+                The rank condition concerns the linearized model without input limits. A nonlinear system can be controllable although its
+                linearization is not. A wheeled robot that cannot slip sideways is an example. With <M x="\dot x = v\cos\theta, \; \dot y = v\sin\theta, \; \dot\theta = \omega"/>, the linearization at rest has A = 0, so
+                𝒞 has the rank of B, which is 2 for three states. The sideways direction is missing, although the robot reaches it by a sequence of maneuvers. A linear feedback from the linearized model
                 therefore cannot correct a lateral error at standstill. For nonlinear systems, <Link to={to("/algo/feedback-linearization")}>Lie brackets</Link> take the place of the columns of 𝒞.
             </p>} ko={<p>
                 Rank condition은 입력 제한이 없는 linearization 모델에 대한 것이다. 선형화한 모델이 uncontrollable이어도 비선형 시스템은 controllable할 수
@@ -375,7 +375,7 @@ const Controllability = () => {
                 상태에서 옆 방향의 오차를 없앨 수 없다. 비선형 시스템에서는 𝒞의 열 대신 <Link to={to("/algo/feedback-linearization")}>Lie bracket</Link>을 쓴다.
             </p>}/>
             <T en={<p>
-                Conversely, a controllable system cannot be stabilised from every state. The reasons are saturation, treated on the page on Lyapunov stability, and the nonlinearity that appears in the last column of Table 1. The numerical rank of 𝒞 also depends on a
+                Conversely, a controllable system cannot be stabilized from every state. The reasons are saturation, treated on the page on Lyapunov stability, and the nonlinearity that appears in the last column of Table 1. The numerical rank of 𝒞 also depends on a
                 tolerance. In floating-point arithmetic almost every matrix has full rank, so for large systems the singular values of the Gramian or of the PBH matrix are examined instead.
             </p>} ko={<p>
                 반대로 controllable한 시스템도 어떤 상태에서는 안정화하지 못할 수 있다. Lyapunov stability 페이지에서 본 saturation과 표 1의 마지막 열에 나타난 비선형성이 그 원인이다. 𝒞의 rank를

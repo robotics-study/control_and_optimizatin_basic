@@ -68,7 +68,7 @@ const MpcLab = () => {
             <Readout items={[[t("largest |p|, MPC", "최대 |p|, MPC"), far(mpc)], [t("largest |p|, saturated LQR", "최대 |p|, saturated LQR"), far(lqr)]]}/>
             <div className="charts">
                 <Chart compact x={time} xLabel={t("time (s)", "시간(s)")} yLabel="p (m)" cursor={play.frame} range={[-1.6 * track, 1.6 * track]}
-                       limits={[{y: track, name: "p_max"}, {y: -track, name: "−p_max"}]} series={[
+                       limits={[{y: track, name: "pₘₐₓ"}, {y: -track, name: "−pₘₐₓ"}]} series={[
                     {name: "MPC", slot: 1, values: over(mpc, (m) => m.x[0])}, {name: "LQR", slot: 2, values: over(lqr, (m) => m.x[0])}]}/>
                 <Chart compact x={time} xLabel={t("time (s)", "시간(s)")} yLabel={t("force (N)", "힘(N)")} cursor={play.frame} range={[-1.2 * force, 1.2 * force]}
                        series={[{name: "MPC", slot: 1, values: over(mpc, (m) => m.u)}, {name: "LQR", slot: 2, values: over(lqr, (m) => m.u)}]}/>

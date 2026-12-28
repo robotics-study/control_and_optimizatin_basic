@@ -26,6 +26,7 @@ from copt.control import (
     linear,
     lqg,
     margins,
+    nonlinear_mpc,
     observer,
     pid,
     pmp,
@@ -36,6 +37,7 @@ from copt.control import (
     stability,
     sysid,
     tracking,
+    transcription,
     trot,
     uncertainty,
     whole_body,
@@ -447,12 +449,41 @@ def invariant_sets() -> Values:
     return out
 
 
+def transcriptions() -> Values:
+    out = {}
+    for method in ("shooting", "trapezoidal", "simpson"):
+        t = scenarios.swing_program(12, method, 0.7)
+        s = transcription.optimize(t)
+        times, rest = transcription.between(t, s.plan)
+        # Nothing of the open-loop simulation is exported, because it amplifies rounding.
+        out[f"transcription {method}"] = flat(
+            s.steps[-1].cost, s.plan.xs, s.plan.us, s.before, s.after,
+            transcription.errors(t, s.plan), rest[::7], times[::7], len(s.steps), s.switch)
+    rounds = transcription.adapt(scenarios.swing_program(12, "simpson", 0.7), 2e-3)
+    out["mesh refinement"] = flat(*[t.mesh for t, _ in rounds], rounds[-1][1].plan.xs)
+    return out
+
+
+def nonlinear_predictive() -> Values:
+    out = {}
+    for name, programs in (("real-time", 1), ("converged", 20)):
+        c = scenarios.swing_mpc(12)
+        loop = nonlinear_mpc.run(
+            c, np.array([0.1, 0.2, 0, 0]), nonlinear_mpc.still(c, np.zeros(4)), 30, programs,
+            {10: 0.1})
+        out[f"nonlinear mpc {name}"] = flat(
+            [m.x for m in loop], [m.u for m in loop], loop[12].plan.xs,
+            [m.programs for m in loop], nonlinear_mpc.cost(c, loop))
+    return out
+
+
 def main() -> None:
     values: Values = {}
     for part in (
         convex, control, noise, linear_algebra, estimation, tracked, shaping, optimality, nonlinear,
         output_feedback, programs, identification, digital_loops,
         adaptation, legged, semidefinite, invariant_sets,
+        transcriptions, nonlinear_predictive,
     ):
         values |= part()
     OUTPUT.write_text(json.dumps(values))

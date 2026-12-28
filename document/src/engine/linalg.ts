@@ -31,6 +31,30 @@ export const applyTransposed = (a: Matrix, v: Vector, cols: number): Vector => {
     return out
 }
 
+export interface Operator {
+    apply: (x: Vector) => Vector            // A x
+    transposed: (v: Vector) => Vector       // A' v
+}
+
+// Products that skip the zeros of A, for a matrix that is applied many times.
+export const sparse = (a: Matrix, cols: number): Operator => {
+    const at = a.map((row) => row.flatMap((v, j) => (v === 0 ? [] : [j])))
+    return {
+        apply: (x) => a.map((row, i) => {
+            let sum = 0
+            for (const j of at[i]) sum += row[j] * x[j]
+            return sum
+        }),
+        transposed: (v) => {
+            const out = new Array<number>(cols).fill(0)
+            a.forEach((row, i) => {
+                for (const j of at[i]) out[j] += row[j] * v[i]
+            })
+            return out
+        },
+    }
+}
+
 // Solves A X = B by Gaussian elimination with partial pivoting.
 export const solveMany = (a: Matrix, b: Matrix): Matrix => {
     const n = a.length

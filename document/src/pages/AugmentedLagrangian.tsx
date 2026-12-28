@@ -42,7 +42,7 @@ const AugmentedLagrangian = () => {
             </p>}/>
             <Example title={t("fingertip against one wall", "벽 하나를 누르는 손끝")}>
                 <T en={<p>
-                    A spring of stiffness k = 200 N/m pulls a fingertip towards the target 0.9 m, and a wall limits it to y ≤ 0.6 m. With the wall as an equation, <M x="Q_\rho = \tfrac{k}{2}(y - 0.9)^2 + \tfrac{\rho}{2}(y - 0.6)^2"/>. Setting the derivative to zero gives
+                    A spring of stiffness k = 200 N/m pulls a fingertip toward the target 0.9 m, and a wall limits it to y ≤ 0.6 m. With the wall as an equation, <M x="Q_\rho = \tfrac{k}{2}(y - 0.9)^2 + \tfrac{\rho}{2}(y - 0.6)^2"/>. Setting the derivative to zero gives
                 </p>} ko={<p>
                     Stiffness가 k = 200 N/m인 스프링이 손끝을 목표 0.9 m로 당기고, 벽 때문에 y ≤ 0.6 m이다. 벽을 등식으로 두면 <M x="Q_\rho = \tfrac{k}{2}(y - 0.9)^2 + \tfrac{\rho}{2}(y - 0.6)^2"/>이다. 도함수를 0으로 두면 다음을 얻는다.
                 </p>}/>
@@ -236,9 +236,9 @@ const AugmentedLagrangian = () => {
                 {en: "With growth 1 the rate is linear. With a growth factor the rate improves from round to round, but the condition number increases. A common rule raises ρ only if the violation has not decreased by a given factor.", ko: "곱하는 수가 1이면 linear convergence이다. 1보다 크면 반복할수록 rate가 좋아지지만 condition number가 커진다. 위반량이 정해진 비율만큼 줄지 않았을 때만 ρ를 늘리는 규칙을 많이 쓴다."},
             ]}/>
 
-            <h2>{t("Demo", "데모")}</h2>
+            <h2>Demo</h2>
             <T en={<p>
-                The scene is that of the duality page. A spring with k = 200 N/m pulls a fingertip towards a target behind a floor, a ramp and a wall, and the multipliers are the contact forces. The penalty method and the augmented Lagrangian method use the same weights ρ. Dual ascent uses the step size ρ of the first round.
+                The scene is that of the duality page. A spring with k = 200 N/m pulls a fingertip toward a target behind a floor, a ramp and a wall, and the multipliers are the contact forces. The penalty method and the augmented Lagrangian method use the same weights ρ. Dual ascent uses the step size ρ of the first round.
             </p>} ko={<p>
                 Duality 페이지와 같은 장면이다. k = 200 N/m인 스프링이 바닥, 경사면, 벽 너머의 목표 쪽으로 손끝을 당기며, multiplier는 contact force이다. Penalty method와 augmented Lagrangian method는 같은 가중치 ρ를 쓰고, dual ascent는 첫 반복의 ρ를 step size로 쓴다.
             </p>}/>
@@ -288,7 +288,7 @@ const AugmentedLagrangian = () => {
                 <li><b>분리 가능성.</b> f에서 서로 독립인 변수도 ‖c(x)‖² 때문에 결합된다. <Link to={to("/algo/admm")}>ADMM</Link>은 변수를 두 묶음으로 나누어 번갈아 최소화함으로써 문제를 다시 분리한다.</li>
             </ul>}/>
 
-            <h2>{t("Implementation", "구현")}</h2>
+            <h2>Implementation</h2>
             <Source files={[{path: "python/copt/convex/augmented.py", code: python}, {path: "document/src/engine/augmented.ts", code: typescript}]}/>
             <References works={["multipliers", "powell", "proximal", "nocedal", "altro"]}/>
         </>

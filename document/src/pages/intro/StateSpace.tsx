@@ -19,7 +19,7 @@ const StateSpace = () => {
             <h2>{t("State Feedback and Output Feedback", "State feedback과 output feedback")}</h2>
             <Equation x="\dot x = A x + B u, \qquad y = C x, \qquad u = -K x \;\Rightarrow\; \dot x = (A - BK)\, x" terms={[
                 ["x, u, y", t("state, input and measured output", "상태, 입력, 측정한 출력")],
-                ["A, B, C", t("matrices of the plant, obtained by linearisation at an operating point", "plant의 행렬. 동작점에서 linearization하여 얻는다")],
+                ["A, B, C", t("matrices of the plant, obtained by linearization at an operating point", "plant의 행렬. 동작점에서 linearization하여 얻는다")],
                 ["K", t("new term: gain of the state feedback", "새로 추가된 항. state feedback의 gain")],
             ]}/>
             <T en={<p>
@@ -53,7 +53,7 @@ const StateSpace = () => {
                 ["A, B, C", t("matrices of the plant", "plant의 행렬")],
             ]}/>
             <T en={<p>
-                The error equation follows by subtracting the two differential equations, in which Bu cancels. It has the same form as the closed loop of the state feedback, with L in the place of K. The gain L can be chosen by placing the eigenvalues of A − LC, which gives an observer, or by minimising the
+                The error equation follows by subtracting the two differential equations, in which Bu cancels. It has the same form as the closed loop of the state feedback, with L in the place of K. The gain L can be chosen by placing the eigenvalues of A − LC, which gives an observer, or by minimizing the
                 variance of the error for given noise statistics, which gives the Kalman filter. A fast observer reacts more strongly to measurement noise. The Kalman filter settles this compromise with the covariances of the process noise and the measurement noise.
             </p>} ko={<p>
                 두 미분방정식을 빼면 Bu가 없어지고 오차의 식을 얻는다. 이 식은 K 대신 L이 들어갈 뿐 state feedback의 closed loop와 형태가 같다. A − LC의 eigenvalue를 지정하여 L을 정하면 observer이고, 주어진 noise의 통계적 성질에서 오차의 variance가 최소가 되도록 정하면
@@ -61,7 +61,7 @@ const StateSpace = () => {
             </p>}/>
             <T en={<p>
                 The pages follow this order. Controllability and observability come first, because they decide whether suitable gains K and L exist. The observer and its combination with state feedback use both results. The Kalman filter has the structure of the observer and
-                replaces the choice of poles by a least-squares problem, so it also relies on the page about least squares. How K is chosen by minimising a cost is the subject of the next section.
+                replaces the choice of poles by a least-squares problem, so it also relies on the page about least squares. How K is chosen by minimizing a cost is the subject of the next section.
             </p>} ko={<p>
                 페이지의 순서도 이를 따른다. 적절한 gain K와 L이 존재하는지는 controllability와 observability가 결정하므로 이를 먼저 다룬다. Observer와, observer를 state feedback과 결합한 제어는 두 결과를 모두 이용한다. Kalman filter는 observer와 구조가 같고 pole을 지정하는 대신
                 least-squares problem을 풀기 때문에, least squares 페이지의 내용도 필요하다. 비용을 최소화하여 K를 정하는 방법은 다음 대분류에서 다룬다.

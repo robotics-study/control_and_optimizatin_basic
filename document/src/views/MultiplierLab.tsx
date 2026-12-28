@@ -100,7 +100,7 @@ const MultiplierLab = () => {
             <Chart log x={runs.augmented.map((_, i) => i + 1)} start={1} xLabel={t("round", "반복")} yLabel={t("error of the contact forces (N)", "contact force의 오차(N)")} cursor={play.frame}
                    series={kinds.map((k, i) => ({name: names[k], slot: ([1, 2, 3] as const)[i], values: error(runs[k])}))}/>
             <p className="hint">{t(
-                "Figure 1. Left: the fingertip x (green) pulled towards the target (orange) through the floor (gray), the ramp (blue) and the wall (violet). The arrows are the current multipliers, drawn as contact forces up to 400 N. Right: the same multipliers as a point in the space (λ₁, λ₂, λ₃), with the paths of the three methods: augmented Lagrangian green, penalty orange, dual ascent gray. Red: the solution. Components above 260 N are drawn at 260 N. Readings in parentheses are the exact forces.",
+                "Figure 1. Left: the fingertip x (green) pulled toward the target (orange) through the floor (gray), the ramp (blue) and the wall (violet). The arrows are the current multipliers, drawn as contact forces up to 400 N. Right: the same multipliers as a point in the space (λ₁, λ₂, λ₃), with the paths of the three methods: augmented Lagrangian green, penalty orange, dual ascent gray. Red: the solution. Components above 260 N are drawn at 260 N. Readings in parentheses are the exact forces.",
                 "그림 1. 왼쪽: 목표(주황) 쪽으로 당겨져 바닥(회색), 경사면(파랑), 벽(보라)을 누르는 손끝 x(초록). 화살표는 현재 multiplier를 contact force로 나타낸 것이며 400 N까지만 그린다. 오른쪽: 같은 multiplier를 공간 (λ₁, λ₂, λ₃)의 점으로 나타내고 세 방법의 경로를 그렸다. 초록은 augmented Lagrangian, 주황은 penalty, 회색은 dual ascent이다. 빨강: 해. 260 N이 넘는 성분은 260 N으로 그린다. 괄호 안의 값은 정확한 힘이다.")}</p>
         </div>
     )

@@ -6,7 +6,7 @@
 
 Convex optimization과 제어 이론을 정식화하고, solver와 제어기를 브라우저에서 실행하여 3D 로봇으로 확인하는 학습 노트 (한국어/English)
 
-*Study notes on convex optimisation and control. Every solver and controller runs in the browser
+*Study notes on convex optimization and control. Every solver and controller runs in the browser
 and drives a 3D robot demo.*
 
 [![Check and deploy](https://github.com/robotics-study/control_and_optimizatin_basic/actions/workflows/deploy.yml/badge.svg)](https://github.com/robotics-study/control_and_optimizatin_basic/actions/workflows/deploy.yml)
@@ -39,6 +39,7 @@ and drives a 3D robot demo.*
 | | [LP, QP and SOCP](https://robotics-study.github.io/control_and_optimizatin_basic/algo/convex-problems/?lang=ko) | 서 있는 Go2의 contact force |
 | | [Least Squares and Regularization](https://robotics-study.github.io/control_and_optimizatin_basic/algo/least-squares/?lang=ko) | outlier가 섞인 측정값으로 추정하는 관절 마찰 |
 | | [Duality and KKT Conditions](https://robotics-study.github.io/control_and_optimizatin_basic/algo/duality/?lang=ko) | 손끝의 contact force와 dual ascent |
+| | [Semidefinite Programming과 LMI](https://robotics-study.github.io/control_and_optimizatin_basic/algo/semidefinite-programming/?lang=ko) | 길이가 불확실한 pendulum의 common Lyapunov function |
 | Optimization Algorithms | [Gradient Descent and Newton's Method](https://robotics-study.github.io/control_and_optimizatin_basic/algo/descent/?lang=ko) | 두 방법의 경로와 수렴 곡선 |
 | | [Equality Constraints and KKT Systems](https://robotics-study.github.io/control_and_optimizatin_basic/algo/kkt-systems/?lang=ko) | 소거 순서에 따른 KKT matrix의 fill-in |
 | | [Nonlinear Least Squares and Trust Regions](https://robotics-study.github.io/control_and_optimizatin_basic/algo/nonlinear-least-squares/?lang=ko) | 기록한 움직임으로 추정하는 cart-pole의 parameter |
@@ -58,11 +59,16 @@ and drives a 3D robot demo.*
 | | [Observer와 Output Feedback](https://robotics-study.github.io/control_and_optimizatin_basic/algo/observers/?lang=ko) | 위치와 각도만 측정하는 cart-pole의 균형 |
 | | [Kalman Filter와 Extended Kalman Filter](https://robotics-study.github.io/control_and_optimizatin_basic/algo/kalman-filter/?lang=ko) | 카트의 위치만으로 추정하는 막대의 각도 |
 | | [System Identification](https://robotics-study.github.io/control_and_optimizatin_basic/algo/system-identification/?lang=ko) | 가진력을 더해 모델을 추정하는 cart-pole |
-| Optimal Control and Trajectory Optimization | [LQR](https://robotics-study.github.io/control_and_optimizatin_basic/algo/lqr/?lang=ko) | cart-pole의 균형 |
+| Optimal Control and Trajectory Optimization | [Dynamic Programming과 HJB Equation](https://robotics-study.github.io/control_and_optimizatin_basic/algo/hjb/?lang=ko) | 격자에서 계산한 pendulum swing-up의 value function |
+| | [LQR](https://robotics-study.github.io/control_and_optimizatin_basic/algo/lqr/?lang=ko) | cart-pole의 균형 |
 | | [LQG Control](https://robotics-study.github.io/control_and_optimizatin_basic/algo/lqg/?lang=ko) | 막대 끝의 위치만 측정하는 cart-pole |
+| | [Pontryagin's Minimum Principle](https://robotics-study.github.io/control_and_optimizatin_basic/algo/minimum-principle/?lang=ko) | double integrator의 minimum-time control과 switching curve |
 | | [Time-Varying LQR과 Trajectory Tracking](https://robotics-study.github.io/control_and_optimizatin_basic/algo/tvlqr/?lang=ko) | swing-up 도중에 밀린 cart-pole |
 | | [iLQR](https://robotics-study.github.io/control_and_optimizatin_basic/algo/ilqr/?lang=ko) | cart-pole swing-up |
+| | [Direct Transcription과 Collocation](https://robotics-study.github.io/control_and_optimizatin_basic/algo/direct-transcription/?lang=ko) | 짧은 트랙에서의 swing-up과 KKT matrix의 sparsity |
 | Model Predictive Control | [MPC](https://robotics-study.github.io/control_and_optimizatin_basic/algo/mpc/?lang=ko) | 짧은 트랙에서 MPC와 LQR의 비교 |
+| | [MPC의 Invariant Set, Feasibility, Stability](https://robotics-study.github.io/control_and_optimizatin_basic/algo/mpc-invariant-sets/?lang=ko) | maximal admissible set과 N-step feasible set |
+| | [Nonlinear MPC](https://robotics-study.github.io/control_and_optimizatin_basic/algo/nonlinear-mpc/?lang=ko) | 도중에 미는 cart-pole의 swing-up과 real-time iteration |
 | Nonlinear Control | [Input-to-State Stability와 Passivity](https://robotics-study.github.io/control_and_optimizatin_basic/algo/iss-passivity/?lang=ko) | disturbance를 받는 pendulum의 energy balance와 각도의 bound |
 | | [Feedback Linearization](https://robotics-study.github.io/control_and_optimizatin_basic/algo/feedback-linearization/?lang=ko) | 질량 오차가 있는 pendulum과 cart-pole의 internal dynamics |
 | | [Sliding Mode Control](https://robotics-study.github.io/control_and_optimizatin_basic/algo/sliding-mode/?lang=ko) | 모르는 disturbance를 받는 pendulum과 chattering |

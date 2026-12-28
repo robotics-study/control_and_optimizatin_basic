@@ -19,8 +19,8 @@ const KktSystems = () => {
             <T en={<p>
                 Newton&apos;s method of the <Link to={to("/algo/descent")}>previous page</Link> assumes that every point is admissible. In control problems the variables are coupled by
                 linear equations, above all by the dynamics. This page extends Newton&apos;s method to equality constraints. Every step then solves one symmetric linear system, the KKT system. The page examines when this
-                system has a unique solution, how it is factorised, and why the order of elimination determines the cost for a problem over a horizon. The{" "}
-                <Link to={to("/algo/interior-point")}>interior-point methods</Link> and <Link to={to("/algo/mpc")}>MPC</Link> spend most of their time in this factorisation.
+                system has a unique solution, how it is factorized, and why the order of elimination determines the cost for a problem over a horizon. The{" "}
+                <Link to={to("/algo/interior-point")}>interior-point methods</Link> and <Link to={to("/algo/mpc")}>MPC</Link> spend most of their time in this factorization.
             </p>} ko={<p>
                 <Link to={to("/algo/descent")}>앞 페이지</Link>의 Newton&apos;s method에서는 모든 점이 허용된다고 가정했다. 제어 문제의 변수는 선형 등식, 특히 dynamics로 서로 묶여 있다. 이 페이지에서는 Newton&apos;s method를 등식 제약이 있는 문제로
                 확장한다. 이때 step마다 KKT system이라는 대칭 선형 연립 방정식을 하나 푼다. 이 방정식의 해가 유일할 조건, 행렬을 분해하는 방법, horizon이 있는 문제에서 소거 순서가 계산량을 결정하는 이유를 차례로 다룬다.{" "}
@@ -29,7 +29,7 @@ const KktSystems = () => {
 
             <h2>{t("The KKT System of a Quadratic Program", "QP의 KKT system")}</h2>
             <T en={<p>
-                Given are a symmetric matrix P, a vector q, and p linear equations whose rows are independent. Sought is the minimiser of the quadratic function on the solution set of the equations.
+                Given are a symmetric matrix P, a vector q, and p linear equations whose rows are independent. Sought is the minimizer of the quadratic function on the solution set of the equations.
             </p>} ko={<p>
                 대칭 행렬 P, 벡터 q, 그리고 행이 독립인 선형 방정식 p개가 주어진다. 방정식을 만족하는 점 가운데 quadratic function을 최소로 하는 점을 구한다.
             </p>}/>
@@ -49,7 +49,7 @@ const KktSystems = () => {
             ]}/>
             <Theorem title={t("unique solution and inertia", "해의 유일성과 inertia")}>
                 <T en={<p>
-                    Let A have rank p, and let <M x="x^\top P x > 0"/> for all x ≠ 0 with Ax = 0. Then K is invertible, the x-part of its solution is the only global minimiser, and K has exactly n positive
+                    Let A have rank p, and let <M x="x^\top P x > 0"/> for all x ≠ 0 with Ax = 0. Then K is invertible, the x-part of its solution is the only global minimizer, and K has exactly n positive
                     and p negative eigenvalues.
                 </p>} ko={<p>
                     A의 rank가 p이고, Ax = 0인 모든 x ≠ 0에 대해 <M x="x^\top P x > 0"/>이라고 하자. 그러면 K는 역행렬을 가지고, 해의 x 부분은 유일한 global minimum이며, K의 eigenvalue는 양수가 정확히 n개, 음수가 정확히 p개이다.
@@ -57,7 +57,7 @@ const KktSystems = () => {
             </Theorem>
             <Proof>
                 <T en={<><p>
-                    <b>Minimiser.</b> Let (x, ν) solve the system and let x + d be another feasible point, so Ad = 0. The cost changes by{" "}
+                    <b>Minimizer.</b> Let (x, ν) solve the system and let x + d be another feasible point, so Ad = 0. The cost changes by{" "}
                     <M x="d^\top (Px + q) + \tfrac12 d^\top P d = -d^\top A^\top \nu + \tfrac12 d^\top P d = \tfrac12 d^\top P d > 0"/>.
                 </p><p>
                     <b>Inertia.</b> Let the columns of Z form a basis of the null space of A and choose W with AW = I. The columns of [Z W] form a basis of the whole space. In this basis, with the multipliers unchanged,
@@ -84,7 +84,7 @@ const KktSystems = () => {
                 </p>}/>
             </Proof>
             <T en={<p>
-                P itself may be singular or even indefinite. Only its curvature along the feasible directions matters. K is always indefinite when p &gt; 0, so the Cholesky factorisation cannot be used. The signs provide a
+                P itself may be singular or even indefinite. Only its curvature along the feasible directions matters. K is always indefinite when p &gt; 0, so the Cholesky factorization cannot be used. The signs provide a
                 useful test: solvers for nonconvex problems count the negative pivots, and any number other than p shows that the point found is not a minimum on the constraint set.
             </p>} ko={<p>
                 P 자체는 singular이거나 indefinite이어도 된다. Feasible direction으로의 curvature만 중요하기 때문이다. p &gt; 0이면 K는 항상 indefinite이므로 Cholesky factorization을 쓸 수 없다. 부호의 개수는 판정에도 쓴다. Convex가 아닌
@@ -92,7 +92,7 @@ const KktSystems = () => {
             </p>}/>
             <Example title={t("two variables, one constraint", "변수 두 개와 제약 하나")}>
                 <T en={<p>
-                    Minimise <M x="\tfrac12 (x_1^2 + 2x_2^2)"/> subject to <M x="x_1 + x_2 = 3"/>. The system is
+                    Minimize <M x="\tfrac12 (x_1^2 + 2x_2^2)"/> subject to <M x="x_1 + x_2 = 3"/>. The system is
                 </p>} ko={<p>
                     <M x="x_1 + x_2 = 3"/>을 지키면서 <M x="\tfrac12 (x_1^2 + 2x_2^2)"/>을 최소화한다. 연립 방정식은 다음과 같다.
                 </p>}/>
@@ -121,7 +121,7 @@ const KktSystems = () => {
                 ["\\hat x", t("any solution of Ax = b", "Ax = b의 임의의 해")], ["P, q", t("quadratic and linear cost", "2차 비용과 1차 비용")],
             ]}/>
             <T en={<p>
-                The <Link to={to("/algo/least-squares")}>QR factorisation</Link> of <M x="A^\top"/> supplies both: the last n − p columns of Q are an orthonormal Z. In the example,{" "}
+                The <Link to={to("/algo/least-squares")}>QR factorization</Link> of <M x="A^\top"/> supplies both: the last n − p columns of Q are an orthonormal Z. In the example,{" "}
                 <M x="\hat x = (3, 0)"/> and <M x="Z = (1, -1)"/> give 3w = −3, so w = −1 and x = (2, 1). The method needs positive curvature on the null space only and is suitable when n − p is small. Its disadvantage is that
                 Z is generally dense even if A is sparse.
             </p>} ko={<p>
@@ -139,7 +139,7 @@ const KktSystems = () => {
                 ["b, q", t("right-hand side of the constraints, linear cost", "제약의 우변, 1차 비용의 계수")],
             ]}/>
             <T en={<p>
-                In the example (1 + ½)ν = −3 yields ν = −2 and x = (2, 2/2) = (2, 1). For a positive definite P the matrix is positive definite, and both factorisations are Cholesky factorisations. The method is efficient
+                In the example (1 + ½)ν = −3 yields ν = −2 and x = (2, 2/2) = (2, 1). For a positive definite P the matrix is positive definite, and both factorizations are Cholesky factorizations. The method is efficient
                 when P is diagonal or block diagonal. It loses accuracy when P is nearly singular, even if K itself is well conditioned:
             </p>} ko={<p>
                 예제에서는 (1 + ½)ν = −3이므로 ν = −2, x = (2, 2/2) = (2, 1)이다. P가 positive definite이면 이 행렬도 positive definite이므로 두 번 모두 Cholesky factorization을 쓸 수 있다. P가 diagonal이거나 block diagonal이면 효율적이다.
@@ -155,7 +155,7 @@ const KktSystems = () => {
                     <tr><th>10⁻¹²</th><td>37</td><td>4 × 10⁻¹⁵</td><td>3 × 10⁻⁵</td></tr>
                 </tbody>
             </table>
-            <h3>{t("LDLᵀ factorisation", "LDLᵀ factorization")}</h3>
+            <h3>{t("LDLᵀ factorization", "LDLᵀ factorization")}</h3>
             <T en={<p>
                 A general sparse solver treats K as one symmetric matrix and eliminates its unknowns one after another. After the rows and columns are permuted by a matrix Π, the result is
             </p>} ko={<p>
@@ -181,12 +181,12 @@ const KktSystems = () => {
                 ]}/>
             </Definition>
             <Theorem title="Vanderbei, 1995">
-                <T en={<p>For a quasidefinite matrix the factorisation LDLᵀ with a diagonal D exists for every elimination order.</p>}
+                <T en={<p>For a quasidefinite matrix the factorization LDLᵀ with a diagonal D exists for every elimination order.</p>}
                    ko={<p>Quasidefinite 행렬은 어떤 순서로 소거해도 D가 diagonal인 LDLᵀ factorization이 존재한다.</p>}/>
             </Theorem>
             <Proof>
                 <T en={<p>
-                    The factorisation exists if all leading principal submatrices of the permuted matrix are invertible. Each of them consists of selected rows and the same columns, so it is again quasidefinite. A quasidefinite matrix is
+                    The factorization exists if all leading principal submatrices of the permuted matrix are invertible. Each of them consists of selected rows and the same columns, so it is again quasidefinite. A quasidefinite matrix is
                     invertible: if <M x="Hu + A^\top v = 0"/> and <M x="Au - Gv = 0"/>, multiplying the first by <M x="u^\top"/>, the second by <M x="v^\top"/> and subtracting gives{" "}
                     <M x="u^\top H u + v^\top G v = 0"/>, hence u = 0 and v = 0. ∎
                 </p>} ko={<p>
@@ -251,9 +251,9 @@ const KktSystems = () => {
                 Newton step의 정의 <M x="Dr \, \Delta = -r"/>에서 <M x="\tfrac{d}{dt} \tfrac12 \lVert r \rVert^2 = r^\top Dr \, \Delta = -\lVert r \rVert^2"/>이므로 이 도함수를 얻는다. 이 step으로 f가 커질 수도 있으므로, <i>infeasible start
                 Newton method</i>의 line search는 f 대신 ‖r‖을 검사한다. Primal 부분은 선형이므로 크기 t인 step에서 정확히 1 − t배가 된다. Full step을 한 번 거친 뒤의 iterate는 모두 제약을 만족한다.
             </p>}/>
-            <Example title={t("analytic centre", "analytic center")}>
+            <Example title={t("analytic center", "analytic center")}>
                 <T en={<p>
-                    Minimise <M x="-\ln x_1 - \ln x_2"/> subject to <M x="x_1 + 2x_2 = 4"/>, starting at the infeasible point (1, 3). The gradient is (−1, −1/3), the Hessian diag(1, 1/9) and the violation 3. Block
+                    Minimize <M x="-\ln x_1 - \ln x_2"/> subject to <M x="x_1 + 2x_2 = 4"/>, starting at the infeasible point (1, 3). The gradient is (−1, −1/3), the Hessian diag(1, 1/9) and the violation 3. Block
                     elimination gives <M x="A H^{-1} A^\top = 1 + 4 \cdot 9 = 37"/> and <M x="37 \nu^+ = 3 - A H^{-1} \nabla f = 3 + 7 = 10"/>, so ν⁺ = 0.2703. Then{" "}
                     <M x="\Delta x = -H^{-1}(\nabla f + A^\top \nu^+) = (0.7297, -1.8649)"/>.
                 </p>} ko={<p>
@@ -300,7 +300,7 @@ const KktSystems = () => {
                     <M x="x_N"/>, <M x="\nu_N"/>, <M x="u_{N-1}"/>을 소거하면, horizon이 N − 1이고 마지막 가중치가 다음과 같은 문제의 KKT system이 남는다.
                 </p>}/>
                 <Equation x="\begin{gathered} P_{N-1} = Q + A^\top P_N A - A^\top P_N B \, (R + B^\top P_N B)^{-1} B^\top P_N A, \\ u_{N-1} = -(R + B^\top P_N B)^{-1} B^\top P_N A \; x_{N-1} \end{gathered}" terms={[
-                    ["P_{N-1}", t("weight of the final state after the elimination", "소거한 뒤 마지막 상태의 가중치")], ["R + B^\\top P_N B", t("pivot block of the input, positive definite for R ≻ 0 and P_N ⪰ 0", "입력의 pivot block. R ≻ 0, P_N ⪰ 0이면 positive definite이다")],
+                    ["P_{N-1}", t("weight of the final state after the elimination", "소거한 뒤 마지막 상태의 가중치")], ["R + B^\\top P_N B", <T en={<>pivot block of the input, positive definite for R ≻ 0 and P<sub>N</sub> ⪰ 0</>} ko={<>입력의 pivot block. R ≻ 0, P<sub>N</sub> ⪰ 0이면 positive definite이다</>}/>],
                     ["Q, R, A, B", t("weights and plant", "가중치와 plant")], ["u_{N-1}, x_{N-1}", t("last input and the state in which it is applied", "마지막 입력과 그 입력을 가할 때의 상태")],
                 ]}/>
             </Theorem>
@@ -317,7 +317,7 @@ const KktSystems = () => {
             </Proof>
             <T en={<p>
                 The <Link to={to("/algo/lqr")}>LQR page</Link> derives the same recursion by dynamic programming. The multiplier has a meaning there: <M x="\nu_k = -P_k x_k"/> is the negative gradient of the cost-to-go. Every
-                stage costs O((n + m)³) operations, so the whole elimination costs O(N(n + m)³), whereas a dense factorisation of K needs O(N³(2n + m)³). Rao, Wright and Rawlings (1998) use this recursion inside an interior-point method, where the
+                stage costs O((n + m)³) operations, so the whole elimination costs O(N(n + m)³), whereas a dense factorization of K needs O(N³(2n + m)³). Rao, Wright and Rawlings (1998) use this recursion inside an interior-point method, where the
                 inequalities only change Q and R from stage to stage.
             </p>} ko={<p>
                 <Link to={to("/algo/lqr")}>LQR 페이지</Link>에서는 같은 recursion을 dynamic programming으로 유도한다. 그 관점에서 multiplier <M x="\nu_k = -P_k x_k"/>는 cost-to-go의 gradient에 음의 부호를 붙인 것이다. Stage마다 O((n + m)³)의 연산이
@@ -335,7 +335,7 @@ const KktSystems = () => {
                 <M x="c_j"/>개이면 이 열의 소거에는 곱셈과 나눗셈이 <M x="c_j (c_j + 3)/2"/>번 든다.
             </p>}/>
             <T en={<ul>
-                <li><b>Variables, then multipliers.</b> This is block elimination with <M x="A P^{-1} A^\top"/>, which is block tridiagonal here, since each equation shares variables only with its neighbours. It needs an invertible
+                <li><b>Variables, then multipliers.</b> This is block elimination with <M x="A P^{-1} A^\top"/>, which is block tridiagonal here, since each equation shares variables only with its neighbors. It needs an invertible
                     Q.</li>
                 <li><b>Stage by stage, last first.</b> This is the Riccati recursion of the theorem.</li>
                 <li><b>States first, inputs last.</b> Eliminating all states through the dynamics leaves a dense matrix for the inputs, the Hessian of the condensed form of the <Link to={to("/algo/mpc")}>MPC page</Link>. The cost grows with
@@ -351,7 +351,7 @@ const KktSystems = () => {
     repeat:
         r = [grad f(x) + A' nu,  A x - b]    # 1
         if |r| < tolerance: return x, nu
-        factorise K = [[hess f(x), A'], [A, 0]]   # 2
+        factorize K = [[hess f(x), A'], [A, 0]]   # 2
         dx, dnu = solve K [dx, dnu] = -r     # 3
         t = 1
         while |r(x + t dx, nu + t dnu)| > (1 - 0.1 t) |r|:   # 4
@@ -359,14 +359,14 @@ const KktSystems = () => {
         x, nu = x + t dx, nu + t dnu`} steps={[
                 {en: "Both parts of the residual are tested. A small gradient of f alone means nothing, because it does not vanish at a constrained minimum.", ko: "Residual의 두 부분을 모두 검사한다. 제약이 있는 최소점에서는 f의 gradient가 0이 아니므로 gradient만으로는 판정할 수 없다."},
                 {en: "The elimination order is fixed before the first iteration, since the pattern of K does not change. Only the numbers are recomputed.", ko: "K의 pattern은 바뀌지 않으므로 소거 순서를 첫 반복 전에 정한다. 이후에는 값만 다시 계산한다."},
-                {en: "One factorisation serves several right-hand sides. Each costs only the two triangular solves, which is used for iterative refinement and for predictor-corrector steps.", ko: "한 번 분해하면 여러 우변에 다시 쓸 수 있다. 우변마다 삼각 연립 방정식 두 개만 풀면 되므로 iterative refinement와 predictor-corrector step에 이용한다."},
+                {en: "One factorization serves several right-hand sides. Each costs only the two triangular solves, which is used for iterative refinement and for predictor-corrector steps.", ko: "한 번 분해하면 여러 우변에 다시 쓸 수 있다. 우변마다 삼각 연립 방정식 두 개만 풀면 되므로 iterative refinement와 predictor-corrector step에 이용한다."},
                 {en: "Outside the domain of f the residual is NaN. The implementation writes the test so that a comparison with NaN rejects the step.", ko: "f의 정의역 밖에서는 residual이 NaN이다. 구현에서는 NaN과 비교하면 step이 거부되도록 조건을 쓴다."},
             ]}/>
 
-            <h2>{t("Demo", "데모")}</h2>
+            <h2>Demo</h2>
             <DemoBoundary><KktLab/></DemoBoundary>
             <T en={<p>
-                The number of blue entries is the same in all three orders, since only their positions differ. In the first two orders each elimination changes entries of the same or a neighbouring stage. In the third order the inputs are
+                The number of blue entries is the same in all three orders, since only their positions differ. In the first two orders each elimination changes entries of the same or a neighboring stage. In the third order the inputs are
                 coupled more and more strongly, until their block in the last corner is full. The number of positive and negative pivots is always 5N and 4N, as the inertia theorem states for n + m = 5 variables and 4 equations per stage.
             </p>} ko={<p>
                 세 순서에서 파란 성분은 위치만 다르고 개수는 같다. 처음 두 순서에서는 소거할 때마다 같은 stage나 이웃한 stage의 성분만 바뀐다. 셋째 순서에서는 소거가 진행될수록 입력들이 서로 연결되어, 마지막 모서리의 입력 block이 모두 채워진다. 양수
@@ -375,7 +375,7 @@ const KktSystems = () => {
 
             <h2>{t("Comparison", "비교")}</h2>
             <table>
-                <caption>{t("Table 3. Factorisation of the KKT matrix of the cart-pole (n = 4, m = 1, diagonal Q)", "표 3. Cart-pole의 KKT matrix 분해(n = 4, m = 1, diagonal Q)")}</caption>
+                <caption>{t("Table 3. Factorization of the KKT matrix of the cart-pole (n = 4, m = 1, diagonal Q)", "표 3. Cart-pole의 KKT matrix 분해(n = 4, m = 1, diagonal Q)")}</caption>
                 <thead><tr><th>{t("order", "순서")}</th><th>N</th><th>{t("nonzeros of K", "K의 nonzero")}</th><th>{t("nonzeros of L", "L의 nonzero")}</th><th>{t("multiplications", "곱셈 횟수")}</th></tr></thead>
                 <tbody>
                     <tr><th rowSpan={3}>{t("variables, then multipliers", "변수 다음에 multiplier")}</th><td>10</td><td>185</td><td>368</td><td>1373</td></tr>
@@ -388,7 +388,7 @@ const KktSystems = () => {
             </table>
             <T en={<p>
                 Nonzeros are counted below the diagonal, and multiplications include divisions. In the first two orders the work doubles with the horizon. In the third it grows by factors of 4.3 and 5.5, on the way to the factor 8 of a cubic
-                term. The first order is the cheapest here because Q is diagonal, so the elimination of the states creates no fill-in within a stage. A dense factorisation at N = 40 would need about 360³/6 ≈ 7.8 million multiplications. All
+                term. The first order is the cheapest here because Q is diagonal, so the elimination of the states creates no fill-in within a stage. A dense factorization at N = 40 would need about 360³/6 ≈ 7.8 million multiplications. All
                 orders return the same first input, 9.0426 N for the state (0.3, 0.2, 0, 0). This is the input of the LQR, since the final weight is the solution of the Riccati equation.
             </p>} ko={<p>
                 Nonzero는 대각선 아래만 세었고 곱셈 횟수에는 나눗셈이 포함된다. 처음 두 순서에서는 horizon이 두 배가 되면 계산량도 두 배가 된다. 셋째 순서에서는 4.3배, 5.5배로 늘며, N³ 항이 지배하면 8배에 가까워진다. 여기서 첫째 순서의 계산량이 가장 적은 이유는
@@ -398,9 +398,9 @@ const KktSystems = () => {
 
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<ul>
-                <li><b>Dependent constraints.</b> If two rows of A are equal, K is singular although the problem may have a solution. The multipliers are then not unique. Such rows are removed beforehand, for example with a QR factorisation of <M x="A^\top"/>, or
-                    regularised with −δI.</li>
-                <li><b>No curvature on the null space.</b> If <M x="Z^\top P Z"/> is singular, the minimiser is not unique or does not exist. An input without a cost in an MPC problem can cause this.</li>
+                <li><b>Dependent constraints.</b> If two rows of A are equal, K is singular although the problem may have a solution. The multipliers are then not unique. Such rows are removed beforehand, for example with a QR factorization of <M x="A^\top"/>, or
+                    regularized with −δI.</li>
+                <li><b>No curvature on the null space.</b> If <M x="Z^\top P Z"/> is singular, the minimizer is not unique or does not exist. An input without a cost in an MPC problem can cause this.</li>
                 <li><b>Small pivots.</b> A fixed order does not prevent small pivots. They produce large entries in L and rounding errors, which refinement can correct only while <M x="\delta \lVert K_\delta^{-1} \rVert < 1"/>.</li>
                 <li><b>Inequalities.</b> The method cannot decide which inequalities are active. An active-set method solves a sequence of KKT systems with changing rows, and an <Link to={to("/algo/interior-point")}>interior-point method</Link> one
                     with a fixed pattern and changing weights.</li>
@@ -412,7 +412,7 @@ const KktSystems = () => {
                     KKT system을 차례로 푼다.</li>
             </ul>}/>
 
-            <h2>{t("Implementation", "구현")}</h2>
+            <h2>Implementation</h2>
             <T en={<p>
                 The code predicts the pattern but stores dense matrices. A solver for production use would store only the nonzeros of L.
             </p>} ko={<p>

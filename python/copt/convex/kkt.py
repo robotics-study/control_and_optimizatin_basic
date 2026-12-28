@@ -1,4 +1,4 @@
-"""Equality-constrained problems: KKT systems, their factorisation and Newton's method."""
+"""Equality-constrained problems: KKT systems, their factorization and Newton's method."""
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -11,7 +11,7 @@ from copt.types import Array
 
 @dataclass(frozen=True)
 class Program:
-    """minimise (1/2) x'Px + q'x   subject to   Ax = b"""
+    """minimize (1/2) x'Px + q'x   subject to   Ax = b"""
 
     P: Array
     q: Array
@@ -99,7 +99,7 @@ def fill(k: Array, order: Sequence[int]) -> Array:
 
 
 def work(born: Array) -> tuple[int, int, int]:
-    """Entries below the diagonal in K, those in L, and the multiplications of the factorisation."""
+    """Entries below the diagonal in K, those in L, and the multiplications of the factorization."""
     counts = np.sum(born >= 0, axis=0) - 1
     start = int(np.sum(born[np.tri(len(born), k=-1, dtype=bool)] == 0))
     return start, int(np.sum(counts)), int(np.sum(counts * (counts + 3) // 2))

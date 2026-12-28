@@ -120,7 +120,7 @@ const ModesLab = () => {
             <Player play={play} unit={`${(play.frame * FRAME).toFixed(2)} s`}/>
             <div className="sliders"><Slider name="step h" unit="s" value={h} range={[0.01, 0.7, 0.01]} onChange={setH}/></div>
             <Readout items={[
-                [t("exact |e^λh|", "정확한 값 |e^λh|"), Math.exp(z[0]).toFixed(4)], [t("RK4, |R₄(λh)|", "RK4 |R₄(λh)|"), size(4)],
+                [t("exact |exp(λh)|", "정확한 값 |exp(λh)|"), Math.exp(z[0]).toFixed(4)], [t("RK4, |R₄(λh)|", "RK4 |R₄(λh)|"), size(4)],
                 [t("explicit Euler, |1 + λh|", "explicit Euler |1 + λh|"), size(1)],
             ]}/>
             <div className="charts">
@@ -132,7 +132,7 @@ const ModesLab = () => {
                 ))}
             </div>
             <p className="hint">{t(
-                "Figure 1. Three copies of the linearised cart-pole without input. The exact solution uses the matrix exponential. RK4 and the explicit Euler method advance once per step h and hold their state in between. A copy stops when it reaches the end of the rail or an angle of 1.3 rad. The first row selects the equilibrium point, the second the mode that the initial state excites. The impulse excites several modes, and the readout then refers to the eigenvalue ±4.43j or +4.43.",
+                "Figure 1. Three copies of the linearized cart-pole without input. The exact solution uses the matrix exponential. RK4 and the explicit Euler method advance once per step h and hold their state in between. A copy stops when it reaches the end of the rail or an angle of 1.3 rad. The first row selects the equilibrium point, the second the mode that the initial state excites. The impulse excites several modes, and the readout then refers to the eigenvalue ±4.43j or +4.43.",
                 "그림 1. 입력이 없는 선형화한 cart-pole 세 대이다. 정확한 해는 matrix exponential로 구한다. RK4와 explicit Euler는 step h마다 한 번 계산하고 그 사이에는 상태를 유지한다. 레일 끝이나 각도 1.3 rad에 이르면 멈춘다. 첫 줄에서 equilibrium point를, 둘째 줄에서 초기 상태에 포함된 mode를 고른다. Impulse는 여러 mode를 동시에 일으키며, 이때 표시한 값은 eigenvalue ±4.43j 또는 +4.43에 대한 것이다.")}</p>
         </div>
     )

@@ -56,12 +56,12 @@ const Cbf = () => {
                ko={<p>이 페이지에서 상태는 속도를 입력으로 받는 점의 위치 p이므로 f = 0, g = I이다. 둥근 장애물에서 barrier function은 다음과 같다.</p>}/>
             <Equation x="h(p) = \lVert p - o \rVert^2 - r^2, \qquad \dot h = 2 (p - o)^\top u" terms={[
                 ["p", t("position of the look-ahead point", "look-ahead point의 위치")], ["h, \\dot h", t("barrier function and its derivative for an obstacle at rest", "barrier function과, 정지한 장애물에서 그 미분")],
-                ["o", t("centre of the obstacle", "장애물의 중심")], ["r", t("sum of the radii of obstacle and robot, plus the offset of the look-ahead point", "장애물의 반지름, 로봇의 반지름, 축과 look-ahead point 사이의 거리를 더한 값")], ["u", t("velocity of the point", "look-ahead point의 속도")],
+                ["o", t("center of the obstacle", "장애물의 중심")], ["r", t("sum of the radii of obstacle and robot, plus the offset of the look-ahead point", "장애물의 반지름, 로봇의 반지름, 축과 look-ahead point 사이의 거리를 더한 값")], ["u", t("velocity of the point", "look-ahead point의 속도")],
             ]}/>
 
             <h2>{t("Nagumo's Condition", "Nagumo의 조건")}</h2>
             <T en={<p>
-                Nagumo (1942) characterised invariance by a condition on the boundary alone. If the closed-loop vector field is locally Lipschitz and ∇h does not vanish on the boundary, S is forward invariant exactly
+                Nagumo (1942) characterized invariance by a condition on the boundary alone. If the closed-loop vector field is locally Lipschitz and ∇h does not vanish on the boundary, S is forward invariant exactly
                 if <M x="\dot h \ge 0"/> at every point with h = 0 (Blanchini, 1999). The condition is clearly necessary: if <M x="\dot h"/> were negative at a boundary point, h would be negative a
                 moment later on the trajectory that starts there.
             </p>} ko={<p>
@@ -107,7 +107,7 @@ const Cbf = () => {
                 </p>}/>
             </Proof>
             <T en={<p>
-                The argument does not depend on the controller that proposed the command. The second statement means that a robot pushed out of S by a disturbance is driven back towards it, which the condition on the boundary alone does not provide. This page uses the linear function α(h) = αh,
+                The argument does not depend on the controller that proposed the command. The second statement means that a robot pushed out of S by a disturbance is driven back toward it, which the condition on the boundary alone does not provide. This page uses the linear function α(h) = αh,
                 for which the margin can be bounded explicitly:
             </p>} ko={<p>
                 이 결과는 어떤 nominal controller를 쓰는지와 무관하다. 둘째 주장은 disturbance로 S를 벗어난 로봇이 다시 S 쪽으로 돌아온다는 뜻이며, 경계에서의 조건만으로는 얻을 수 없는 성질이다. 이 페이지에서는 선형 함수 α(h) = αh를 쓴다. 이때는 margin의
@@ -145,7 +145,7 @@ const Cbf = () => {
                ko={<p>속도 u로 움직이는 점과 속도 w로 움직이는 장애물에서 h의 미분은 u에 대해 affine이다.</p>}/>
             <Equation x="\begin{aligned} u^\star = \operatorname*{arg\,min}_u \quad & \tfrac12 \lVert u - u_{\text{des}} \rVert^2 \\ \text{s.t.} \quad & 2 (p - o_j)^\top (u - w_j) \ge -\alpha h_j(p), \quad j = 1, \dots, J \\ & \lVert u \rVert_\infty \le v_{\max} \end{aligned}" terms={[
                 ["u^\\star", t("filtered command", "filter를 지난 명령")], ["u_{\\text{des}}", t("command of the nominal controller", "nominal controller의 명령")],
-                ["o_j, w_j", t("centre and velocity of obstacle j", "j번째 장애물의 중심과 속도")], ["h_j", t("barrier function of obstacle j", "j번째 장애물의 barrier function")],
+                ["o_j, w_j", t("center and velocity of obstacle j", "j번째 장애물의 중심과 속도")], ["h_j", t("barrier function of obstacle j", "j번째 장애물의 barrier function")],
                 ["v_{\\max}", t("speed limit per axis, 1 m/s", "축별 속도 제한. 1 m/s")], ["p, \\alpha", t("look-ahead point and rate, as above", "위에서 정의한 look-ahead point와 α")],
             ]}/>
             <T en={<p>
@@ -200,7 +200,7 @@ const Cbf = () => {
             <h2>CLF-CBF-QP</h2>
             <T en={<p>
                 The nominal controller can be replaced by a second constraint. A control Lyapunov function (CLF) is a positive definite function V for which some input achieves <M x="\dot V \le -\gamma(V)"/>, where γ is a class K function, that is, continuous and strictly increasing on [0, ∞) with
-                γ(0) = 0. Stabilisation and safety then enter one QP (Ames et al., 2017):
+                γ(0) = 0. Stabilization and safety then enter one QP (Ames et al., 2017):
             </p>} ko={<p>
                 Nominal controller 대신 두 번째 제약을 쓸 수도 있다. Control Lyapunov function(CLF)은 <M x="\dot V \le -\gamma(V)"/>를 만족하는 입력이 있는 positive definite function V이다. γ는 class K function, 즉 [0, ∞)에서 연속이고 strictly increasing이며
                 γ(0) = 0인 함수이다. 그러면 안정화와 safety를 하나의 QP로 나타낼 수 있다(Ames et al., 2017).
@@ -239,7 +239,7 @@ const Cbf = () => {
 
             <Algorithm code={`def cbf_qp(state, obstacles, α):
     p ← point at distance ℓ in front of the axle          # 1
-    u_des ← proportional controller towards the goal      # 2
+    u_des ← proportional controller toward the goal      # 2
     for each obstacle j:
         add constraint 2(p − oⱼ)ᵀ(u − wⱼ) ≥ −α hⱼ(p)      # 3
     u ← argmin ½‖u − u_des‖² subject to the constraints   # 4
@@ -334,7 +334,7 @@ const Cbf = () => {
                 h ≥ 0이다. 속도가 <M x="v = \dot x"/>, 벽까지의 거리가 h인 벽 예제에서 이 조건은 입력에 대해 다시 선형이 된다.
             </p>}/>
             <Equation x="u \le -(\alpha_1 + \alpha_2)\, v + \alpha_1 \alpha_2\, h" terms={[
-                ["u", t("acceleration towards the wall", "벽 쪽 방향의 가속도")], ["v", t("speed towards the wall", "벽 쪽 방향의 속도")], ["h", t("distance to the wall", "벽까지의 거리")], ["\\alpha_1, \\alpha_2", t("constants as above", "위에서 정의한 상수")],
+                ["u", t("acceleration toward the wall", "벽 쪽 방향의 가속도")], ["v", t("speed toward the wall", "벽 쪽 방향의 속도")], ["h", t("distance to the wall", "벽까지의 거리")], ["\\alpha_1, \\alpha_2", t("constants as above", "위에서 정의한 상수")],
             ]}/>
             <T en={<p>
                 The initial condition on <M x="\psi_1"/> is essential. Let <M x="\alpha_1 = \alpha_2 = 1"/>, h = 1 and v = 3, so <M x="\psi_1 = -3 + 1 = -2"/>. Applying the largest allowed input gives{" "}
@@ -362,7 +362,7 @@ const Cbf = () => {
                 <M x="v^2/(2a_{\max}) = 1.28"/>이 필요하므로 벽을 0.48만큼 넘어선다. Barrier function에 braking distance를 넣으면 이 문제를 피할 수 있다.
             </p>}/>
             <Equation x="h_b = h - \frac{v^2}{2 a_{\max}} \;\; (v \ge 0), \qquad \dot h_b = -v \Big( 1 + \frac{u}{a_{\max}} \Big)" terms={[
-                ["h_b", t("new term: distance that remains after full braking", "새로 추가된 항. 최대로 감속하여 멈춘 뒤에 남는 거리")], ["h, v", t("distance and speed towards the wall", "벽까지의 거리와 벽 쪽 방향의 속도")], ["a_{\\max}", t("largest deceleration", "최대 감속도")], ["u", t("acceleration towards the wall", "벽 쪽 방향의 가속도")],
+                ["h_b", t("new term: distance that remains after full braking", "새로 추가된 항. 최대로 감속하여 멈춘 뒤에 남는 거리")], ["h, v", t("distance and speed toward the wall", "벽까지의 거리와 벽 쪽 방향의 속도")], ["a_{\\max}", t("largest deceleration", "최대 감속도")], ["u", t("acceleration toward the wall", "벽 쪽 방향의 가속도")],
             ]}/>
             <T en={<p>
                 For <M x="u = -a_{\max}"/> the derivative is zero, so the condition <M x="\dot h_b \ge -\alpha h_b"/> can be met by an admissible input at every state with <M x="h_b \ge 0"/>. In addition{" "}
@@ -385,7 +385,7 @@ const Cbf = () => {
             </p>}/>
             <T en={<p>
                 Whether the robot actually stays there depends on the curvature of the boundary. Let the goal lie at the distance L from the equilibrium and let ϱ be the radius of curvature of the obstacle there. After a small sideways displacement s along the boundary the inward normal turns by s/ϱ
-                and the direction to the goal by s/L, both towards the original line. The tangential part of the command is therefore <M x="k_p L (s/\varrho - s/L)"/>. It increases s if L &gt; ϱ and decreases s if L &lt; ϱ.
+                and the direction to the goal by s/L, both toward the original line. The tangential part of the command is therefore <M x="k_p L (s/\varrho - s/L)"/>. It increases s if L &gt; ϱ and decreases s if L &lt; ϱ.
             </p>} ko={<p>
                 로봇이 실제로 그 자리에 머무는지는 경계의 곡률에 따라 달라진다. Equilibrium에서 목표까지의 거리를 L, 그 점에서 장애물 경계의 곡률 반지름을 ϱ라고 하자. 경계를 따라 옆으로 s만큼 조금 움직이면 안쪽을 향하는 normal은 s/ϱ만큼, 목표를 향하는
                 방향은 s/L만큼 원래의 직선 쪽으로 돌아간다. 따라서 명령의 접선 성분은 <M x="k_p L (s/\varrho - s/L)"/>이다. L &gt; ϱ이면 s가 커지고 L &lt; ϱ이면 s가 작아진다.
@@ -403,7 +403,7 @@ const Cbf = () => {
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>
                 The guarantee assumes continuous time, an exact model, known positions and velocities of the obstacles, and a feasible QP. None of these holds exactly on a robot, so r should contain a margin for the errors of
-                localisation and tracking. The filter is also short-sighted. It modifies the command only as much as the current state requires and may lead into a situation in which braking is the only option left. MPC with the barrier
+                localization and tracking. The filter is also short-sighted. It modifies the command only as much as the current state requires and may lead into a situation in which braking is the only option left. MPC with the barrier
                 condition as constraint, or a planner above the filter, addresses this at a higher computational cost.
             </p>} ko={<p>
                 보장은 연속 시간, 정확한 모델, 장애물의 정확한 위치와 속도, feasible한 QP를 가정한다. 실제 로봇에서는 어느 것도 정확히 성립하지 않으므로 r에 localization과 tracking의 오차에 대한 margin을 포함해야 한다. 또한 filter는 앞을 내다보지

@@ -59,7 +59,7 @@ export const equilibrate = (p: Matrix, q: Vector, c: Matrix): {d: Vector; e: Vec
     return {d, e, factor}
 }
 
-// Largest y'z over l <= z <= u, infinite when y points towards a missing bound.
+// Largest y'z over l <= z <= u, infinite when y points toward a missing bound.
 const support = (low: Vector, high: Vector, y: Vector): number =>
     y.reduce((sum, v, i) => sum + (v > 0 ? high[i] * v : v < 0 ? low[i] * v : 0), 0)
 

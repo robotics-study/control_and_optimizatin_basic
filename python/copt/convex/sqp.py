@@ -38,8 +38,8 @@ class Problem:
     hessian: Callable[[Array, Array, Array], Array]
     inequality: Rows | None = None  # g(x) <= 0
     equality: Rows | None = None  # c(x) = 0
-    # Solver of the quadratic programs. One that uses the structure of the problem is faster.
-    quadratic: Callable[[qp.Problem], qp.Solution] = qp.solve
+    # Solver that uses the structure of the quadratic programs, which have to be feasible.
+    quadratic: Callable[[qp.Problem], qp.Solution] | None = None
 
 
 @dataclass(frozen=True)
@@ -48,6 +48,7 @@ class Settings:
     tolerance: float = 1e-6
     penalty: float = 1.0  # first weight of the violation in the merit function
     correction: bool = True  # second-order correction after a rejected full step
+    line_search: bool = True  # False accepts every full step, without a guarantee of convergence
 
 
 @dataclass(frozen=True)
@@ -140,11 +141,11 @@ def convexify(h: Array, rows: Array) -> tuple[Array, float, float]:
 
 
 def direction(
-    at: Local, h: Array, quadratic: Callable[[qp.Problem], qp.Solution]
+    at: Local, h: Array, quadratic: Callable[[qp.Problem], qp.Solution] | None = None
 ) -> tuple[Array, Array, Array] | None:
     """Step and multipliers of the quadratic model with linearized constraints, if feasible."""
     if len(at.g):
-        found = quadratic(qp.Problem(h, at.gradient, at.dg, -at.g, at.dc, -at.c))
+        found = (quadratic or qp.solve)(qp.Problem(h, at.gradient, at.dg, -at.g, at.dc, -at.c))
         return (found.x, found.z, found.y) if found.solved else None
     n, p = len(at.x), len(at.c)
     try:
@@ -152,6 +153,22 @@ def direction(
     except ValueError:  # dependent rows of the Jacobian
         return None
     return d, np.zeros(0), y
+
+
+def correction(problem: Problem, at: Local, trial: Local, held: Mask) -> Array | None:
+    """The shortest step that removes the constraint values left at the trial point."""
+    if not (np.all(np.isfinite(trial.g)) and np.all(np.isfinite(trial.c))):
+        return None
+    if problem.quadratic:
+        # The least-squares problem would destroy the structure, the same QP with H = I keeps it.
+        n = len(at.x)
+        found = problem.quadratic(
+            qp.Problem(np.eye(n), np.zeros(n), at.dg, -trial.g, at.dc, -trial.c)
+        )
+        return found.x if found.solved else None
+    rows = np.vstack([at.dg[held], at.dc])
+    values = np.concatenate([trial.g[held], trial.c])
+    return -minimum_norm(rows, values) if len(values) and np.any(rows) else None
 
 
 def elastic(at: Local, h: Array, weight: float) -> tuple[Array, Array, Array]:
@@ -194,6 +211,9 @@ def solve(
             if stiff == 0 or not left_out.any():
                 break
             active = active & ~left_out
+        if found is None and problem.quadratic:
+            # The elastic problem has no such structure. Slack variables belong into the problem.
+            return Result(steps, "stalled")
         if found is None:
             relaxed = True
             while True:
@@ -218,17 +238,15 @@ def solve(
 
         def accepted(trial: Local, t: float) -> bool:
             merit = trial.cost + weight * trial.violation  # noqa: B023
-            return merit <= now - 1e-4 * t * fall + noise  # noqa: B023
+            return not s.line_search or merit <= now - 1e-4 * t * fall + noise  # noqa: B023
 
         t, corrected = 1.0, False
         trial = local(problem, at.x + d)
         if s.correction and not accepted(trial, 1.0):
             # The curvature of the active constraints is removed with the shortest extra step.
-            held = tight(new_z)
-            rows = np.vstack([at.dg[held], at.dc])
-            values = np.concatenate([trial.g[held], trial.c])
-            if len(values) and np.all(np.isfinite(values)) and np.any(rows):
-                second = local(problem, at.x + d - minimum_norm(rows, values))
+            extra = correction(problem, at, trial, tight(new_z))
+            if extra is not None:
+                second = local(problem, at.x + d + extra)
                 if accepted(second, 1.0):
                     trial, corrected = second, True
         while not accepted(trial, t):

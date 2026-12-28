@@ -30,7 +30,7 @@ const MarginLab = () => {
             <div className="sliders">
                 <Slider name="Kₚ" value={k.kp} range={[0.5, 20, 0.5]} onChange={(kp) => setK({...k, kp})}/>
                 <Slider name="Kᵢ" value={k.ki} range={[0, 30, 1]} onChange={(ki) => setK({...k, ki})}/>
-                <Slider name="K_d" value={k.kd} range={[0.5, 12, 0.25]} onChange={(kd) => setK({...k, kd})}/>
+                <Slider name={<>K<sub>d</sub></>} value={k.kd} range={[0.5, 12, 0.25]} onChange={(kd) => setK({...k, kd})}/>
                 <Slider name={t("time delay T", "time delay T")} unit="s" value={delay} range={[0, 0.4, 0.005]} onChange={setDelay}/>
                 <Slider name={t("loop gain factor", "loop gain에 곱하는 배수")} value={factor} range={[0.1, 4, 0.05]} onChange={setFactor}/>
             </div>

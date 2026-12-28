@@ -2,6 +2,7 @@
 
 import numpy as np
 
+from copt.control import transcription
 from copt.control.bode import Design
 from copt.control.cbf import Obstacle
 from copt.control.detour import Detour
@@ -10,6 +11,7 @@ from copt.control.ilqr import Task
 from copt.control.invariant import Constrained, Predictive, regulator
 from copt.control.lqr import linearise, lqr
 from copt.control.mpc import Mpc
+from copt.control.nonlinear_mpc import Controller, controller
 from copt.control.plants import cartpole, double_integrator, pendulum, rk4
 from copt.convex.polytope import box
 from copt.noise import Noise
@@ -25,6 +27,7 @@ OBSTACLES = [
 ]
 HANGING = np.array([0.0, np.pi, 0.0, 0.0])
 SWING_STEPS = 75
+SWING_FORCE = 20.0  # N
 # Altitude loop with a crossover near 3 rad/s: lead, lag, notch on the suspension of the sensor.
 SHAPED = Design(2.15, (0.75, 12.0), (0.3, 0.3 / 16), 12.0, 12.0)
 BOX = 0.2  # half-width of the target set of the minimum-time problem, in m and m/s
@@ -49,6 +52,24 @@ def swing_up() -> Task:
         cartpole, 0.04, np.zeros(4), np.diag([0.1, 0.1, 0.02, 0.02]), np.array([[0.02]]),
         np.diag([200.0, 400.0, 50.0, 50.0]),
     )
+
+
+def swing_program(
+    intervals: int, method: transcription.Method, track: float, seconds: float = 3.0
+) -> transcription.Transcription:
+    """The cost of swing_up() as an integral over the time, with limits of force and track."""
+    s = swing_up()
+    task = transcription.Task(
+        cartpole, s.q / s.dt, s.r / s.dt, s.final, s.goal, HANGING, SWING_FORCE, track)
+    return transcription.Transcription(task, np.linspace(0, seconds, intervals + 1), method)
+
+
+def swing_mpc(horizon: int, track: float = 0.8, scale: float = 1.0) -> Controller:
+    """Nonlinear MPC that swings the pole up and keeps it upright."""
+    task = transcription.Task(
+        cartpole, np.diag([5.0, 10.0, 0.5, 0.5]), np.array([[0.05]]), np.zeros((4, 4)),
+        np.zeros(4), HANGING, SWING_FORCE, track)
+    return controller(task, BALANCE_DT, horizon, scale)
 
 
 def run(mpc: Mpc, x: Array, steps: int, planned: bool) -> tuple[list[Array], list[float]]:

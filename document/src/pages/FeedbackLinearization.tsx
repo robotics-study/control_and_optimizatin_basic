@@ -19,7 +19,7 @@ const FeedbackLinearization = () => {
     return (
         <>
             <T en={<p>
-                Linearisation at an equilibrium point replaces the plant by an approximation that is valid nearby. Feedback linearization (Isidori, 1995) obtains a linear closed loop without approximation. The input first cancels the nonlinear terms between itself and a chosen output, and a linear controller is then designed for what remains. This page derives
+                Linearization at an equilibrium point replaces the plant by an approximation that is valid nearby. Feedback linearization (Isidori, 1995) obtains a linear closed loop without approximation. The input first cancels the nonlinear terms between itself and a chosen output, and a linear controller is then designed for what remains. This page derives
                 when the cancellation is possible, which part of the state it does not control, and what an error of the model does to it.
             </p>} ko={<p>
                 Equilibrium point에서의 linearization은 plant를 그 근처에서만 유효한 근사로 바꾼다. Feedback linearization(Isidori, 1995)은 근사 없이 선형인 closed loop를 만든다. 먼저 입력으로 입력과 출력 사이의 비선형 항을 상쇄하고, 남은 선형 시스템에 대해 선형 제어기를 설계한다. 이 페이지에서는 언제 상쇄할 수 있는지, 상태의
@@ -53,7 +53,7 @@ const FeedbackLinearization = () => {
             <T en={<p>To find where the input appears, the output is differentiated along the solutions. The derivatives are written with the Lie derivative:</p>}
                ko={<p>입력이 어디에 나타나는지 알기 위해 출력을 해를 따라 미분한다. 이 미분은 Lie derivative로 쓴다.</p>}/>
             <Equation x="L_fh(x) = \frac{\partial h}{\partial x}f(x), \quad L_f^kh = L_f\big(L_f^{k-1}h\big), \quad L_gL_f^kh = \frac{\partial (L_f^kh)}{\partial x}\,g(x)" terms={[
-                ["L_fh", t("new term: Lie derivative, the rate of change of h along the vector field f", "새로 추가된 항. Lie derivative. vector field f를 따라 h가 변하는 속도이다")], ["L_f^kh", t("k-fold Lie derivative, with L⁰h = h", "k번 반복한 Lie derivative. L⁰h = h이다")], ["L_gL_f^kh", t("effect of the input on the derivative of L_f^k h", "L_f^k h의 미분에 입력이 미치는 영향")],
+                ["L_fh", t("new term: Lie derivative, the rate of change of h along the vector field f", "새로 추가된 항. Lie derivative. vector field f를 따라 h가 변하는 속도이다")], ["L_f^kh", t("k-fold Lie derivative, with L⁰h = h", "k번 반복한 Lie derivative. L⁰h = h이다")], ["L_gL_f^kh", <T en={<>effect of the input on the derivative of L<sub>f</sub><sup>k</sup> h</>} ko={<>L<sub>f</sub><sup>k</sup> h의 미분에 입력이 미치는 영향</>}/>],
             ]}/>
             <T en={<p>
                 The first derivative is <M x="\dot y = L_fh + L_gh\,u"/>. If <M x="L_gh = 0"/> near the point of interest, the input is absent and <M x="\ddot y = L_f^2h + L_gL_fh\,u"/>. The differentiation continues until u appears.
@@ -68,7 +68,7 @@ const FeedbackLinearization = () => {
                 </p>}/>
             </Definition>
             <Equation x="y^{(r)} = L_f^rh(x) + L_gL_f^{r-1}h(x)\,u, \qquad u = \frac{v - L_f^rh(x)}{L_gL_f^{r-1}h(x)} \;\Rightarrow\; y^{(r)} = v" terms={[
-                ["r", t("new term: relative degree, the number of differentiations until the input appears", "새로 추가된 항. relative degree. 입력이 나타날 때까지 미분한 횟수")], ["y^{(r)}", t("r-th time derivative of the output", "출력의 r차 시간 미분")], ["v", t("new term: input of the linearised system", "새로 추가된 항. 선형화한 시스템의 입력")], ["L_f^rh, \\; L_gL_f^{r-1}h", t("terms to be cancelled, known functions of the state", "상쇄할 항. 상태의 알려진 함수이다")],
+                ["r", t("new term: relative degree, the number of differentiations until the input appears", "새로 추가된 항. relative degree. 입력이 나타날 때까지 미분한 횟수")], ["y^{(r)}", t("r-th time derivative of the output", "출력의 r차 시간 미분")], ["v", t("new term: input of the linearized system", "새로 추가된 항. 선형화한 시스템의 입력")], ["L_f^rh, \\; L_gL_f^{r-1}h", t("terms to be canceled, known functions of the state", "상쇄할 항. 상태의 알려진 함수이다")],
             ]}/>
             <T en={<p>
                 This is input-output linearization. The choice <M x="v = -k_0y - k_1\dot y - \dots - k_{r-1}y^{(r-1)}"/> places the r poles of the output anywhere, and the derivatives of y are functions of the measured state. For a linear system, <M x="L_gL_f^kh = CA^kB"/>, and r is the difference between the numbers of poles and zeros of the transfer function.
@@ -120,14 +120,14 @@ const FeedbackLinearization = () => {
 
             <h2>Zero dynamics</h2>
             <T en={<p>
-                With the linearising feedback, ξ follows a linear system, and η is driven by ξ without any influence of the controller. If the output is kept at zero for all times, ξ = 0, and the internal dynamics become the zero dynamics:
+                With the linearizing feedback, ξ follows a linear system, and η is driven by ξ without any influence of the controller. If the output is kept at zero for all times, ξ = 0, and the internal dynamics become the zero dynamics:
             </p>} ko={<p>
                 선형화하는 feedback을 쓰면 ξ는 선형 시스템을 따르고, η는 제어기의 영향 없이 ξ에 의해서만 움직인다. 출력을 계속 0으로 유지하면 ξ = 0이고, 이때의 internal dynamics를 zero dynamics라고 한다.
             </p>}/>
             <Equation x="\dot\eta = q(0, \eta)" terms={[
                 ["\\eta", t("internal coordinates", "internal dynamics의 좌표")], ["q(0, \\cdot)", t("new term: zero dynamics. The system is called minimum phase if η = 0 is asymptotically stable", "새로 추가된 항. zero dynamics. η = 0이 asymptotically stable이면 시스템을 minimum phase라고 한다")],
             ]}/>
-            <Theorem title={t("stability with linearising feedback", "선형화하는 feedback의 안정성")}>
+            <Theorem title={t("stability with linearizing feedback", "선형화하는 feedback의 안정성")}>
                 <T en={<p>
                     Let the gains place all roots of <M x="s^r + k_{r-1}s^{r-1} + \dots + k_0"/> in the open left half-plane. If the Jacobian of q(0, η) at η = 0 has only eigenvalues with negative real parts, the origin of the closed loop is exponentially stable. If it has an eigenvalue with a positive real part, the origin is unstable for every choice of the gains. If <M x="\dot\eta = q(\xi, \eta)"/> is ISS with
                     respect to ξ and the coordinates are global, the origin is globally asymptotically stable.
@@ -146,13 +146,13 @@ const FeedbackLinearization = () => {
                 </p>}/>
             </Proof>
             <T en={<p>
-                For a linear system the eigenvalues of the zero dynamics are the zeros of the transfer function. The feedback places poles on the zeros, and the cancelled modes do not appear in the output. A zero in the right half-plane is therefore cancelled by an unstable mode. The two outputs of the cart-pole show what this means.
+                For a linear system the eigenvalues of the zero dynamics are the zeros of the transfer function. The feedback places poles on the zeros, and the canceled modes do not appear in the output. A zero in the right half-plane is therefore canceled by an unstable mode. The two outputs of the cart-pole show what this means.
             </p>} ko={<p>
                 선형 시스템에서 zero dynamics의 eigenvalue는 transfer function의 zero이다. 이 feedback은 pole을 zero 위에 두며, 상쇄된 mode는 출력에 나타나지 않는다. 따라서 zero가 right half-plane에 있으면 unstable한 mode로 상쇄하는 것이 된다. Cart-pole의 두 출력에서 그 결과를 볼 수 있다.
             </p>}/>
             <Example title={t("cart position as output", "카트의 위치가 출력인 경우")}>
                 <T en={<p>
-                    For p ≡ 0 the acceleration <M x="\ddot p"/> is zero, and <M x="\ddot\theta = (g_0/L)\sin\theta"/> remains. The eigenvalues at θ = 0 are <M x="\pm\sqrt{g_0/L} = \pm4.04\ \mathrm{s}^{-1}"/> for L = 0.6 m. The controller keeps the cart in place, and the pole falls as if the cart were fixed. From 0.1 rad the linearised solution 0.1 cosh(4.04t) reaches 1.4 rad
+                    For p ≡ 0 the acceleration <M x="\ddot p"/> is zero, and <M x="\ddot\theta = (g_0/L)\sin\theta"/> remains. The eigenvalues at θ = 0 are <M x="\pm\sqrt{g_0/L} = \pm4.04\ \mathrm{s}^{-1}"/> for L = 0.6 m. The controller keeps the cart in place, and the pole falls as if the cart were fixed. From 0.1 rad the linearized solution 0.1 cosh(4.04t) reaches 1.4 rad
                     after 0.82 s.
                 </p>} ko={<p>
                     p ≡ 0이면 가속도 <M x="\ddot p"/>이 0이므로 <M x="\ddot\theta = (g_0/L)\sin\theta"/>가 남는다. L = 0.6 m이면 θ = 0에서 eigenvalue는 <M x="\pm\sqrt{g_0/L} = \pm4.04\ \mathrm{s}^{-1}"/>이다. 제어기는 카트를 제자리에 유지하고, 막대는 카트가 고정된 것처럼 넘어진다. 0.1 rad에서 시작한 linearization의 해 0.1 cosh(4.04t)는
@@ -207,10 +207,10 @@ const FeedbackLinearization = () => {
             </p>}/>
             <Example title={t("the cart-pole is not input-state linearizable", "cart-pole은 input-state linearizable이 아니다")}>
                 <T en={<ol>
-                    <li>A preliminary feedback turns the cart acceleration into the input. This does not change whether the system can be linearised. With the state <M x="(p, \theta, \dot p, \omega)"/>, <M x="f = (\dot p, \omega, 0, \tfrac{g_0}{L}\sin\theta)"/> and <M x="g = (0, 0, 1, -\tfrac1L\cos\theta)"/>.</li>
+                    <li>A preliminary feedback turns the cart acceleration into the input. This does not change whether the system can be linearized. With the state <M x="(p, \theta, \dot p, \omega)"/>, <M x="f = (\dot p, \omega, 0, \tfrac{g_0}{L}\sin\theta)"/> and <M x="g = (0, 0, 1, -\tfrac1L\cos\theta)"/>.</li>
                     <li><M x="\mathrm{ad}_fg = (-1, \tfrac1L\cos\theta, 0, \tfrac1L\omega\sin\theta)"/>, and the second bracket is <M x="\mathrm{ad}_f^2g = \big(0, -\tfrac2L\omega\sin\theta, 0, \tfrac{1}{L^2}(L\omega^2\cos\theta - g_0\cos2\theta)\big)"/>.</li>
                     <li><M x="[g, \mathrm{ad}_fg] = (0, 0, 0, -\tfrac{1}{L^2}\sin2\theta)"/>. It lies in Δ only if the determinant of the four vectors is zero. The determinant is <M x="-\tfrac{2}{L^3}\,\omega\sin\theta\sin2\theta"/>.</li>
-                    <li>In every neighbourhood of the upright state there are points with ω ≠ 0 and θ ≠ 0, at which the determinant is not zero. Condition (ii) fails, although the linearisation at the upright state is controllable.</li>
+                    <li>In every neighborhood of the upright state there are points with ω ≠ 0 and θ ≠ 0, at which the determinant is not zero. Condition (ii) fails, although the linearization at the upright state is controllable.</li>
                 </ol>} ko={<ol>
                     <li>먼저 feedback으로 카트의 가속도를 입력으로 바꾼다. 이렇게 해도 선형화할 수 있는지 여부는 달라지지 않는다. 상태가 <M x="(p, \theta, \dot p, \omega)"/>이면 <M x="f = (\dot p, \omega, 0, \tfrac{g_0}{L}\sin\theta)"/>, <M x="g = (0, 0, 1, -\tfrac1L\cos\theta)"/>이다.</li>
                     <li><M x="\mathrm{ad}_fg = (-1, \tfrac1L\cos\theta, 0, \tfrac1L\omega\sin\theta)"/>이고, 두 번째 bracket은 <M x="\mathrm{ad}_f^2g = \big(0, -\tfrac2L\omega\sin\theta, 0, \tfrac{1}{L^2}(L\omega^2\cos\theta - g_0\cos2\theta)\big)"/>이다.</li>
@@ -234,7 +234,7 @@ const FeedbackLinearization = () => {
                 ["\\rho", t("new term: ratio of the assumed to the actual mass", "새로 추가된 항. 가정한 질량과 실제 질량의 비")], ["\\hat m, m", t("assumed and actual mass", "가정한 질량과 실제 질량")], ["\\theta_d", t("target angle", "목표 각도")], ["k_p, k_d", t("gains of the linear controller", "선형 제어기의 gain")], ["g_0", t("gravitational acceleration, 9.81 m/s²", "중력 가속도. 9.81 m/s²")],
             ]}/>
             <T en={<ul>
-                <li><b>Stability.</b> For <M x="\theta_d = 0"/> the linearisation is <M x="\ddot\theta = -(\rho k_p - (1 - \rho)g_0)\theta - \rho k_d\dot\theta"/>. It is stable if and only if <M x="\rho(k_p + g_0) > g_0"/>, that is <M x="m/\hat m < 1 + k_p/g_0"/>. For <M x="k_p = 4"/> the limit is 1.41 and for <M x="k_p = 9"/> it is 1.92. An underestimated mass is dangerous. For an overestimated mass with ρ &gt; 1 the upright position remains stable for every <M x="k_p > 0"/>.</li>
+                <li><b>Stability.</b> For <M x="\theta_d = 0"/> the linearization is <M x="\ddot\theta = -(\rho k_p - (1 - \rho)g_0)\theta - \rho k_d\dot\theta"/>. It is stable if and only if <M x="\rho(k_p + g_0) > g_0"/>, that is <M x="m/\hat m < 1 + k_p/g_0"/>. For <M x="k_p = 4"/> the limit is 1.41 and for <M x="k_p = 9"/> it is 1.92. An underestimated mass is dangerous. For an overestimated mass with ρ &gt; 1 the upright position remains stable for every <M x="k_p > 0"/>.</li>
                 <li><b>Resting error.</b> At rest <M x="\rho k_p(\theta - \theta_d) = (1 - \rho)g_0\sin\theta"/>, so the error is at most <M x="|1 - \rho|g_0/(\rho k_p)"/>. For <M x="m = 1.5\,\hat m"/> and <M x="k_p = 9"/> the equation is θ = 0.8 + 0.545 sin θ for a target of 0.8 rad, with the solution 1.329 rad.</li>
             </ul>} ko={<ul>
                 <li><b>안정성.</b> <M x="\theta_d = 0"/>이면 linearization은 <M x="\ddot\theta = -(\rho k_p - (1 - \rho)g_0)\theta - \rho k_d\dot\theta"/>이다. 안정할 필요충분조건은 <M x="\rho(k_p + g_0) > g_0"/>, 즉 <M x="m/\hat m < 1 + k_p/g_0"/>이다. <M x="k_p = 4"/>이면 한계가 1.41이고 <M x="k_p = 9"/>이면 1.92이다. 위험한 것은 질량을 작게 추정한 경우이다. 크게 추정하여 ρ &gt; 1이면 모든 <M x="k_p > 0"/>에서 upright position이 안정하다.</li>
@@ -257,7 +257,7 @@ const FeedbackLinearization = () => {
     at every sampling instant, with ξ = (h, …, L_f^(r−1) h) at x:
         v ← −k₀ ξ₁ − … − k_(r−1) ξ_r
         u ← (v − L_f φ) / L_g φ                    # 3`} steps={[
-                {en: "If L_g φ is zero at the operating point but not near it, the relative degree is not defined there, and the method cannot be applied.", ko: "L_g φ가 동작점에서만 0이고 근처에서는 0이 아니면 그 점에서 relative degree가 정의되지 않으므로 이 방법을 쓸 수 없다."},
+                {en: <>If L<sub>g</sub> φ is zero at the operating point but not near it, the relative degree is not defined there, and the method cannot be applied.</>, ko: <>L<sub>g</sub> φ가 동작점에서만 0이고 근처에서는 0이 아니면 그 점에서 relative degree가 정의되지 않으므로 이 방법을 쓸 수 없다.</>},
                 {en: "For an unstable internal part another output has to be chosen. The gains cannot repair it.", ko: "Internal dynamics가 unstable이면 다른 출력을 골라야 한다. Gain으로는 고칠 수 없다."},
                 {en: "The division is the main numerical risk. For y = θ of the cart-pole the divisor is proportional to cos θ, and the force grows without bound as the pole approaches the horizontal.", ko: "수치적으로는 이 나눗셈이 가장 위험하다. y = θ인 cart-pole에서는 분모가 cos θ에 비례하므로, 막대가 수평에 가까워지면 힘이 한없이 커진다."},
             ]}/>
@@ -272,7 +272,7 @@ const FeedbackLinearization = () => {
                 표 1은 질량을 1 kg으로 가정한 제어기로 pendulum을 0.8 rad로 움직인 결과이다. 마지막 열은 상쇄 없이 같은 PD torque만 쓴 것이다.
             </p>}/>
             <table>
-                <caption>{t("Table 1. Angle in rad after 20 s, target 0.8 rad, start 0.1 rad at rest, k_d = 2√kₚ, input held for 0.01 s", "표 1. 20 s 뒤의 각도(rad). 목표 0.8 rad, 0.1 rad에서 정지 상태로 시작, k_d = 2√kₚ, 입력을 0.01 s 동안 유지")}</caption>
+                <caption><T en={<>Table 1. Angle in rad after 20 s, target 0.8 rad, start 0.1 rad at rest, k<sub>d</sub> = 2√kₚ, input held for 0.01 s</>} ko={<>표 1. 20 s 뒤의 각도(rad). 목표 0.8 rad, 0.1 rad에서 정지 상태로 시작, k<sub>d</sub> = 2√kₚ, 입력을 0.01 s 동안 유지</>}/></caption>
                 <thead><tr><th>kₚ</th><th>{t("actual mass (kg)", "실제 질량(kg)")}</th><th>{t("with cancellation", "상쇄함")}</th><th>{t("without", "상쇄하지 않음")}</th></tr></thead>
                 <tbody>
                     <tr><th>9</th><td>0.8</td><td>0.665</td><td>1.668</td></tr>
@@ -291,7 +291,7 @@ const FeedbackLinearization = () => {
                 질량이 틀려도 중력 torque의 일부가 없어지므로 상쇄하는 쪽이 더 낫다. 실제 질량이 가정한 값의 두 배이면 정지 각도가 정확한 질량에서 PD 제어기만 쓴 경우와 같다. <M x="\rho = 1/2"/>이면 정지 각도의 식이 <M x="k_p(\theta - \theta_d) = g_0\sin\theta"/>가 되기 때문이다. 두 경우 모두 gain을 키우면 오차가 줄어든다.
             </p>}/>
             <table>
-                <caption>{t("Table 2. Cart-pole at rest at p = 0 with an initial tilt, kₚ = 9 and k_d = 6 for the output, 6 s, input held for 0.01 s. A run stops at |θ| = 1.4 rad. LQR uses the weights of the LQR page.", "표 2. p = 0에 정지한 cart-pole을 기울여서 시작한 결과. 출력의 gain은 kₚ = 9, k_d = 6이고 6 s 동안 0.01 s마다 입력을 유지한다. |θ| = 1.4 rad에서 멈춘다. LQR의 가중치는 LQR 페이지와 같다.")}</caption>
+                <caption><T en={<>Table 2. Cart-pole at rest at p = 0 with an initial tilt, kₚ = 9 and k<sub>d</sub> = 6 for the output, 6 s, input held for 0.01 s. A run stops at |θ| = 1.4 rad. LQR uses the weights of the LQR page.</>} ko={<>표 2. p = 0에 정지한 cart-pole을 기울여서 시작한 결과. 출력의 gain은 kₚ = 9, k<sub>d</sub> = 6이고 6 s 동안 0.01 s마다 입력을 유지한다. |θ| = 1.4 rad에서 멈춘다. LQR의 가중치는 LQR 페이지와 같다.</>}/></caption>
                 <thead><tr><th>θ₀ (rad)</th><th>{t("controller", "제어기")}</th><th>{t("result", "결과")}</th><th>{t("final p (m)", "마지막 p(m)")}</th><th>{t("final cart speed (m/s)", "마지막 카트 속도(m/s)")}</th><th>{t("largest force (N)", "최대 힘(N)")}</th></tr></thead>
                 <tbody>
                     <tr><th>0.1</th><td>y = p</td><td>{t("falls at 0.84 s", "0.84 s에 넘어짐")}</td><td>0.001</td><td>0.010</td><td>2.8</td></tr>
@@ -303,14 +303,14 @@ const FeedbackLinearization = () => {
                 </tbody>
             </table>
             <T en={<p>
-                Each linearised output behaves as designed, and each run fails in the part that the output does not show. The fall at 0.84 s and the speed of 0.640 m/s agree with the estimates 0.82 s and 0.65 m/s of the examples. LQR uses all four states with one input. It gives up an exactly linear response and obtains stability of the full state near the upright position.
+                Each linearized output behaves as designed, and each run fails in the part that the output does not show. The fall at 0.84 s and the speed of 0.640 m/s agree with the estimates 0.82 s and 0.65 m/s of the examples. LQR uses all four states with one input. It gives up an exactly linear response and obtains stability of the full state near the upright position.
             </p>} ko={<p>
                 선형화한 출력은 모두 설계한 대로 움직였고, 실패는 출력에 나타나지 않는 부분에서 일어났다. 넘어지는 시각 0.84 s와 속도 0.640 m/s는 예제에서 추정한 0.82 s, 0.65 m/s와 맞는다. LQR은 입력 하나로 네 상태를 모두 사용한다. 응답이 정확히 선형이 되지는 않지만 upright position 근처에서 상태 전체가 안정하다.
             </p>}/>
 
             <h2>{t("Limitations and Related Methods", "한계와 관련 방법")}</h2>
             <T en={<ul>
-                <li><b>Useful nonlinearities.</b> The method cancels every nonlinear term, including stabilising ones. For <M x="\dot x = -x^3 + u"/> the cancellation <M x="u = x^3 - x"/> spends a large input to remove a term that already drives x to zero. <Link to={to("/section/nonlinear")}>The introduction of this section</Link> compares cancellation with a design that dominates the unknown term.</li>
+                <li><b>Useful nonlinearities.</b> The method cancels every nonlinear term, including stabilizing ones. For <M x="\dot x = -x^3 + u"/> the cancellation <M x="u = x^3 - x"/> spends a large input to remove a term that already drives x to zero. <Link to={to("/section/nonlinear")}>The introduction of this section</Link> compares cancellation with a design that dominates the unknown term.</li>
                 <li><b>Input limits.</b> The torque needed for the cancellation does not depend on the gains. A motor with less than <M x="mg_0"/> cannot cancel gravity at every angle, and the closed loop is no longer linear when it saturates.</li>
                 <li><b>Measurement.</b> The full state enters the cancellation. An <Link to={to("/algo/observers")}>observer</Link> error acts like a model error, and the separation principle does not hold for nonlinear systems in general.</li>
                 <li><b>Large uncertainty.</b> If only a bound on the model error is known, <Link to={to("/algo/sliding-mode")}>sliding mode control</Link> adds a term that dominates it.</li>

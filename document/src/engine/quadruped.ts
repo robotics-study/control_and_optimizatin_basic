@@ -8,7 +8,7 @@ import {solve} from "./qp"
 // go2_mjx.xml in MuJoCo Menagerie (third_party/unitree_go2/LICENSE).
 
 export const GRAVITY = 9.81
-export const HIP: Vector = [0.1934, 0.0465, 0]          // front left leg, in metres
+export const HIP: Vector = [0.1934, 0.0465, 0]          // front left leg, in meters
 export const [THIGH, SHANK] = [0.0955, 0.213]
 const SOLE: Vector = [-0.002, 0, -0.213]         // center of the spherical foot in the frame of the calf
 export const RADIUS = 0.0175                            // of the foot

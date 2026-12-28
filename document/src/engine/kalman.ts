@@ -22,7 +22,7 @@ export const predict = ({P}: Belief, moved: Vector, a: Matrix, w: Matrix): Belie
     return {x: moved, P: add(p, transpose(p)).map((row) => row.map((v) => v / 2))}
 }
 
-// Condition on y = c x + noise. ratio is the normalised innovation squared.
+// Condition on y = c x + noise. ratio is the normalized innovation squared.
 export const update = ({x, P}: Belief, c: Matrix, v: Matrix, y: Vector): {belief: Belief; ratio: number} => {
     const s = add(around(c, P), v)
     const gain = transpose(solveMany(s, multiply(c, P)))

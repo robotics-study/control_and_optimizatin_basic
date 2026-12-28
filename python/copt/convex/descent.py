@@ -1,4 +1,4 @@
-"""Unconstrained minimisation: gradient descent and Newton's method with backtracking."""
+"""Unconstrained minimization: gradient descent and Newton's method with backtracking."""
 
 from dataclasses import dataclass
 from typing import Literal

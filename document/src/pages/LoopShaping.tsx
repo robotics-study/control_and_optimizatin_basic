@@ -185,7 +185,7 @@ const LoopShaping = () => {
                 </p>}/>
             </Proof>
             <T en={<p>
-                The lead compensator is a PD controller with a filtered derivative, K + K<sub>d</sub>s/(1 + s/p) with K<sub>d</sub> = K(1/z − 1/p). It changes the slope from −2 to −1 between z and p, in agreement with the gain-phase relation. The magnitude is √α K at the centre and αK at high frequency, so a large α amplifies measurement noise. Solving for α gives
+                The lead compensator is a PD controller with a filtered derivative, K + K<sub>d</sub>s/(1 + s/p) with K<sub>d</sub> = K(1/z − 1/p). It changes the slope from −2 to −1 between z and p, in agreement with the gain-phase relation. The magnitude is √α K at the center and αK at high frequency, so a large α amplifies measurement noise. Solving for α gives
                 α = (1 + sin φ)/(1 − sin φ): 45° requires 5.8, 60° requires 13.9 and 70° requires 32. More than about 65° from one stage is therefore rarely used.
             </p>} ko={<p>
                 Lead compensator는 derivative에 filter를 쓴 PD 제어기 K + K<sub>d</sub>s/(1 + s/p)와 같다. K<sub>d</sub> = K(1/z − 1/p)이다. z와 p 사이에서 기울기를 −2에서 −1로 바꾸며, 이는 gain-phase relation과 일치한다. 크기는 중앙에서 √α K, 높은 주파수에서 αK이므로 α가 크면 measurement noise가 커진다. α에 대해 풀면
@@ -205,7 +205,7 @@ const LoopShaping = () => {
             <Example title={t("lead and lag for the specification, without a suspension", "suspension이 없을 때 사양에 맞춘 lead와 lag")}>
                 <T en={<ol>
                     <li>At ω<sub>c</sub> = 4 rad/s the plant has the phase −180° − arctan 0.2 = −191.3°. Allowing 5.7° for the lag compensator, the lead has to supply 45° + 11.3° + 5.7° = 62°. α = (1 + 0.883)/(1 − 0.883) ≈ 16, which gives φ<sub>max</sub> = arcsin(15/17) = 61.9°.</li>
-                    <li>The centre is placed at the crossover: z = 4/√16 = 1 rad/s and p = 16 rad/s.</li>
+                    <li>The center is placed at the crossover: z = 4/√16 = 1 rad/s and p = 16 rad/s.</li>
                     <li>|C<sub>lead</sub>P| at 4 rad/s is 4K/(16 · √1.04) = K/4.08, so K = 4.08 N/m.</li>
                     <li>C(0) ≥ 33.3 requires β ≥ 8.2. With β = 9, z₁ = 0.4 rad/s and the pole at 0.044 rad/s, C(0) = 36.7 N/m. The phase loss is arctan 90 − arctan 10 = 5.1°.</li>
                     <li>The phase margin is 61.9° − 11.3° − 5.1° = 45.5°. The program returns the same value, M<sub>S</sub> = 1.52 and an error of 2.7 cm under the load.</li>
@@ -241,7 +241,7 @@ const LoopShaping = () => {
                 ["\\zeta_2", t("new term: damping ratio of the poles, here 0.3", "새로 추가된 항. Pole의 damping ratio. 여기서는 0.3")], ["s", t("Laplace variable", "Laplace 변수")],
             ]}/>
             <T en={<p>
-                With ω<sub>n</sub> = ω<sub>r</sub> and ζ₁ = ζ<sub>r</sub> the zeros cancel the poles of M, and the well damped poles take their place. This cancellation is admissible because the cancelled poles are stable, but the suspension itself remains lightly damped and still oscillates when a disturbance acts on it. Below ω<sub>n</sub> the filter has a phase lag. At 4 rad/s, x = 1/3, notch and suspension
+                With ω<sub>n</sub> = ω<sub>r</sub> and ζ₁ = ζ<sub>r</sub> the zeros cancel the poles of M, and the well damped poles take their place. This cancellation is admissible because the canceled poles are stable, but the suspension itself remains lightly damped and still oscillates when a disturbance acts on it. Below ω<sub>n</sub> the filter has a phase lag. At 4 rad/s, x = 1/3, notch and suspension
                 together take arctan(0.2/0.889) = 12.7°. The phase margin and M<sub>S</sub> of the first design no longer suffice (Table 1), and the crossover has to be lowered.
             </p>} ko={<p>
                 ω<sub>n</sub> = ω<sub>r</sub>, ζ₁ = ζ<sub>r</sub>이면 zero가 M의 pole을 상쇄하고, damping이 충분한 pole이 그 자리를 대신한다. 상쇄되는 pole이 안정하므로 이 상쇄는 허용된다. 그러나 suspension 자체의 damping은 여전히 작아서, 여기에 직접 disturbance가 작용하면 계속 진동한다. ω<sub>n</sub>보다 낮은 주파수에서는
@@ -270,7 +270,7 @@ const LoopShaping = () => {
                 {en: "The missing phase is what plant, lag and notch take at the crossover beyond −180°.", ko: "Missing phase는 crossover에서 plant, lag, notch가 −180°에서 더 낮추는 phase이다."},
                 {en: "The lag compensator is placed a decade below the crossover, so that it costs at most 5.7°.", ko: "Lag compensator는 crossover보다 한 decade 낮은 곳에 두어 phase 손실을 5.7° 이하로 한다."},
                 {en: "The width ζ₂ is chosen by the uncertainty of the resonance frequency. A wide notch tolerates more uncertainty and costs more phase.", ko: "폭 ζ₂는 resonance frequency의 불확실성에 맞추어 정한다. 폭이 넓으면 불확실성을 더 견디지만 phase를 더 많이 잃는다."},
-                {en: "Since all factors are fixed, one division places the crossover exactly.", ko: "인수가 모두 정해졌으므로 한 번 나누면 crossover가 정확히 ω_c가 된다."},
+                {en: "Since all factors are fixed, one division places the crossover exactly.", ko: <>인수가 모두 정해졌으므로 한 번 나누면 crossover가 정확히 ω<sub>c</sub>가 된다.</>},
                 {en: "If the loop fails although each corner is reasonable, the requirements contradict each other for this plant. The sensitivity integral on the page on margins shows why this can occur for every controller.", ko: "Corner를 알맞게 정했는데도 만족하지 못하면 이 plant에서 요구 사항끼리 모순되는 것이다. 어떤 제어기에서도 이런 일이 생길 수 있는 이유는 margin 페이지의 sensitivity integral에서 볼 수 있다."},
             ]}/>
             <T en={<p>
@@ -300,7 +300,7 @@ const LoopShaping = () => {
                 </tbody>
             </table>
             <T en={<p>
-                In this design the notch may lie above the resonance but not below it. A notch at 10 rad/s has a phase of +52° at 12 rad/s, which increases χ, and it reduces the peak only by about one half. An error of 17% in the assumed resonance frequency is enough to destabilise the loop in this direction. The error under the load has not fully reached the steady value of 2.9 cm after 20 s, because of the
+                In this design the notch may lie above the resonance but not below it. A notch at 10 rad/s has a phase of +52° at 12 rad/s, which increases χ, and it reduces the peak only by about one half. An error of 17% in the assumed resonance frequency is enough to destabilize the loop in this direction. The error under the load has not fully reached the steady value of 2.9 cm after 20 s, because of the
                 slow closed-loop pole near −z₁.
             </p>} ko={<p>
                 이 설계에서 notch는 resonance보다 높은 쪽에 있어도 되지만 낮은 쪽에 있으면 안 된다. 10 rad/s에 둔 notch는 12 rad/s에서 phase가 +52°이므로 χ가 커지고, peak는 절반 정도로만 줄어든다. 이 방향으로는 resonance frequency를 17% 잘못 알고 있기만 해도 loop가 불안정해진다. Load에 의한 오차는 20 s가 지나도

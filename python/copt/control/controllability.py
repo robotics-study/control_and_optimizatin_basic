@@ -24,7 +24,7 @@ def observability(a: Array, c: Array) -> Array:
 
 
 def two_poles(lengths: tuple[float, float]) -> tuple[Array, Array]:
-    """Linearised angles (theta1, omega1, theta2, omega2). The input is the cart acceleration."""
+    """Linearized angles (theta1, omega1, theta2, omega2). The input is the cart acceleration."""
     (g1, g2), (b1, b2) = ([GRAVITY / x for x in lengths], [-1 / x for x in lengths])
     a = np.array([[0, 1, 0, 0], [g1, 0, 0, 0], [0, 0, 0, 1], [0, 0, g2, 0]])
     return a, np.array([[0], [b1], [0], [b2]])

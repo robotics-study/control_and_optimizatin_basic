@@ -50,7 +50,7 @@ const Poles = () => {
                 ["U, Y", t("Laplace transforms of input and output", "입력과 출력의 Laplace transform")], ["\\operatorname{adj}", t("adjugate matrix, whose entries are polynomials in s", "adjugate matrix. 원소는 s의 다항식이다")],
             ]}/>
             <T en={<p>
-                After common factors are cancelled, the roots of the denominator are the <b>poles</b> of G and the roots of the numerator are its <b>zeros</b>. Every pole is an eigenvalue
+                After common factors are canceled, the roots of the denominator are the <b>poles</b> of G and the roots of the numerator are its <b>zeros</b>. Every pole is an eigenvalue
                 of A. The converse fails if a factor cancels. For the system with states x₁, x₂, <M x="\dot x_1 = x_1"/>, <M x="\dot x_2 = -2x_2 + u"/> and y = x₂, the
                 transfer function is 1/(s + 2), and the eigenvalue +1 does not appear in it. The state x₁ grows although the response from u to y looks harmless. Stability is therefore decided
                 by the eigenvalues of A, and the poles of a transfer function may replace them only if nothing unstable cancels. The page on controllability explains when this happens.
@@ -313,7 +313,7 @@ const Poles = () => {
                 </ol>}/>
             </Example>
             <T en={<p>
-                For small k two of the three poles that start at the origin move into the right half-plane. A reduction of the loop gain can therefore destabilise this loop, for
+                For small k two of the three poles that start at the origin move into the right half-plane. A reduction of the loop gain can therefore destabilize this loop, for
                 example when saturation lowers the effective gain. This property is called conditional stability.
             </p>} ko={<p>
                 k가 작으면 원점에서 출발한 pole 세 개 가운데 두 개가 right half-plane으로 들어간다. 따라서 이 loop는 loop gain이 줄어도 불안정해질 수 있으며, saturation으로 실질적인

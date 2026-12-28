@@ -1,7 +1,7 @@
 import {apply, applyTransposed, diag, eye, largest, Matrix, multiply, norm, plus, solve, solveMany, times, transpose, Vector, zeros} from "./linalg"
 import {householder, rotate} from "./regression"
 
-// minimise (1/2) x'Px + q'x   subject to   Ax = b
+// minimize (1/2) x'Px + q'x   subject to   Ax = b
 export interface Program {
     P: Matrix
     q: Vector
@@ -62,7 +62,7 @@ export const ldl = (k: Matrix): Factors => {
     const size = Math.max(...k.map(largest))
     for (let j = 0; j < n; j++) {
         d.push(rest[j][j])
-        if (Math.abs(d[j]) <= 1e-13 * size) throw new Error("zero pivot: this order needs 2 x 2 pivots or a regularised matrix")
+        if (Math.abs(d[j]) <= 1e-13 * size) throw new Error("zero pivot: this order needs 2 x 2 pivots or a regularized matrix")
         for (let i = j + 1; i < n; i++) {
             if (rest[i][j] === 0) continue
             lower[i][j] = rest[i][j] / d[j]
@@ -112,7 +112,7 @@ export const fill = (k: Matrix, order: number[]): Matrix => {
 export interface Work {
     before: number          // entries below the diagonal of K
     after: number           // entries below the diagonal of L
-    products: number        // multiplications and divisions of the factorisation
+    products: number        // multiplications and divisions of the factorization
 }
 
 export const work = (born: Matrix): Work => {
@@ -196,7 +196,7 @@ export const newton = ({gradient, hessian}: Smooth, a: Matrix, b: Vector, start:
     return path
 }
 
-// -log x1 - ... - log xn, whose minimiser on Ax = b is the analytic centre of {x > 0, Ax = b}.
+// -log x1 - ... - log xn, whose minimizer on Ax = b is the analytic center of {x > 0, Ax = b}.
 export const logarithms: Smooth = {
     gradient: (x) => x.map((v) => (v > 0 ? -1 / v : NaN)),
     hessian: (x) => diag(x.map((v) => 1 / v ** 2)),

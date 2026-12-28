@@ -18,7 +18,7 @@ export const cartpole = cartPole(CART, POLE, LENGTH)
 export const [FRAME, INERTIA, ARM] = [1, 0.01, 0.2]     // planar multirotor: kg, kg m^2, m
 
 // Planar multirotor with the state (x, z, theta, vx, vz, omega) and the thrusts (rear, front).
-// z points up. A positive pitch theta tilts the thrust towards positive x.
+// z points up. A positive pitch theta tilts the thrust toward positive x.
 export const multirotor = (mass: number, inertia = INERTIA, arm = ARM): Dynamics => ([, , theta, vx, vz, omega], [rear, front]) => {
     const total = (rear + front) / mass
     return [vx, vz, omega, total * Math.sin(theta), total * Math.cos(theta) - GRAVITY, arm * (rear - front) / inertia]

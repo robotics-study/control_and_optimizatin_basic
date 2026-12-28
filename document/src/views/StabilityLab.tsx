@@ -68,14 +68,14 @@ const StabilityLab = () => {
             <Player play={play} unit={`${(play.frame * DT).toFixed(2)} s`}/>
             <div className="sliders">
                 <Slider name="kₚ" value={k.kp} range={[0, 40, 1]} onChange={(kp) => setK({...k, kp})}/>
-                <Slider name="k_d" value={k.kd} range={[0, 12, 0.5]} onChange={(kd) => setK({...k, kd})}/>
+                <Slider name={<>k<sub>d</sub></>} value={k.kd} range={[0, 12, 0.5]} onChange={(kd) => setK({...k, kd})}/>
                 <Slider name={t("torque limit", "torque 제한")} unit="N·m" value={k.limit} range={[2, 30, 1]} onChange={(limit) => setK({...k, limit})}/>
                 <Slider name={t("start θ₀", "시작 θ₀")} unit="rad" value={start[0]} range={[-1.5, 1.5, 0.05]} onChange={(v) => setStart([v, start[1]])}/>
                 <Slider name={t("start ω₀", "시작 ω₀")} unit="rad/s" value={start[1]} range={[-5, 5, 0.25]} onChange={(v) => setStart([start[0], v])}/>
             </div>
             <Readout items={[
                 ["eigenvalue", values.map(([re, im]) => `${re.toFixed(2)}${im ? ` ${im > 0 ? "+" : "−"} ${Math.abs(im).toFixed(2)}i` : ""}`).join(", ")],
-                [t("level c", "level c"), stable ? level.toFixed(3) : t("unstable linearisation", "linearization이 불안정")],
+                [t("level c", "level c"), stable ? level.toFixed(3) : t("unstable linearization", "linearization이 불안정")],
                 ["V(x)", energy(p, x).toFixed(3)], ["dV/dt", decrease(p, k, x).toFixed(3)], ["u", `${torque(k, x)[0].toFixed(1)} N·m`],
             ]}/>
             <Chart x={path.map((_, i) => i * DT)} xLabel={t("time (s)", "시간(s)")} yLabel="V(x(t))" cursor={play.frame} range={[0, 1.2 * Math.max(energy(p, start), level, 0.01)]}

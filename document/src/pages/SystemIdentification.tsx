@@ -138,7 +138,7 @@ const SystemIdentification = () => {
                 Plant는 <M x="x_{k+1} = \bar\varphi_k^\top\theta_\circ"/>를 정확히 따르지만 sensor의 값은 white noise v가 더해진 <M x="y_k = x_k + v_k"/>라고 하자. 이때는 regressor에도 noise가 들어가 <M x="\varphi_k = \bar\varphi_k + \nu_k"/>가 되고, 추정식의 합은 다음으로 수렴한다.
             </p>}/>
             <Equation x="\hat\theta \; \to \; (\bar\Gamma + \Gamma_\nu)^{-1}\,\bar\Gamma\,\theta_\circ = \theta_\circ - (\bar\Gamma + \Gamma_\nu)^{-1}\,\Gamma_\nu\,\theta_\circ" terms={[
-                ["\\bar\\Gamma", t("new term: limit of the mean of φ̄ φ̄ᵀ for the noise-free regressor", "새로 추가된 항. noise가 없는 regressor에 대한 평균의 극한")], ["\\Gamma_\\nu", t("new term: covariance of the noise in the regressor", "새로 추가된 항. regressor에 들어 있는 noise의 covariance")], ["\\theta_\\circ", t("true parameters", "실제 parameter")], ["\\hat\\theta", t("ARX estimate", "ARX 추정값")],
+                ["\\bar\\Gamma", <T en={<><b>new term:</b> limit of the mean of <M x="\bar\varphi\bar\varphi^\top"/> for the noise-free regressor</>} ko={<><b>새로 추가된 항.</b> noise가 없는 regressor에서 <M x="\bar\varphi\bar\varphi^\top"/>의 평균이 수렴하는 값</>}/>], ["\\Gamma_\\nu", t("new term: covariance of the noise in the regressor", "새로 추가된 항. regressor에 들어 있는 noise의 covariance")], ["\\theta_\\circ", t("true parameters", "실제 parameter")], ["\\hat\\theta", t("ARX estimate", "ARX 추정값")],
             ]}/>
             <T en={<p>
                 Here the input is assumed to be independent of the noise, and <M x="v_{k+1}"/> is independent of <M x="\nu_k"/>. The second term is a bias. It does not decrease with the number of samples but with the ratio of signal to noise.

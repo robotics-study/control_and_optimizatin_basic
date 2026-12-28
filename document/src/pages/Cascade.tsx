@@ -181,7 +181,7 @@ const Cascade = () => {
 
             <h2>{t("Planar Multirotor", "Planar multirotor")}</h2>
             <Equation x="\begin{aligned} m\,\ddot x &= (f_1 + f_2)\sin\theta + w \\ m\,\ddot z &= (f_1 + f_2)\cos\theta - mg \\ J\,\ddot\theta &= \ell\,(f_1 - f_2) \end{aligned}" terms={[
-                ["x, z, \\theta", t("horizontal position, height and pitch. A positive pitch tilts the thrust towards positive x", "수평 위치, 높이, pitch. Pitch가 양수이면 thrust가 +x 방향으로 기운다")], ["f_1, f_2", t("thrusts of the rear and the front rotor pair, between 0 and 10 N", "뒤쪽과 앞쪽 rotor 쌍의 thrust. 0 N 이상 10 N 이하")],
+                ["x, z, \\theta", t("horizontal position, height and pitch. A positive pitch tilts the thrust toward positive x", "수평 위치, 높이, pitch. Pitch가 양수이면 thrust가 +x 방향으로 기운다")], ["f_1, f_2", t("thrusts of the rear and the front rotor pair, between 0 and 10 N", "뒤쪽과 앞쪽 rotor 쌍의 thrust. 0 N 이상 10 N 이하")],
                 ["m, J, \\ell", t("mass 1 kg, moment of inertia 0.01 kg m², arm 0.2 m", "질량 1 kg, moment of inertia 0.01 kg m², 팔 길이 0.2 m")], ["w", t("wind force in N", "바람의 힘(N)")], ["g", t("gravitational acceleration", "중력 가속도")],
             ]}/>
             <T en={<p>

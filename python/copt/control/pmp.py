@@ -71,7 +71,7 @@ class Shot:
 
 
 def smooth(p: float, eps: float) -> float:
-    """Minimiser of eps u^2 / 2 + p u over |u| <= LIMIT."""
+    """Minimizer of eps u^2 / 2 + p u over |u| <= LIMIT."""
     return float(min(max(-p / eps, -LIMIT), LIMIT))
 
 

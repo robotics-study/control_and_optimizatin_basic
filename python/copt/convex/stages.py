@@ -23,51 +23,52 @@ class Chain:
     links: tuple[int, ...]  # equations between a stage and the next one
 
     def factorize(self, problem: qp.Problem, w: Array) -> Callable[[Array], Array]:
-        """Block elimination of the KKT matrix of the interior-point method, stage by stage.
+        """Block elimination of the KKT matrix of the interior-point method, last stage first.
 
-        The unknowns are ordered as (z_0, y_0, z_1, y_1, ...). In this order the matrix is block
-        tridiagonal, so the work grows linearly with the number of stages.
+        In the order (z_N, y_{N-1}), (z_{N-1}, y_{N-2}), ..., z_0 the matrix is block tridiagonal,
+        so the work grows linearly with the number of stages. What is left of z_k after the later
+        stages are eliminated is the Hessian of the cost-to-go, as in the Riccati recursion.
         """
-        P, A, n = problem.P, problem.A, len(problem.q)
-        weighted = w[:, None] * problem.G
-        starts, rows = np.cumsum((0, *self.sizes)), np.cumsum((0, *self.links))
-        inverses, factors, index = [], [], []
-        carried = np.zeros((self.sizes[0],) * 2)
-        for k, size in enumerate(self.sizes):
-            z = slice(starts[k], starts[k + 1])
-            link = self.links[k] if k < len(self.links) else 0
-            y = slice(rows[k], rows[k] + link)
-            block = np.zeros((size + link,) * 2)
-            active = np.flatnonzero(np.any(problem.G[:, z] != 0, axis=1))
-            block[:size, :size] = (
-                P[z, z] + problem.G[active, z].T @ weighted[active, z] - carried
-            )
-            block[size:, :size], block[:size, size:] = A[y, z], A[y, z].T
-            block[size:, size:] = -qp.REGULAR * np.eye(link)
-            inverse = np.linalg.inv(block)
-            inverses.append(inverse)
-            index.append(np.r_[z, n + y.start : n + y.stop])
-            if k < len(self.links):
-                after = slice(starts[k + 1], starts[k + 2])
-                upper = np.vstack([P[z, after], A[y, after]])
-                factors.append(inverse @ upper)
-                carried = upper.T @ factors[-1]
+        P, A, G, n = problem.P, problem.A, problem.G, len(problem.q)
+        z = np.split(np.arange(n), np.cumsum(self.sizes)[:-1])
+        y = np.split(np.arange(len(problem.b)), np.cumsum(self.links)[:-1])
+        blocks, factors, index = [], [], []
+        carried = np.zeros((self.sizes[-1],) * 2)
+        for k in reversed(range(len(z))):
+            link = y[k - 1] if k else np.zeros(0, dtype=np.int64)
+            active = np.flatnonzero(np.any(G[:, z[k]] != 0, axis=1))
+            rows = G[np.ix_(active, z[k])]
+            own = P[np.ix_(z[k], z[k])] + rows.T @ (w[active, None] * rows) - carried
+            across = A[np.ix_(link, z[k])]
+            blocks.append(np.block([[own, across.T], [across, -qp.REGULAR * np.eye(len(link))]]))
+            index.append(np.concatenate([z[k], n + link]))
+            if k:
+                before = np.vstack([P[np.ix_(z[k], z[k - 1])], A[np.ix_(link, z[k - 1])]])
+                factors.append(np.linalg.solve(blocks[-1], before))
+                carried = before.T @ factors[-1]
 
         def substitute(right: Array) -> Array:
-            out, held = np.empty(len(right)), []
-            now = right[index[0]]
-            for k, factor in enumerate(factors):
+            out, held = np.empty(len(right)), [right[index[0]]]
+            for factor, i in zip(factors, index[1:], strict=True):
+                now = right[i]
+                now[: factor.shape[1]] -= factor.T @ held[-1]
                 held.append(now)
-                now = right[index[k + 1]]
-                now[: factor.shape[1]] -= factor.T @ held[k]
-            held.append(now)
-            out[index[-1]] = inverses[-1] @ now
+            out[index[-1]] = np.linalg.solve(blocks[-1], held[-1])
             for k in reversed(range(len(factors))):
-                ahead = out[index[k + 1]][: factors[k].shape[1]]
-                out[index[k]] = inverses[k] @ held[k] - factors[k] @ ahead
+                known = out[index[k + 1]][: factors[k].shape[1]]
+                out[index[k]] = np.linalg.solve(blocks[k], held[k]) - factors[k] @ known
             return out
 
-        return substitute
+        def refined(right: Array) -> Array:
+            # Weights near 1e10 of active rows cost digits, which one correction restores.
+            s = substitute(right)
+            x, dual = s[:n], s[n:]
+            product = np.concatenate([
+                P @ x + G.T @ (w * (G @ x)) + A.T @ dual, A @ x - qp.REGULAR * dual,
+            ])
+            return np.asarray(s + substitute(right - product))
+
+        return refined
 
     def solve(self, problem: qp.Problem) -> qp.Solution:
         return qp.solve(problem, self.factorize)

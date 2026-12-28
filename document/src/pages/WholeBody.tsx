@@ -129,7 +129,7 @@ const WholeBody = () => {
                 ["k_p, \\; k_d", t("feedback gains, 100 s⁻² and 20 s⁻¹ for every task", "feedback gain. 모든 task에서 100 s⁻²와 20 s⁻¹")], ["e_i", t("new term: error of task i", "새로 추가된 항. i번째 task의 오차")],
             ]}/>
             <T en={<p>
-                The controller of the demo has four tasks: the position of the center of mass, the orientation of the trunk, the position of a lifted foot, and a posture task that pulls all joints towards the standing pose. The posture task determines the motion that the other tasks leave open.
+                The controller of the demo has four tasks: the position of the center of mass, the orientation of the trunk, the position of a lifted foot, and a posture task that pulls all joints toward the standing pose. The posture task determines the motion that the other tasks leave open.
             </p>} ko={<p>
                 데모의 제어기에는 task가 네 개 있다. Center of mass의 위치, 몸통의 자세, 들어 올린 발의 위치, 그리고 모든 관절을 서 있는 자세로 되돌리는 posture task이다. Posture task는 다른 task가 정하지 않은 움직임을 정한다.
             </p>}/>
@@ -312,7 +312,7 @@ const WholeBody = () => {
                 </p>
             </>}/>
             <table>
-                <caption>{t("Table 3. Lifting the front left foot, center of mass first, w = 10, μ = 0.6, 2.4 s. Shift: distance by which the center of mass is moved towards the rear right foot. The last two columns give the final height of the foot, for which 80 mm is wanted.",
+                <caption>{t("Table 3. Lifting the front left foot, center of mass first, w = 10, μ = 0.6, 2.4 s. Shift: distance by which the center of mass is moved toward the rear right foot. The last two columns give the final height of the foot, for which 80 mm is wanted.",
                     "표 3. 앞왼발 들기. Center of mass 우선, w = 10, μ = 0.6, 2.4 s. 이동은 center of mass를 뒤오른발 쪽으로 옮긴 거리이다. 오른쪽 두 열은 발의 마지막 높이이며, 목표는 80 mm이다.")}</caption>
                 <thead><tr><th>{t("Shift", "이동")}</th><th>{t("Weighted sum", "Weighted sum")}</th><th>{t("Hierarchy", "Hierarchy")}</th></tr></thead>
                 <tbody>

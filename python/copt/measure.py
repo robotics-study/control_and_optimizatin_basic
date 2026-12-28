@@ -9,7 +9,7 @@ from functools import partial
 import numpy as np
 from numpy.typing import NDArray
 
-from copt import certificates, legged
+from copt import certificates, legged, trajectories
 from copt.control import (
     adaptive,
     bode,
@@ -1087,7 +1087,7 @@ def routes() -> None:
 
 
 def circle() -> sqp.Problem:
-    """minimise 2 (|x|^2 - 1) - x1 on the unit circle, with the minimum (1, 0) and y = -3/2."""
+    """minimize 2 (|x|^2 - 1) - x1 on the unit circle, with the minimum (1, 0) and y = -3/2."""
     return sqp.Problem(
         lambda x: float(2 * (x @ x - 1) - x[0]), lambda x: 4 * x - [1.0, 0.0],
         lambda x, z, y: (4 + 2 * y[0]) * np.eye(2),
@@ -1394,6 +1394,7 @@ TABLES: tuple[Callable[[], None], ...] = (
     predictors, emulations, mass_ranges, families,
     *certificates.TABLES,
     *legged.QUICK, *legged.SLOW,
+    *trajectories.QUICK, *trajectories.SLOW,
 )
 
 

@@ -156,7 +156,7 @@ def test_extended_filter_diverges_from_a_wrong_first_angle() -> None:
     errors = [np.sqrt(np.mean(kalman.angle_error(run)[-100:] ** 2)) for run in (good, bad)]
     assert errors[0] < 2 * sigma[0]
     assert errors[1] > 10 * sigma[1]
-    # A consistent filter has a normalised innovation squared of one on average.
+    # A consistent filter has a normalized innovation squared of one on average.
     assert np.mean(good.ratios[-100:]) < 1.5 < 4 < np.mean(bad.ratios[-100:])
 
 

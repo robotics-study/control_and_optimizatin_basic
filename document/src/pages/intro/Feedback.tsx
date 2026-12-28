@@ -27,7 +27,7 @@ const Feedback = () => {
                 ["\\pi", t("controller", "제어기")],
             ]}/>
             <T en={<p>
-                Inserting π into f gives a new dynamical system, the closed loop. Its behaviour differs from that of the plant, and it is the object that is analysed in this section. The simplest question is whether
+                Inserting π into f gives a new dynamical system, the closed loop. Its behavior differs from that of the plant, and it is the object that is analyzed in this section. The simplest question is whether
                 the closed loop has an equilibrium point at the reference and whether the state converges to it.
             </p>} ko={<p>
                 π를 f에 대입하면 closed loop라는 새로운 dynamical system이 된다. Closed loop는 plant와 다르게 움직이며, 이 대분류에서 분석하는 대상은 이 시스템이다. 먼저 확인할 것은
@@ -80,9 +80,9 @@ const Feedback = () => {
             <T en={<p>
                 Lyapunov functions apply to nonlinear systems and also describe the set of initial states from which the state converges, but a suitable function must be found. For linear time-invariant systems the poles decide
                 stability exactly. The frequency response shows in addition how much model error and time delay the loop tolerates, and it can be measured without a model. The linear methods
-                apply to a nonlinear robot after linearisation, near one operating point and as long as no actuator saturates. The time response of a linear system, on which these methods rest, is derived on the
+                apply to a nonlinear robot after linearization, near one operating point and as long as no actuator saturates. The time response of a linear system, on which these methods rest, is derived on the
                 first page of the section. PID control follows stability, because its gains are chosen with the characteristic polynomial. The pages on poles and on the frequency
-                response analyse the same PID loop and are meant to be read in this order.
+                response analyze the same PID loop and are meant to be read in this order.
             </p>} ko={<p>
                 Lyapunov function은 비선형 시스템에도 적용되고 어떤 초기 상태에서 수렴하는지도 알려 주지만, 알맞은 함수를 찾아야 한다. Linear time-invariant system의 안정성은 pole로 정확히
                 판정할 수 있다. Frequency response를 쓰면 loop가 견디는 model error와 time delay의 크기까지 구할 수 있으며, 모델 없이 측정할 수도 있다. 비선형인 로봇에 선형 방법을 쓰려면 먼저

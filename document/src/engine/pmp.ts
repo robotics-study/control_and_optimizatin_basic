@@ -45,7 +45,7 @@ export interface Shot {
     solved: boolean
 }
 
-// Minimiser of eps u^2 / 2 + p u over |u| <= LIMIT.
+// Minimizer of eps u^2 / 2 + p u over |u| <= LIMIT.
 export const smooth = (p: number, eps: number): number => Math.min(Math.max(-p / eps, -LIMIT), LIMIT)
 
 // State and costate, integrated forwards from the start x.

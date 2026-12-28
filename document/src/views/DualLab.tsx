@@ -65,7 +65,7 @@ const DualLab = () => {
             <Chart x={path.map((_, i) => i)} xLabel={t("iteration", "반복")} yLabel={t("energy (J)", "에너지(J)")} cursor={play.frame}
                    limits={[{y: best, name: "p*"}]} series={[{name: "g(λ)", slot: 1, values: path.map((p) => p.dual)}]}/>
             <p className="hint">{t(
-                "Figure 2. Orange: the target c behind the walls and the spring. Green: the minimiser x(λ) of the Lagrangian. Red: the primal optimum. The arrows are the contact forces λᵢ, coloured like the floor (gray), the ramp (blue) and the wall (violet).",
+                "Figure 2. Orange: the target c behind the walls and the spring. Green: the minimizer x(λ) of the Lagrangian. Red: the primal optimum. The arrows are the contact forces λᵢ, colored like the floor (gray), the ramp (blue) and the wall (violet).",
                 "그림 2. 주황: 벽 너머의 목표 c와 스프링. 초록: Lagrangian을 최소화하는 x(λ). 빨강: primal optimum. 화살표는 contact force λᵢ이며 색은 바닥(회색), 경사면(파랑), 벽(보라)과 같다.")}</p>
         </div>
     )

@@ -62,7 +62,7 @@ const LqrLab = () => {
                        series={[{name: "u", slot: 3, values: path.map((m) => m.u)}]}/>
             </div>
             <p className="hint">{t(
-                "Figure 1. The regulator is computed for the linearised plant and applied to the nonlinear one every 0.05 s. The red arrow is the force. No limit on force or position is active here.",
+                "Figure 1. The regulator is computed for the linearized plant and applied to the nonlinear one every 0.05 s. The red arrow is the force. No limit on force or position is active here.",
                 "그림 1. 선형화한 plant에 대해 regulator를 계산하고 비선형 plant에 0.05초마다 적용한다. 빨간 화살표는 힘이다. 여기서는 힘과 위치를 제한하지 않는다.")}</p>
         </div>
     )

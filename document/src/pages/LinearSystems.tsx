@@ -41,7 +41,7 @@ const LinearSystems = () => {
             </p>}/>
             <Example title={t("cart-pole", "cart-pole")}>
                 <T en={<p>
-                    The plant has a cart of 1 kg, a pole mass of 0.2 kg at a distance of 0.6 m, and the state (p, θ, v, ω). With g = 9.81 m/s², linearisation at the upright equilibrium point θ = 0 gives
+                    The plant has a cart of 1 kg, a pole mass of 0.2 kg at a distance of 0.6 m, and the state (p, θ, v, ω). With g = 9.81 m/s², linearization at the upright equilibrium point θ = 0 gives
                 </p>} ko={<p>
                     카트의 질량은 1 kg이고 0.6 m 떨어진 pole 끝의 질량은 0.2 kg이다. 상태는 (p, θ, v, ω)이다. g = 9.81 m/s²일 때 upright equilibrium point θ = 0에서 선형화하면 다음과 같다.
                 </p>}/>
@@ -134,11 +134,11 @@ const LinearSystems = () => {
             </p>}/>
             <Example title={t("modes of the upright cart-pole", "upright cart-pole의 mode")}>
                 <T en={<><p>
-                    The eigenvalues are +4.429, −4.429 and a double zero. The eigenvectors for ±4.429 are (−0.1, 1, ∓0.443, ±4.429). For every radian the pole tilts, the cart moves 0.1 m in the opposite direction. The horizontal position of the common centre of
+                    The eigenvalues are +4.429, −4.429 and a double zero. The eigenvectors for ±4.429 are (−0.1, 1, ∓0.443, ±4.429). For every radian the pole tilts, the cart moves 0.1 m in the opposite direction. The horizontal position of the common center of
                     mass is <M x="(1.2\,p + 0.2 \cdot 0.6\,\theta)/1.2"/>, and 1.2 · (−0.1) + 0.12 · 1 = 0: it does not move, since no external horizontal force acts.
                 </p><p>
                     In the coordinates of the pole the coefficients are <M x="c_\pm = \tfrac12(\theta_0 \pm \omega_0/a)"/>. For θ₀ = 0.1 rad and ω₀ = −0.4 rad/s they are 0.00485 and 0.09515. After 1 s the angle is{" "}
-                    <M x="0.00485 \, e^{4.429} + 0.09515 \, e^{-4.429} = 0.4066 + 0.0011 = 0.408"/> rad. The pole first moves towards the upright position, but the small part of the unstable mode decides the result. Only for ω₀ = −aθ₀ exactly
+                    <M x="0.00485 \, e^{4.429} + 0.09515 \, e^{-4.429} = 0.4066 + 0.0011 = 0.408"/> rad. The pole first moves toward the upright position, but the small part of the unstable mode decides the result. Only for ω₀ = −aθ₀ exactly
                     does the pole come to rest upright.
                 </p></>} ko={<><p>
                     Eigenvalue는 +4.429, −4.429와 이중근 0이다. ±4.429의 eigenvector는 (−0.1, 1, ∓0.443, ±4.429)이다. Pole이 1 rad 기울 때 카트는 반대 방향으로 0.1 m 움직인다. 전체 center of mass의 수평 위치는{" "}
@@ -195,7 +195,7 @@ const LinearSystems = () => {
             </p>} ko={<p>
                 디지털 제어기는 시각 kh마다 상태를 측정하고, 다음 시각까지 입력을 일정하게 유지한다. 이때는 적분을 한 번만 계산해 두면 된다. 결과는 근사가 아니다.
             </p>}/>
-            <Theorem title={t("exact discretisation", "정확한 discretization")}>
+            <Theorem title={t("exact discretization", "정확한 discretization")}>
                 <T en={<p>If u(t) = u<sub>k</sub> for kh ≤ t &lt; (k + 1)h, the states x<sub>k</sub> = x(kh) satisfy exactly</p>} ko={<p>kh ≤ t &lt; (k + 1)h에서 u(t) = u<sub>k</sub>이면 x<sub>k</sub> = x(kh)는 다음 식을 정확히 만족한다.</p>}/>
                 <Equation x="\begin{gathered} x_{k+1} = A_d x_k + B_d u_k, \qquad A_d = e^{Ah}, \quad B_d = \int_0^h e^{A\sigma} d\sigma \, B, \\ \exp\!\left( \begin{bmatrix} A & B \\ 0 & 0 \end{bmatrix} h \right) = \begin{bmatrix} A_d & B_d \\ 0 & I \end{bmatrix} \end{gathered}" terms={[
                     ["h", t("sampling period", "sampling period")], ["A_d, B_d", t("matrices of the discrete-time system", "discrete-time system의 행렬")], ["\\sigma", t("remaining time h − τ in the interval", "구간에서 남은 시간 h − τ")],
@@ -308,7 +308,7 @@ const LinearSystems = () => {
     repeat s times: E = E E                             # 3
     return E
 
-def discretise(A, B, h):
+def discretize(A, B, h):
     E = expm([[A, B], [0, 0]] h)                        # 4
     return E[:n, :n], E[:n, n:]`} steps={[
                 {en: "The norm is the largest absolute row sum. The implementation derives s from the logarithm of the norm, which for a power of two gives one squaring more than necessary at most.", ko: "Norm으로는 각 행의 절댓값 합 가운데 최댓값을 쓴다. 구현에서는 norm의 로그로 s를 구하며, 필요한 것보다 최대 한 번 더 제곱할 수 있다."},
@@ -329,7 +329,7 @@ def discretise(A, B, h):
                 </tbody>
             </table>
 
-            <h2>{t("Demo", "데모")}</h2>
+            <h2>Demo</h2>
             <DemoBoundary><ModesLab/></DemoBoundary>
             <T en={<p>
                 In the hanging position with h = 0.1 s the Euler solution gains 9% of amplitude per step and leaves the range after about 2.1 s. RK4 differs from the exact solution at the instants kh by about 0.01 rad after 2 s with h = 0.2 s, and its amplitude grows for h above 0.639 s. In the upright
@@ -342,7 +342,7 @@ def discretise(A, B, h):
 
             <h2>{t("Comparison", "비교")}</h2>
             <T en={<p>
-                Table 3 starts the linearised hanging cart-pole at 0.2 rad at rest, without input, and compares the angle after 2 s with the exact value. The second number in each cell is the largest eigenvalue magnitude of the discrete-time matrix.
+                Table 3 starts the linearized hanging cart-pole at 0.2 rad at rest, without input, and compares the angle after 2 s with the exact value. The second number in each cell is the largest eigenvalue magnitude of the discrete-time matrix.
             </p>} ko={<p>
                 표 3은 선형화한 hanging cart-pole을 정지 상태의 0.2 rad에서 입력 없이 움직이고, 2초 뒤의 각도를 정확한 값과 비교한 것이다. 각 칸의 둘째 수는 discrete-time 행렬에서 eigenvalue의 최대 크기이다.
             </p>}/>
@@ -359,7 +359,7 @@ def discretise(A, B, h):
             </table>
             <T en={<p>
                 Doubling h from 0.05 to 0.1 s multiplies the RK4 error by 19, close to the predicted 16. The spectral radius 1.0000 of RK4 belongs to the cart, whose eigenvalue 0 is mapped to exactly 1. The Euler error does not follow h, because the
-                amplification dominates. The exact discretisation has no error that depends on h.
+                amplification dominates. The exact discretization has no error that depends on h.
             </p>} ko={<p>
                 h를 0.05에서 0.1 s로 두 배로 하면 RK4의 오차는 19배가 되며, 예측한 16배에 가깝다. RK4의 spectral radius 1.0000은 카트에 해당하는 값이다. 카트의 eigenvalue 0은 정확히 1로 옮겨진다. Euler에서는 진폭의 증폭이 지배적이어서 오차가 h에 비례하지 않는다. 정확한
                 discretization에는 h에 따라 달라지는 오차가 없다.
@@ -367,7 +367,7 @@ def discretise(A, B, h):
 
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>
-                <b>Linearisation.</b> The exponential is exact for the linear model only. Table 4 compares it with the nonlinear cart-pole, integrated with RK4 at 0.01 s, for a start at rest and without input.
+                <b>Linearization.</b> The exponential is exact for the linear model only. Table 4 compares it with the nonlinear cart-pole, integrated with RK4 at 0.01 s, for a start at rest and without input.
             </p>} ko={<p>
                 <b>선형화.</b> Exponential은 선형 모델에서만 정확하다. 표 4는 정지 상태에서 입력 없이 시작한 선형 모델을, RK4로 0.01초마다 적분한 비선형 cart-pole과 비교한 것이다.
             </p>}/>
@@ -399,7 +399,7 @@ def discretise(A, B, h):
                 <b>유지되는 입력.</b> <M x="B_d"/>의 식에서는 입력이 일정하다고 가정했다. 구간 안에서 변하는 disturbance, delay, 자체 dynamics가 있는 actuator를 다루려면 상태를 추가해야 한다.
             </p></>}/>
 
-            <h2>{t("Implementation", "구현")}</h2>
+            <h2>Implementation</h2>
             <Source files={[{path: "python/copt/control/linear.py", code: python}, {path: "document/src/engine/linear.ts", code: typescript}]}/>
             <References works={["murray", "franklin", "moler", "vanloan", "linear"]}/>
         </>

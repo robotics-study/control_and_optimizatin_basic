@@ -222,7 +222,7 @@ const Uncertainty = () => {
 
             <h2>{t("Results", "결과")}</h2>
             <table>
-                <caption><T en="Table 2. Norm conditions and direct tests for C = 4s + 6 and ω_B = 0.8 rad/s. κ lies between 1 − p and 1 + p, and τ between 0.02 s and τ_max. The last column is the largest |W_p S| among 15 plants of the family." ko="표 2. C = 4s + 6, ω_B = 0.8 rad/s일 때 norm 조건과 직접 검사한 결과. κ는 1 − p와 1 + p 사이, τ는 0.02 s와 τ_max 사이에 있다. 마지막 열은 family에 속한 plant 15개에서 구한 |W_p S|의 최댓값이다."/></caption>
+                <caption><T en={<>Table 2. Norm conditions and direct tests for C = 4s + 6 and ω<sub>B</sub> = 0.8 rad/s. κ lies between 1 − p and 1 + p, and τ between 0.02 s and τ<sub>max</sub>. The last column is the largest |W<sub>p</sub> S| among 15 plants of the family.</>} ko={<>표 2. C = 4s + 6, ω<sub>B</sub> = 0.8 rad/s일 때 norm 조건과 직접 검사한 결과. κ는 1 − p와 1 + p 사이, τ는 0.02 s와 τ<sub>max</sub> 사이에 있다. 마지막 열은 family에 속한 plant 15개에서 구한 |W<sub>p</sub> S|의 최댓값이다.</>}/></caption>
                 <thead><tr><th>{t("delay (s)", "delay (s)")}</th><th>p</th><th>τ<sub>max</sub> (s)</th><th>max |W<sub>m</sub><M x="\mathcal{T}_0"/>|</th><th>{t("all plants", "모든 plant")}</th><th>max (|W<sub>p</sub>S₀| + |W<sub>m</sub><M x="\mathcal{T}_0"/>|)</th><th>{t("worst", "최악의")} |W<sub>p</sub>S|</th></tr></thead>
                 <tbody>
                     <tr><th>0</th><td>0.3</td><td>0.1</td><td>0.42</td><td>{t("stable", "안정")}</td><td>0.93</td><td>0.74</td></tr>

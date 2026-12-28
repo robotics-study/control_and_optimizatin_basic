@@ -10,6 +10,7 @@ from dataclasses import dataclass, field, replace
 from typing import Literal
 
 import numpy as np
+from numpy.typing import NDArray
 
 from copt.control.plants import Dynamics, rk4
 from copt.convex import sqp
@@ -17,6 +18,9 @@ from copt.convex.stages import Chain
 from copt.types import Array
 
 Method = Literal["shooting", "trapezoidal", "simpson"]
+
+SWITCH = 0.3  # residual below which the exact Hessian replaces the Gauss-Newton matrix
+SAMPLES = 10  # points per interval at which the dynamics are checked between the nodes
 
 
 @dataclass(frozen=True)
@@ -31,7 +35,7 @@ class Task:
     start: Array
     force: float
     track: float
-    soft: float = 1e3  # weight of the slack variables of the track limit
+    soft: float = 200.0  # weight of the slack variables of the track limit
 
 
 def slopes(f: Dynamics, v: Array, n: int, eps: float = 1e-5) -> Array:
@@ -73,7 +77,7 @@ class Transcription:
     mesh: Array  # times of the nodes
     method: Method
     exact: bool = True  # Hessian of the Lagrangian instead of the Gauss-Newton matrix
-    kept: Array = field(init=False)
+    kept: NDArray[np.intp] = field(init=False)  # unknowns among the fields of all stages
 
     def __post_init__(self) -> None:
         # Every stage has the fields (x, u, midpoint input, slack). Those that the method does not
@@ -126,6 +130,8 @@ class Expansion:
     hessian: Array
     defects: Array
     jacobian: Array
+    slopes: Array  # gradient of the cost of each interval in its own unknowns
+    links: Array  # Jacobian of each defect in the same unknowns
 
 
 def expand(t: Transcription, w: Array, y: Array | None = None) -> Expansion:
@@ -223,7 +229,7 @@ def expand(t: Transcription, w: Array, y: Array | None = None) -> Expansion:
     gradient[slack] += task.soft * (1 + s)
     hessian[slack, slack] += task.soft
     cost += float(off @ task.final @ off) / 2 + task.soft * float(np.sum(s + s**2 / 2))
-    return Expansion(cost, gradient, hessian, defects.T.ravel(), jacobian)
+    return Expansion(cost, gradient, hessian, defects.T.ravel(), jacobian, grad, dz)
 
 
 def limits(t: Transcription) -> tuple[Array, Array]:
@@ -254,3 +260,120 @@ def program(t: Transcription) -> sqp.Problem:
         sqp.Rows(lambda w: expand(t, w).defects, lambda w: expand(t, w).jacobian[:, t.kept]),
         t.chain().solve,
     )
+
+
+@dataclass(frozen=True)
+class Solved:
+    plan: Plan
+    steps: list[sqp.Step]
+    switch: int  # number of steps with the Gauss-Newton matrix
+    status: sqp.Status
+    before: Array  # costate at each node as the limit from the left
+    after: Array  # and from the right; they differ where the track limit is active
+
+
+def costates(t: Transcription, w: Array, y: Array) -> tuple[Array, Array]:
+    """Derivatives of each interval's part of the Lagrangian in the states at its two ends."""
+    n, e = len(t.task.goal), expand(t, w)
+    parts = e.slopes + np.einsum("ki,kij->kj", y.reshape(-1, n), e.links)
+    first, last = parts[:, :n], -parts[:, n + 2 : 2 * n + 2]
+    end = t.task.final @ (t.read(w).xs[-1] - t.task.goal)
+    return np.vstack([first[:1], last]), np.vstack([first, end])
+
+
+def optimize(t: Transcription, start: Plan | None = None, limit: int = 40) -> Solved:
+    """Full Gauss-Newton steps, followed by Newton steps with the Hessian of the Lagrangian."""
+    w = t.guess() if start is None else t.write(start)
+    coarse = sqp.solve(
+        program(replace(t, exact=False)), w, sqp.Settings(limit, SWITCH, line_search=False),
+    )
+    last = coarse.steps[-1]
+    fine = sqp.solve(
+        program(replace(t, exact=True)), last.x, sqp.Settings(limit, line_search=False),
+        (last.z, last.y),
+    )
+    end = fine.steps[-1]
+    return Solved(
+        t.read(end.x), coarse.steps + fine.steps[1:], len(coarse.steps) - 1, fine.status,
+        *costates(t, end.x, end.y),
+    )
+
+
+def interpolate(t: Transcription, plan: Plan, times: Array) -> tuple[Array, Array, Array]:
+    """State, input and time derivative of the state between the nodes, one row per time."""
+    f, h = t.task.dynamics, np.diff(t.mesh)
+    k = np.clip(np.searchsorted(t.mesh, times, side="right") - 1, 0, len(h) - 1)
+    h, tau = h[k], times - t.mesh[k]
+    share, (a, b), (u, v) = tau / h, (plan.xs[k].T, plan.xs[k + 1].T), (plan.us[k], plan.us[k + 1])
+    if t.method == "shooting":
+        eps = 1e-6
+
+        def reach(span: Array) -> Array:
+            return rk4(f, a, u[None], span)  # type: ignore[arg-type]
+
+        return reach(tau).T, u, ((reach(tau + eps) - reach(tau - eps)) / (2 * eps)).T
+    left, right = f(a, u[None]), f(b, v[None])
+    if t.method == "trapezoidal":
+        rate = left + share * (right - left)
+        return (a + tau * (left + rate) / 2).T, u + share * (v - u), rate.T
+    # The cubic with the given values and slopes at both nodes, and the parabola of the input.
+    rise = (b - a) / h
+    bend, twist = 3 * rise - 2 * left - right, left + right - 2 * rise
+    xs = a + tau * (left + share * (bend + share * twist))
+    rate = left + share * (2 * bend + 3 * share * twist)
+    us = u * (1 - share) * (1 - 2 * share) + v * share * (2 * share - 1)
+    return xs.T, us + 4 * plan.mids[k] * share * (1 - share), rate.T
+
+
+def between(t: Transcription, plan: Plan) -> tuple[Array, Array]:
+    """Times inside the intervals and the residual x' - f(x, u) of the interpolant there."""
+    inner = (np.arange(SAMPLES) + 0.5) / SAMPLES
+    times = (t.mesh[:-1, None] + np.diff(t.mesh)[:, None] * inner).ravel()
+    xs, us, rates = interpolate(t, plan, times)
+    return times, rates - t.task.dynamics(xs.T, us[None]).T
+
+
+def errors(t: Transcription, plan: Plan) -> Array:
+    """Integral of the residual over each interval, largest state relative to its size."""
+    rest = np.abs(between(t, plan)[1]).reshape(len(t.mesh) - 1, SAMPLES, -1)
+    sizes = 1 + np.max(np.abs(plan.xs), axis=0)
+    return np.asarray(np.max(rest.mean(axis=1) / sizes, axis=1) * np.diff(t.mesh))
+
+
+def refine(t: Transcription, plan: Plan, tolerance: float) -> tuple[Transcription, Plan]:
+    """Intervals above the tolerance are divided, and the solution is interpolated."""
+    order = 4 if t.method == "simpson" else 3  # of the integral of the residual
+    pieces = np.clip(np.ceil((errors(t, plan) / tolerance) ** (1 / order)), 1, 4).astype(int)
+    mesh = np.concatenate([
+        *(np.linspace(a, b, m, endpoint=False)
+          for a, b, m in zip(t.mesh[:-1], t.mesh[1:], pieces, strict=True)),
+        t.mesh[-1:],
+    ])
+    finer = replace(t, mesh=mesh)
+    xs, us, _ = interpolate(t, plan, mesh)
+    middle = interpolate(t, plan, (mesh[:-1] + mesh[1:]) / 2)[1]
+    return finer, Plan(xs, us, middle, np.interp(mesh, t.mesh, plan.slacks))
+
+
+def adapt(
+    t: Transcription, tolerance: float, rounds: int = 8
+) -> list[tuple[Transcription, Solved]]:
+    """Solutions on successively refined meshes."""
+    out = [(t, optimize(t))]
+    while len(out) < rounds and np.max(errors(out[-1][0], out[-1][1].plan)) > tolerance:
+        finer, start = refine(out[-1][0], out[-1][1].plan, tolerance)
+        out.append((finer, optimize(finer, start)))
+    return out
+
+
+def simulate(t: Transcription, plan: Plan, dt: float = 2e-3) -> Array:
+    """States at the nodes when the plant is driven by the planned input without feedback."""
+    x, out = t.task.start, [t.task.start]
+    for a, b in zip(t.mesh[:-1], t.mesh[1:], strict=True):
+        count = int(np.ceil((b - a) / dt))
+        h = (b - a) / count
+        # The input is held at its value in the middle of the short step.
+        for u in interpolate(t, plan, a + h * (np.arange(count) + 0.5))[1]:
+            x = rk4(t.task.dynamics, x, np.array([u]), h)
+        out.append(x)
+    return np.array(out)

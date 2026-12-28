@@ -34,7 +34,7 @@ def rotate(reflections: list[Array], b: Array) -> Array:
 
 
 def least_squares(a: Array, b: Array) -> Array:
-    """The x that minimises |Ax - b|^2, for a matrix with independent columns."""
+    """The x that minimizes |Ax - b|^2, for a matrix with independent columns."""
     n = a.shape[1]
     r, reflections = householder(a)
     pivots = np.abs(np.diag(r))
@@ -82,14 +82,14 @@ def svd(a: Array) -> tuple[Array, Array, Array]:
 
 
 def minimum_norm(a: Array, b: Array, tolerance: float = 1e-10) -> Array:
-    """The shortest minimiser of |Ax - b|. Relatively small singular values count as zero."""
+    """The shortest minimizer of |Ax - b|. Relatively small singular values count as zero."""
     u, sizes, v = svd(a)
     kept = sizes > tolerance * sizes[0]
     return np.asarray(v[:, kept] @ (u[:, kept].T @ b / sizes[kept]))
 
 
 def ridge(a: Array, b: Array, weight: float, prior: Array | None = None) -> Array:
-    """The x that minimises |Ax - b|^2 + weight |x - prior|^2, as one least-squares problem."""
+    """The x that minimizes |Ax - b|^2 + weight |x - prior|^2, as one least-squares problem."""
     n = a.shape[1]
     root = math.sqrt(weight)
     below = np.zeros(n) if prior is None else root * prior

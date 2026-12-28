@@ -58,6 +58,6 @@ def rollout(ad: Array, bd: Array, x: Array, us: Array) -> Array:
 
 
 def cart(upright: bool) -> tuple[Array, Array]:
-    """Cart-pole linearised at the upright or at the hanging equilibrium point."""
+    """Cart-pole linearized at the upright or at the hanging equilibrium point."""
     angle = 0.0 if upright else math.pi
     return jacobians(cartpole, np.array([0.0, angle, 0.0, 0.0]), np.zeros(1))

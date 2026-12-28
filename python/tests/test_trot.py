@@ -93,7 +93,7 @@ def test_planned_forces_carry_the_weight_inside_the_pyramid() -> None:
     x = np.zeros(12)
     x[5] = trot.body().height
     _, f = program(x, 0.6)
-    # Towards the end of the horizon the forces fade, because they act on fewer predicted states.
+    # Toward the end of the horizon the forces fade, because they act on fewer predicted states.
     assert f[0, 2] == pytest.approx(MASS * GRAVITY / 2, rel=0.03)
     assert np.all(np.diff(f[::2, 2]) < 0)
     x[10] = 1.0

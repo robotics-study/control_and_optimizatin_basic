@@ -30,7 +30,7 @@ def predict(belief: Belief, moved: Array, a: Array, w: Array) -> Belief:
 
 
 def update(belief: Belief, c: Array, v: Array, y: Array) -> tuple[Belief, float]:
-    """Condition on y = c x + noise. Also returns the normalised innovation squared."""
+    """Condition on y = c x + noise. Also returns the normalized innovation squared."""
     s = c @ belief.P @ c.T + v
     gain = np.linalg.solve(s, c @ belief.P).T
     innovation = y - c @ belief.x

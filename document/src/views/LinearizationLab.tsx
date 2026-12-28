@@ -3,7 +3,7 @@ import * as THREE from "three"
 import {DT, drive, hold, internal, MODEL, Output, resting} from "../engine/feedbackLinearization"
 import {Vector} from "../engine/linalg"
 import {GRAVITY} from "../engine/plants"
-import {useTr} from "../i18n"
+import {T, useTr} from "../i18n"
 import {CartPole, rail} from "../ui/cartpole"
 import Chart from "../ui/Chart"
 import {Chips, Player, Readout, Slider, Toggle} from "../ui/controls"
@@ -136,11 +136,7 @@ const LinearizationLab = () => {
         <div className="lab">
             <Chips value={plant} onChange={setPlant} options={[["pendulum", t("pendulum, mass error", "pendulum, 질량 오차")], ["cart", t("cart-pole, internal dynamics", "cart-pole, internal dynamics")]]}/>
             {plant === "pendulum" ? <PendulumPart/> : <CartPart/>}
-            <p className="hint">{plant === "pendulum" ? t(
-                "Figure 1. The controller assumes a mass of 1 kg and k_d = 2√kₚ. Green marks the target and the red arrow the motor torque, drawn as a force. With the exact mass the angle follows the linear response. The pendulum starts at 0.1 rad.",
-                "그림 1. 제어기는 질량을 1 kg으로 가정하고 k_d = 2√kₚ를 쓴다. 초록색은 목표이고 빨간 화살표는 모터 torque를 힘으로 그린 것이다. 질량이 정확하면 각도가 선형 응답을 따른다. Pendulum은 0.1 rad에서 시작한다.") : t(
-                "Figure 1. The chosen output is linearized and regulated to zero with k_d = 2√kₚ. LQR regulates the full state instead. A cart beyond the drawn rail of 4 m is shown at its end, and a run stops when |θ| exceeds 1.4 rad.",
-                "그림 1. 고른 출력을 선형화하고 k_d = 2√kₚ로 0에 수렴시킨다. LQR은 상태 전체를 제어한다. 레일은 4 m로 그렸으며, 이를 벗어난 카트는 끝에 표시한다. |θ|가 1.4 rad를 넘으면 시뮬레이션을 멈춘다.")}</p>
+            <p className="hint">{plant === "pendulum" ? <T en={<>Figure 1. The controller assumes a mass of 1 kg and k<sub>d</sub> = 2√kₚ. Green marks the target and the red arrow the motor torque, drawn as a force. With the exact mass the angle follows the linear response. The pendulum starts at 0.1 rad.</>} ko={<>그림 1. 제어기는 질량을 1 kg으로 가정하고 k<sub>d</sub> = 2√kₚ를 쓴다. 초록색은 목표이고 빨간 화살표는 모터 torque를 힘으로 그린 것이다. 질량이 정확하면 각도가 선형 응답을 따른다. Pendulum은 0.1 rad에서 시작한다.</>}/> : <T en={<>Figure 1. The chosen output is linearized and regulated to zero with k<sub>d</sub> = 2√kₚ. LQR regulates the full state instead. A cart beyond the drawn rail of 4 m is shown at its end, and a run stops when |θ| exceeds 1.4 rad.</>} ko={<>그림 1. 고른 출력을 선형화하고 k<sub>d</sub> = 2√kₚ로 0에 수렴시킨다. LQR은 상태 전체를 제어한다. 레일은 4 m로 그렸으며, 이를 벗어난 카트는 끝에 표시한다. |θ|가 1.4 rad를 넘으면 시뮬레이션을 멈춘다.</>}/>}</p>
         </div>
     )
 }

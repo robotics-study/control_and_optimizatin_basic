@@ -235,7 +235,7 @@ const SemidefiniteProgramming = () => {
                 대각 성분이 <M x="x_1, x_2"/>이고 비대각 성분이 1인 LMI, 곧 <M x="x_1 x_2 \ge 1"/>, <M x="x_1 \ge 0"/>에서 <M x="x_1"/>을 최소화하자. <M x="x_2 \to \infty"/>이면 값이 0에 가까워지지만 0이 되는 점은 없다.
             </p>}/>
 
-            <h2>Schur complement</h2>
+            <h2>{t("Schur Complement", "Schur complement")}</h2>
             <T en={<p>
                 Many conditions are nonlinear in the variables but become LMIs in a larger matrix. The tool is block elimination.
             </p>} ko={<p>
@@ -274,7 +274,7 @@ const SemidefiniteProgramming = () => {
                 <M x="M^\top M \preceq t^2 I"/>이고, block이 tI, M, tI인 LMI와 같다. 이 LMI는 M과 t에 대해 affine이다. (3) 변수 P의 역행렬이 있는 조건 <M x="a^\top P^{-1} a \le \gamma"/>는 block이 P, a, γ인 LMI이다.
             </p>}/>
 
-            <h2>S-procedure</h2>
+            <h2>{t("S-Procedure", "S-procedure")}</h2>
             <T en={<p>
                 In control a condition is often needed only on a part of the state space: one quadratic function has to be nonnegative wherever another one is. Write <M x="q_i(x) = x^\top A_i x + 2 b_i^\top x + c_i"/> as{" "}
                 <M x="q_i(x) = y^\top M_i y"/> with y = (x, 1). If some λ ≥ 0 satisfies <M x="M_0 - \lambda M_1 \succeq 0"/>, then <M x="q_0(x) \ge \lambda q_1(x) \ge 0"/> wherever <M x="q_1(x) \ge 0"/>. The remarkable fact is that nothing is lost, although neither
@@ -345,10 +345,9 @@ const SemidefiniteProgramming = () => {
                 </p>}/>
             </Example>
             <T en={<p>
-                With several functions <M x="q_1, \dots, q_k"/> the condition <M x="M_0 - \sum_i \lambda_i M_i \succeq 0"/>, <M x="\lambda_i \ge 0"/>, is still sufficient but in general no longer necessary. This use as a sufficient condition is called the S-procedure (Boyd et al., 1994, section
-                2.6.3; Pólik and Terlaky, 2007).
+                With several functions <M x="q_1, \dots, q_k"/> the condition <M x="M_0 - \sum_i \lambda_i M_i \succeq 0"/>, <M x="\lambda_i \ge 0"/>, is still sufficient but in general no longer necessary. This use as a sufficient condition is called the S-procedure (Boyd et al., 1994; Pólik and Terlaky, 2007).
             </p>} ko={<p>
-                함수가 <M x="q_1, \dots, q_k"/>로 여러 개이면 <M x="M_0 - \sum_i \lambda_i M_i \succeq 0"/>, <M x="\lambda_i \ge 0"/>은 여전히 충분조건이지만 일반적으로 필요조건은 아니다. 이렇게 충분조건으로 쓰는 방법을 S-procedure라고 한다(Boyd et al., 1994, 2.6.3절; Pólik and Terlaky, 2007).
+                함수가 <M x="q_1, \dots, q_k"/>로 여러 개이면 <M x="M_0 - \sum_i \lambda_i M_i \succeq 0"/>, <M x="\lambda_i \ge 0"/>은 여전히 충분조건이지만 일반적으로 필요조건은 아니다. 이렇게 충분조건으로 쓰는 방법을 S-procedure라고 한다(Boyd et al., 1994; Pólik and Terlaky, 2007).
             </p>}/>
 
             <h2>{t("Interior-Point Method for SDPs", "SDP를 위한 interior-point method")}</h2>
@@ -414,8 +413,8 @@ const SemidefiniteProgramming = () => {
                     ko: "Predictor step으로 gap을 얼마나 줄일 수 있는지 잰다. QP solver와 같이 그 비율의 세제곱으로 μ의 목표값을 정한다(Mehrotra, 1992).",
                 },
                 {
-                    en: "S + αΔS ⪰ 0 means I + αS^(−1/2) ΔS S^(−1/2) ⪰ 0, so α is at most −1/λ for the smallest eigenvalue λ < 0 of the scaled step. A step is never longer than 1.",
-                    ko: "S + αΔS ⪰ 0은 I + αS^(−1/2) ΔS S^(−1/2) ⪰ 0과 같다. 따라서 scaling한 step의 가장 작은 eigenvalue λ가 음수이면 α는 −1/λ 이하이다. Step의 길이는 1을 넘지 않는다.",
+                    en: "Let W be the inverse of the square root of S. S + αΔS ⪰ 0 means I + αWΔSW ⪰ 0, so α is at most −1/λ for the smallest eigenvalue λ < 0 of the scaled step. A step is never longer than 1.",
+                    ko: "W를 S의 제곱근의 역행렬이라 하면 S + αΔS ⪰ 0은 I + αWΔSW ⪰ 0과 같다. 따라서 scaling한 step의 가장 작은 eigenvalue λ가 음수이면 α는 −1/λ 이하이다. Step의 길이는 1을 넘지 않는다.",
                 },
             ]}/>
             <T en={<p>
@@ -425,7 +424,7 @@ const SemidefiniteProgramming = () => {
                 M을 만드는 데 <M x="O(mn^3 + m^2 n^2)"/>, 이를 푸는 데 <M x="O(m^3)"/>의 연산이 든다. 반복 수는 크기에 거의 의존하지 않는다. 2차, 4차, 8차, 16차의 random 대칭행렬 세 개씩에 대해 가장 큰 eigenvalue를 구하는 SDP를 풀면 반복 수가 7회 이상 9회 이하였고, Jacobi method로 구한 값에 대한 상대
                 오차는 9e-9 이하였다. 실제 한계는 첫째 비용에서 온다. k차 대칭행렬 변수의 성분은 <M x="m = k(k + 1)/2"/>개이므로 <M x="m^2 n^2"/>은 차수의 여섯제곱으로 커진다.
             </p>}/>
-            <h3>{t("Symmetric eigenvalue problem", "대칭행렬의 eigenvalue 계산")}</h3>
+            <h3>{t("Symmetric Eigenvalue Problem", "대칭행렬의 eigenvalue 계산")}</h3>
             <T en={<p>
                 The solver needs <M x="S^{-1}"/>, <M x="S^{-1/2}"/> and the smallest eigenvalue of a symmetric matrix. All of them follow from the decomposition <M x="A = V \operatorname{diag}(\lambda) V^\top"/>. The cyclic Jacobi method computes it with plane rotations, the same ones that the{" "}
                 <Link to={to("/algo/least-squares")}>singular value decomposition</Link> uses. A rotation in the plane (i, j) is chosen such that the entry <M x="a_{ij}"/> becomes zero. Rotations do not change the sum of the squares of all entries. Within the 2 × 2 block the
@@ -535,9 +534,9 @@ const SemidefiniteProgramming = () => {
             </p>}/>
             <DemoBoundary><LengthLab/></DemoBoundary>
             <T en={<p>
-                In the first mode of Figure 2 the length switches at every step to the value for which V grows fastest. Reduce <M x="k_d"/> to 0.5, raise <M x="k_p"/> to 30 and widen the interval to [0.6, 1.2]. Each constant length is still stable, but the switching pumps energy into the motion, and the pendulum falls. Table 2 lists such cases.
+                With the first option in Figure 2 the length switches at every step to the value for which V grows fastest. Reduce <M x="k_d"/> to 0.5, raise <M x="k_p"/> to 30 and widen the interval to [0.6, 1.2]. Each constant length is still stable, but the switching pumps energy into the motion, and the pendulum falls. Table 2 lists such cases.
             </p>} ko={<p>
-                그림 2의 첫째 mode에서는 매 step V가 가장 빨리 커지는 길이로 바꾼다. <M x="k_d"/>를 0.5로 줄이고 <M x="k_p"/>를 30으로 키우고 구간을 [0.6, 1.2]로 넓히면, 길이가 일정할 때에는 여전히 안정하지만 길이를 바꾸면서 운동에 에너지가 들어가 pendulum이 넘어진다. 표 2는 이런 경우를 정리한 것이다.
+                그림 2의 첫째 선택지에서는 매 step V가 가장 빨리 커지는 길이로 바꾼다. <M x="k_d"/>를 0.5로 줄이고 <M x="k_p"/>를 30으로 키우고 구간을 [0.6, 1.2]로 넓히면, 길이가 일정할 때에는 여전히 안정하지만 길이를 바꾸면서 운동에 에너지가 들어가 pendulum이 넘어진다. 표 2는 이런 경우를 정리한 것이다.
             </p>}/>
             <table>
                 <caption>{t(
@@ -574,10 +573,10 @@ const SemidefiniteProgramming = () => {
             ]}/>
             <T en={<p>
                 Multiplication by the invertible Q does not change the sign, so the first inequality is equivalent to the original one and is linear in (Q, Y). The second one enforces |Kx| ≤ <M x="u_{\max}"/> on the ellipse <M x="x^\top Q^{-1} x \le 1"/>. By the Cauchy–Schwarz inequality the maximum of |Kx| on the ellipse
-                is <M x="\sqrt{K Q K^\top}"/>, and <M x="K Q K^\top = Y Q^{-1} Y^\top \le u_{\max}^2"/> is the third use of the Schur complement above. One convex problem thus yields a gain, a Lyapunov function and a region in which the input limit is respected (Boyd et al., 1994, chapter 7).
+                is <M x="\sqrt{K Q K^\top}"/>, and <M x="K Q K^\top = Y Q^{-1} Y^\top \le u_{\max}^2"/> is the third use of the Schur complement above. One convex problem thus yields a gain, a Lyapunov function and a region in which the input limit is respected (Boyd et al., 1994).
             </p>} ko={<p>
                 Invertible matrix Q를 양쪽에 곱해도 부호는 바뀌지 않으므로 첫째 부등식은 원래 부등식과 동치이고 (Q, Y)에 대해 선형이다. 둘째 부등식은 타원 <M x="x^\top Q^{-1} x \le 1"/>에서 |Kx| ≤ <M x="u_{\max}"/>가 되게 한다. Cauchy–Schwarz 부등식에 의해 타원에서 |Kx|의 최댓값은{" "}
-                <M x="\sqrt{K Q K^\top}"/>이고, <M x="K Q K^\top = Y Q^{-1} Y^\top \le u_{\max}^2"/>은 위에서 본 Schur complement의 셋째 용도이다. 따라서 convex problem 하나로 gain, Lyapunov function, 입력 제한을 지키는 영역을 함께 구한다(Boyd et al., 1994, 7장).
+                <M x="\sqrt{K Q K^\top}"/>이고, <M x="K Q K^\top = Y Q^{-1} Y^\top \le u_{\max}^2"/>은 위에서 본 Schur complement의 셋째 용도이다. 따라서 convex problem 하나로 gain, Lyapunov function, 입력 제한을 지키는 영역을 함께 구한다(Boyd et al., 1994).
             </p>}/>
 
             <h2>{t("Limitations", "한계")}</h2>
@@ -590,7 +589,7 @@ const SemidefiniteProgramming = () => {
             </p>}/>
             <T en={<p>
                 An SDP solver returns a P that satisfies the inequalities up to its tolerance. A value of t* close to zero decides nothing. For an unstable matrix with one stable eigenvalue, t* = 0 is attained by the singular matrix <M x="P = ww^\top"/>, where w is the left eigenvector of the stable eigenvalue, and rounding may produce −1e-7. The implementation therefore
-                accepts only t* &lt; −1e-6, and the eigenvalues of P and of the inequalities should be checked afterwards. Problems without a strictly feasible point need a reformulation, because Table 1 shows that the solver cannot be trusted there.
+                accepts only t* &lt; −1e-6, and the eigenvalues of P and of the inequalities should be checked afterward. Problems without a strictly feasible point need a reformulation, because Table 1 shows that the solver cannot be trusted there.
             </p>} ko={<p>
                 SDP solver가 구한 P는 tolerance 안에서만 부등식을 만족한다. t*가 0에 가까우면 아무 결론도 내릴 수 없다. 안정한 eigenvalue가 하나 있는 불안정한 행렬에서는, 그 eigenvalue의 left eigenvector w로 만든 singular matrix <M x="P = ww^\top"/>에서 t* = 0이 되고 rounding error 때문에 −1e-7이 나오기도 한다. 그래서 구현에서는 t* &lt; −1e-6일
                 때에만 존재한다고 판정한다. 구한 P와 부등식의 eigenvalue는 따로 확인하는 것이 좋다. 표 1에서 보듯 strictly feasible point가 없는 문제에서는 solver의 결과를 믿을 수 없으므로 문제를 다시 세워야 한다.
@@ -601,6 +600,7 @@ const SemidefiniteProgramming = () => {
                 Model predictive control의 terminal set도 비슷한 방법으로 타원으로 구할 수 있다. <Link to={to("/algo/mpc-invariant-sets")}>Invariant set</Link> 페이지에서 다면체로 구한 집합과 비교한다.
             </p>}/>
 
+            <h2>Implementation</h2>
             <Source files={[
                 {path: "python/copt/convex/sdp.py", code: python}, {path: "python/copt/convex/symmetric.py", code: symmetric},
                 {path: "python/copt/control/common_lyapunov.py", code: lyapunov}, {path: "document/src/engine/sdp.ts", code: typescript},

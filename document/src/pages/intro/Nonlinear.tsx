@@ -12,7 +12,7 @@ const Nonlinear = () => {
     return (
         <>
             <T en={<p>
-                Most controllers of the preceding sections are designed for a linearised plant and are valid near one equilibrium point. This section works with the nonlinear equations themselves. The pages ask how far a disturbance can move the state, how a nonlinearity can be cancelled by feedback, and how a controller
+                Most controllers of the preceding sections are designed for a linearized plant and are valid near one equilibrium point. This section works with the nonlinear equations themselves. The pages ask how far a disturbance can move the state, how a nonlinearity can be canceled by feedback, and how a controller
                 can be designed when the model is known only within bounds.
             </p>} ko={<p>
                 앞 대분류의 제어기는 대부분 linearization한 plant에 대해 설계하므로 equilibrium point 하나의 근처에서만 유효하다. 이 대분류에서는 비선형 방정식을 그대로 다룬다. Disturbance가 상태를 얼마나 움직일 수 있는지, 비선형 항을 feedback으로 어떻게 상쇄하는지, 모델의 오차 범위만 알 때 제어기를
@@ -34,7 +34,7 @@ const Nonlinear = () => {
                 <M x="x(0) = 1"/>에서 시작한 <M x="\dot x = x^2"/>의 해 1/(1 − t)는 t = 1에서 무한대로 발산한다. 선형 시스템이 asymptotically stable이면 유계인 disturbance에 대해 상태도 유계이지만, 비선형 시스템에서는 그렇지 않을 수 있다.
             </p>}/>
 
-            <h2>{t("Cancelling or Dominating a Nonlinearity", "비선형 항의 상쇄와 domination")}</h2>
+            <h2>{t("Canceling or Dominating a Nonlinearity", "비선형 항의 상쇄와 domination")}</h2>
             <Example title={t("three controllers for a quadratic term", "2차 항을 다루는 세 제어기")}>
                 <T en={<>
                     <p>The plant is <M x="\dot x = (1 + \delta)x^2 + u"/>. The controller assumes δ = 0, and the actual value is δ = 0.1.</p>

@@ -66,8 +66,8 @@ const build = (world: THREE.Group) => {
                 refill(layers, ...sets.flatMap((set, j) => [
                     flat(set.map((v) => place(v, height(j))), INK.blue, j === steps ? 0.22 : 0.07), ring(set, height(j), j === steps ? 0.016 : 0.007, INK.blue),
                 ]), ring(target, 0, 0.018, INK.aqua), ring([low, [high[0], low[1]], high, [low[0], high[1]]], 0, 0.008, INK.gray))
-                refill(names, label(system === "cart" ? "p" : "θ", [HALF + 0.25, -HALF, 0], 0.22), label(system === "cart" ? "v" : "ω", [-HALF - 0.2, HALF + 0.15, 0], 0.22),
-                    label("j = 0", [HALF + 0.55, HALF, 0], 0.18), label(`j = ${steps}`, [HALF + 0.55, HALF, TALL], 0.18))
+                refill(names, label(system === "cart" ? "p" : "θ", [HALF + 0.25, -HALF, 0], 0.26), label(system === "cart" ? "v" : "ω", [-HALF - 0.2, HALF + 0.15, 0], 0.26),
+                    label("j = 0", [HALF + 0.4, HALF, 0], 0.24), label(`j = ${steps}`, [HALF + 0.4, HALF, TALL], 0.24))
                 drawn = reply
             }
             const x = xs[now]
@@ -101,7 +101,7 @@ const InvariantLab = () => {
     return (
         <div className="lab">
             <Chips value={system} onChange={(k) => setRequest(SYSTEMS[k].first)} options={[["cart", t("mass on a track", "track 위의 질량")], ["pendulum", "pendulum"]]}/>
-            <Figure view={{from: [4.4, -7.4, 5], target: [0, -0.3, 0.75]}} build={build} state={state}
+            <Figure view={{from: [3.5, -6.6, 4.3], target: [0, -0.3, 0.7]}} build={build} state={state}
                     label={t("Feasible sets stacked over the state plane, with the predicted and the closed-loop trajectory", "state plane 위에 쌓은 feasible set과 예측 trajectory, closed loop의 trajectory")}/>
             <Player play={play} unit={`${(now * dt).toFixed(1)} s`}/>
             <Toggle name={t("terminal set", "terminal set")} value={request.held} onChange={(held) => set({held})}/>
@@ -127,8 +127,8 @@ const InvariantLab = () => {
                        limits={[{y: shown.limit, name: "max"}, {y: -shown.limit, name: "min"}]} series={[{name: t("input", "입력"), slot: 1, values: reply.plans.map((p) => p.inputs[0][0])}]}/>
             </div>}
             <p className="hint">{t(
-                "Figure 1. The state plane is drawn N + 1 times, at a height proportional to j. The blue polygon at height j is the set of states from which the constraints can be satisfied for j more steps and the last state satisfies the terminal constraint. Green: the terminal set, the maximal admissible set of the LQR. Orange: the closed loop. Violet: the prediction from the present state, which passes through one set after the other. The gray rectangle bounds the admissible states.",
-                "그림 1. state plane을 j에 비례하는 높이에 N + 1번 그렸다. 높이 j의 파란 다각형은 남은 j step 동안 constraint를 만족하고 마지막 상태가 terminal constraint를 만족할 수 있는 상태의 집합이다. 초록: terminal set, 곧 LQR의 maximal admissible set. 주황: closed loop. 보라: 현재 상태에서 예측한 trajectory이며 집합을 차례로 지난다. 회색 사각형은 허용하는 상태의 경계이다.")}</p>
+                "Figure 1. The state plane is drawn N + 1 times, at a height proportional to j. The blue polygon at height j is the set of states from which the constraints can be satisfied for j more steps and the last state satisfies the terminal constraint. Green: the terminal set, the maximal admissible set of the LQR. Orange: the closed loop. Violet: the prediction from the present state, which passes through one set after the other. The gray rectangle bounds the admissible states. The left chart compares the optimal cost with the bound from part (b) of the theorem. With the terminal set the bound holds, and the curves coincide once the terminal constraint is inactive. Without it the bound can be violated.",
+                "그림 1. state plane을 j에 비례하는 높이에 N + 1번 그렸다. 높이 j의 파란 다각형은 남은 j step 동안 constraint를 만족하고 마지막 상태가 terminal constraint를 만족할 수 있는 상태의 집합이다. 초록: terminal set, 곧 LQR의 maximal admissible set. 주황: closed loop. 보라: 현재 상태에서 예측한 trajectory이며 집합을 차례로 지난다. 회색 사각형은 허용하는 상태의 경계이다. 왼쪽 그래프는 optimal cost와 정리의 (b)에서 얻은 상한을 비교한다. Terminal set이 있으면 상한이 성립하고, terminal constraint가 inactive이면 두 곡선이 겹친다. Terminal set이 없으면 상한을 넘을 수 있다.")}</p>
         </div>
     )
 }

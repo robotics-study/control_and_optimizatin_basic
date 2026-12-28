@@ -43,7 +43,7 @@ class Mpc:
         cost, slope = SOFT * np.eye(2 * big), np.full(2 * big, SOFT)
         cost[:big, :big] = forced.T @ weight @ forced + self.r[0, 0] * np.eye(big)
         slope[:big] = forced.T @ weight @ free @ x
-        # A single slack for the whole horizon would penalise only the largest violation. A cart
+        # A single slack for the whole horizon would penalize only the largest violation. A cart
         # outside the range must first move outwards to lean back, so it would never return.
         first, eye, none = forced[::n], np.eye(big), np.zeros((big, big))
         drift = free[::n] @ x

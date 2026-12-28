@@ -93,7 +93,7 @@ def test_huber_matches_the_quadratic_program() -> None:
     a, y = friction(0.2, 3.8, 4, 1)
     m, limit = len(y), 0.067
     fit = regression.huber(a, y, limit)
-    # minimise u'u / 2 + limit 1'v subject to -u - v <= Ax - y <= u + v, 0 <= u <= limit, v >= 0
+    # minimize u'u / 2 + limit 1'v subject to -u - v <= Ax - y <= u + v, 0 <= u <= limit, v >= 0
     eye, none = np.eye(m), np.zeros((m, m))
     cost = np.zeros((2 + 2 * m,) * 2)
     cost[2 : 2 + m, 2 : 2 + m] = eye

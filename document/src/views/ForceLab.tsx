@@ -97,7 +97,7 @@ const ForceLab = () => {
                 [t("weight", "무게"), `${(MASS * GRAVITY).toFixed(1)} N`],
             ]}/>
             <p className="hint">{t(
-                "Figure 1. Orange: the contact forces that solve the QP. Violet: the external push. Blue: friction cones. The dot on the floor is the projection of the centre of mass and turns red when no admissible forces exist. The numbers are normal forces.",
+                "Figure 1. Orange: the contact forces that solve the QP. Violet: the external push. Blue: friction cones. The dot on the floor is the projection of the center of mass and turns red when no admissible forces exist. The numbers are normal forces.",
                 "그림 1. 주황: QP를 푼 contact force. 보라: 외부에서 미는 힘. 파랑: friction cone. 바닥의 점은 center of mass의 projection이며, 조건을 만족하는 힘이 없으면 빨갛게 바뀐다. 숫자는 normal force이다.")}</p>
         </div>
     )

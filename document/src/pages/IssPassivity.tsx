@@ -112,7 +112,7 @@ const IssPassivity = () => {
                     S ≥ 0, δ &gt; 0이고 <M x="\dot S \le w^\top y - \delta|y|^2"/>이면 w에서 y로의 L₂ gain은 1/δ 이하이다.
                 </p>}/>
                 <Equation x="\int_0^t |y|^2 d\tau \;\le\; \frac{1}{\delta^2}\int_0^t |w|^2 d\tau + \frac{2}{\delta}\, S(x(0))" terms={[
-                    ["\\delta", t("new term: excess of dissipation, k_d for the pendulum", "새로 추가된 항. 소산의 여유. pendulum에서는 k_d이다")], ["S(x(0))", t("initially stored energy", "처음에 저장된 energy")], ["w, y", t("input and output", "입력과 출력")],
+                    ["\\delta", <T en={<><b>new term:</b> excess of dissipation, k<sub>d</sub> for the pendulum</>} ko={<><b>새로 추가된 항.</b> 소산의 여유. pendulum에서는 k<sub>d</sub>이다</>}/>], ["S(x(0))", t("initially stored energy", "처음에 저장된 energy")], ["w, y", t("input and output", "입력과 출력")],
                 ]}/>
             </Theorem>
             <Proof>
@@ -123,11 +123,11 @@ const IssPassivity = () => {
                 </p>}/>
             </Proof>
             <T en={<p>
-                Passivity alone does not imply convergence. The following theorem states what has to be added. It explains why damping proportional to a velocity stabilises many mechanical systems.
+                Passivity alone does not imply convergence. The following theorem states what has to be added. It explains why damping proportional to a velocity stabilizes many mechanical systems.
             </p>} ko={<p>
                 Passive라고 해서 상태가 수렴하는 것은 아니다. 다음 정리는 무엇이 더 필요한지를 보인다. 속도에 비례하는 damping이 여러 기계 시스템을 안정화하는 이유도 이 정리로 설명된다.
             </p>}/>
-            <Theorem title={t("stabilisation of a passive system", "passive system의 안정화")}>
+            <Theorem title={t("stabilization of a passive system", "passive system의 안정화")}>
                 <T en={<p>
                     Let the system with input u and output y be passive with a continuously differentiable, positive definite and radially unbounded S. Suppose that x = 0 is the only solution of <M x="\dot x = f(x, 0)"/> along which y stays zero (zero-state observability). Then u = −Ky with K ≻ 0 makes the origin globally asymptotically stable.
                 </p>} ko={<p>
@@ -143,7 +143,7 @@ const IssPassivity = () => {
             </Proof>
             <T en={<p>
                 <b>Linear systems.</b> For <M x="\dot x = Ax + Bw"/>, y = Cx and <M x="S = \tfrac12 x^\top Px"/> the derivative is <M x="\tfrac12 x^\top(A^\top P + PA)x + x^\top PBw"/>. The system is therefore passive if a P ≻ 0 with <M x="A^\top P + PA \preceq 0"/> and <M x="PB = C^\top"/> exists. In the frequency domain, let a stable single-input system be driven by a sinusoid.
-                In the periodic steady state S returns to the same value after each period, so the energy supplied per period, which is proportional to Re G(jω), must not be negative. The phase of a passive system thus stays within ±90°. The map from w to ω, linearised at the upright position, satisfies this:{" "}
+                In the periodic steady state S returns to the same value after each period, so the energy supplied per period, which is proportional to Re G(jω), must not be negative. The phase of a passive system thus stays within ±90°. The map from w to ω, linearized at the upright position, satisfies this:{" "}
                 <M x="G = s/(s^2 + k_ds + k_p - g)"/> has the real part <M x="k_d\omega^2/|\cdot|^2 \ge 0"/>. The map from w to θ has the phase tending to −180° and is not passive. The velocity at the point where the force acts is the output to use.
             </p>} ko={<p>
                 <b>선형 시스템.</b> <M x="\dot x = Ax + Bw"/>, y = Cx에서 <M x="S = \tfrac12 x^\top Px"/>의 미분은 <M x="\tfrac12 x^\top(A^\top P + PA)x + x^\top PBw"/>이다. 따라서 <M x="A^\top P + PA \preceq 0"/>과 <M x="PB = C^\top"/>를 만족하는 P ≻ 0이 있으면 passive이다. Frequency domain에서는 입력이 하나인 안정한 시스템에
@@ -220,7 +220,7 @@ const IssPassivity = () => {
                 Energy S의 미분에는 θ에 대한 항이 없으므로 S는 ISS-Lyapunov function이 아니다. 각도와 각속도의 곱을 더하면 이 항이 생긴다.
             </p>}/>
             <Equation x="\begin{aligned} V &= S + \varepsilon\,\theta\omega + \tfrac12\varepsilon k_d\theta^2, \\ \dot V &= -(k_d - \varepsilon)\,\omega^2 - \varepsilon\,\theta\,(k_p\theta - g\sin\theta) + (\omega + \varepsilon\theta)\,w \\ &\le -x^\top Qx + (\omega + \varepsilon\theta)\,w, \qquad Q = \operatorname{diag}\big(\varepsilon(k_p - g),\; k_d - \varepsilon\big) \end{aligned}" terms={[
-                ["\\varepsilon", t("new term: weight of the product, 0 < ε < k_d. The page uses ε = k_d/2", "새로 추가된 항. 곱의 가중치. 0 < ε < k_d이며 이 페이지에서는 ε = k_d/2를 쓴다")], ["S", t("energy of the closed loop", "closed loop의 energy")], ["Q", t("new term: matrix of the decrease, positive definite for kₚ > g", "새로 추가된 항. 감소를 나타내는 행렬. kₚ > g이면 positive definite이다")],
+                ["\\varepsilon", <T en={<><b>new term:</b> weight of the product, 0 &lt; ε &lt; k<sub>d</sub>. The page uses ε = k<sub>d</sub>/2</>} ko={<><b>새로 추가된 항.</b> 곱의 가중치. 0 &lt; ε &lt; k<sub>d</sub>이며 이 페이지에서는 ε = k<sub>d</sub>/2를 쓴다</>}/>], ["S", t("energy of the closed loop", "closed loop의 energy")], ["Q", t("new term: matrix of the decrease, positive definite for kₚ > g", "새로 추가된 항. 감소를 나타내는 행렬. kₚ > g이면 positive definite이다")],
                 ["x = (\\theta, \\omega)", t("state", "상태")], ["w", t("disturbance torque", "disturbance torque")], ["g, k_p, k_d", t("gravitational acceleration and gains", "중력 가속도와 gain")],
             ]}/>
             <T en={<p>
@@ -245,7 +245,7 @@ const IssPassivity = () => {
             <Equation x="|\theta(t)| \;\le\; c_\theta\Big(e^{-\lambda t}\,W(0) + \frac{1 - e^{-\lambda t}}{\lambda}\,\bar w\Big), \qquad |w(t)| \le \bar w" terms={[
                 ["c_\\theta", t("new term: factor from W to the angle", "새로 추가된 항. W에서 각도로의 계수")], ["\\lambda", t("new term: guaranteed decay rate", "새로 추가된 항. 보장되는 감쇠 속도")], ["W(0)", t("initial value of √(2V)", "√(2V)의 초기값")], ["\\bar w", t("new term: known bound on the disturbance", "새로 추가된 항. 알고 있는 disturbance의 bound")],
             ]}/>
-            <Example title={t("kₚ = 20, k_d = 5", "kₚ = 20, k_d = 5")}>
+            <Example title={<T en={<>kₚ = 20, k<sub>d</sub> = 5</>} ko={<>kₚ = 20, k<sub>d</sub> = 5</>}/>}>
                 <T en={<ol>
                     <li>ε = 2.5, <M x="k_p - g = 10.19"/>, Q = diag(25.475, 2.5) and P₂ = [32.5 2.5; 2.5 1].</li>
                     <li>det(Q − λP₂) = (25.475 − 32.5λ)(2.5 − λ) − 6.25λ² = 26.25λ² − 106.725λ + 63.69. The smaller root is λ = (106.725 − 68.58)/52.5 = 0.727 s⁻¹.</li>
@@ -326,8 +326,8 @@ const IssPassivity = () => {
     return t ↦ c_θ (e^(−λt) W(x0) + (1 − e^(−λt)) w_max / λ)   # 4`} steps={[
                 {en: "The energy of a mechanical system is the first candidate. The product of position and velocity makes the derivative negative in both.", ko: "기계 시스템에서는 energy가 첫 후보이다. 위치와 속도의 곱을 더하면 두 변수 모두에 대해 미분이 음수가 된다."},
                 {en: "The nonlinear terms are replaced by bounds that hold for all states. A bound that holds only on a set gives a local result.", ko: "비선형 항은 모든 상태에서 성립하는 bound로 바꾼다. 어떤 집합에서만 성립하는 bound를 쓰면 결과도 국소적이다."},
-                {en: "For two states this is a quadratic equation. For more states it is a generalised eigenvalue problem.", ko: "상태가 두 개이면 2차 방정식이고, 더 많으면 generalized eigenvalue problem이다."},
-                {en: "The bound needs no simulation and holds for every disturbance with |w| ≤ w_max.", ko: "시뮬레이션이 필요 없으며, |w| ≤ w_max인 모든 disturbance에 대해 성립한다."},
+                {en: "For two states this is a quadratic equation. For more states it is a generalized eigenvalue problem.", ko: "상태가 두 개이면 2차 방정식이고, 더 많으면 generalized eigenvalue problem이다."},
+                {en: <>The bound needs no simulation and holds for every disturbance with |w| ≤ w<sub>max</sub>.</>, ko: <>시뮬레이션이 필요 없으며, |w| ≤ w<sub>max</sub>인 모든 disturbance에 대해 성립한다.</>},
             ]}/>
 
             <h2>Demo</h2>
@@ -341,7 +341,7 @@ const IssPassivity = () => {
             </p>}/>
             <table>
                 <caption>{t("Table 2. Largest |θ| in rad within 20 s from rest at θ = 0, |w| ≤ 5 N·m, step 0.01 s, no torque limit", "표 2. θ = 0에 정지한 상태에서 20 s 동안의 최대 |θ|(rad). |w| ≤ 5 N·m, step 0.01 s, torque 제한 없음")}</caption>
-                <thead><tr><th>kₚ, k_d</th><th>λ (1/s)</th><th>bound</th><th>{t("constant", "상수")}</th><th>sine, 3.2 rad/s</th><th>random</th><th>{t("along ω", "ω와 같은 방향")}</th></tr></thead>
+                <thead><tr><th>kₚ, k<sub>d</sub></th><th>λ (1/s)</th><th>bound</th><th>{t("constant", "상수")}</th><th>sine, 3.2 rad/s</th><th>random</th><th>{t("along ω", "ω와 같은 방향")}</th></tr></thead>
                 <tbody>
                     <tr><th>20, 5</th><td>0.727</td><td>1.697</td><td>0.486</td><td>0.336</td><td>0.209</td><td>0.497</td></tr>
                     <tr><th>20, 1</th><td>0.246</td><td>6.300</td><td>0.755</td><td>1.366</td><td>0.394</td><td>1.772</td></tr>
@@ -361,7 +361,7 @@ const IssPassivity = () => {
                 이 정리는 모든 상태에서 부등식이 성립할 것을 요구한다. 위의 두 번째 scalar 예제처럼 torque 제한이 있으면 이 조건이 깨진다. 표 3은 같은 loop에 상수 disturbance를 가한 결과이다.
             </p>}/>
             <table>
-                <caption>{t("Table 3. Largest |θ| in rad within 20 s from rest at θ = 0 for a constant torque, kₚ = 20, k_d = 5", "표 3. 상수 torque를 가할 때 θ = 0에 정지한 상태에서 20 s 동안의 최대 |θ|(rad). kₚ = 20, k_d = 5")}</caption>
+                <caption><T en={<>Table 3. Largest |θ| in rad within 20 s from rest at θ = 0 for a constant torque, kₚ = 20, k<sub>d</sub> = 5</>} ko={<>표 3. 상수 torque를 가할 때 θ = 0에 정지한 상태에서 20 s 동안의 최대 |θ|(rad). kₚ = 20, k<sub>d</sub> = 5</>}/></caption>
                 <thead><tr><th>w (N·m)</th><th>{t("bound without limit", "제한이 없을 때의 bound")}</th><th>{t("no limit", "제한 없음")}</th><th>{t("limit 15 N·m", "제한 15 N·m")}</th></tr></thead>
                 <tbody>
                     <tr><th>5</th><td>1.697</td><td>0.486</td><td>0.486</td></tr>

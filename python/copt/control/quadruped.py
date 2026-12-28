@@ -16,7 +16,7 @@ from copt.convex.forces import cross, pyramid
 from copt.types import Array
 
 GRAVITY = 9.81
-HIP, THIGH, SHANK = np.array([0.1934, 0.0465, 0.0]), 0.0955, 0.213  # front left leg, in metres
+HIP, THIGH, SHANK = np.array([0.1934, 0.0465, 0.0]), 0.0955, 0.213  # front left leg, in meters
 SOLE = np.array([-0.002, 0.0, -0.213])  # center of the spherical foot in the frame of the calf
 TORQUE = np.tile([24.0, 24.0, 45.43], 4)  # limits of hip, thigh and calf in N m
 HOME = np.tile([0.0, 0.9, -1.8], (4, 1))

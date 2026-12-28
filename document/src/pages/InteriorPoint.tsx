@@ -30,7 +30,7 @@ const InteriorPoint = () => {
                 MPC, CBF 페이지에서 쓰는 solver이다.
             </p>}/>
             <T en={<p>
-                The problem is to minimise <M x="f_0(x)"/> subject to <M x="f_i(x) \le 0"/>, i = 1, …, m, and Ax = b, with convex and twice differentiable functions. A strictly
+                The problem is to minimize <M x="f_0(x)"/> subject to <M x="f_i(x) \le 0"/>, i = 1, …, m, and Ax = b, with convex and twice differentiable functions. A strictly
                 feasible point, with <M x="f_i(x) < 0"/> for all i, is assumed to exist. Slater's condition then holds, so strong duality and the KKT conditions are available.
             </p>} ko={<p>
                 두 번 미분 가능한 convex function에 대해, i = 1, …, m에서 <M x="f_i(x) \le 0"/>과 Ax = b를 지키며 <M x="f_0(x)"/>을 최소화하는 문제를 다룬다. 모든 i에서{" "}
@@ -41,7 +41,7 @@ const InteriorPoint = () => {
             <T en={<p>
                 The constraints could be moved into the objective exactly by adding a function that is 0 for <M x="f_i(x) \le 0"/> and +∞ otherwise, but this function is not
                 differentiable. The barrier replaces it by the smooth function <M x="-(1/t) \log(-f_i(x))"/>, which grows without bound at the boundary and approaches the exact
-                function as t grows. Multiplying the objective by t gives the centring problem:
+                function as t grows. Multiplying the objective by t gives the centering problem:
             </p>} ko={<p>
                 <M x="f_i(x) \le 0"/>이면 0이고 그렇지 않으면 +∞인 함수를 더하면 제약을 objective function으로 정확히 옮길 수 있지만, 이 함수는 미분할 수 없다. Barrier
                 method에서는 이를 매끄러운 함수 <M x="-(1/t) \log(-f_i(x))"/>로 바꾼다. 이 함수는 경계에서 한없이 커지고, t가 커질수록 원래의 함수에 가까워진다. 전체에 t를
@@ -55,18 +55,18 @@ const InteriorPoint = () => {
                 ["A, b", t("equality constraints", "등식 제약")],
             ]}/>
             <T en={<p>
-                The function −log(−u) is convex and increasing for u &lt; 0, so φ is convex by the composition rule of the functions page, and the centring problem is a convex problem without
-                inequalities. Its minimiser is assumed to exist for every t &gt; 0, which holds in particular for a bounded feasible set. The derivatives of φ follow from the chain rule:
+                The function −log(−u) is convex and increasing for u &lt; 0, so φ is convex by the composition rule of the functions page, and the centering problem is a convex problem without
+                inequalities. Its minimizer is assumed to exist for every t &gt; 0, which holds in particular for a bounded feasible set. The derivatives of φ follow from the chain rule:
             </p>} ko={<p>
                 −log(−u)는 u &lt; 0에서 convex이고 증가하므로, convex function 페이지의 합성 규칙에 의해 φ는 convex이다. 따라서 centering 문제는 부등식이 없는 convex
-                problem이다. 모든 t &gt; 0에서 minimiser가 있다고 가정하며, feasible set이 유계이면 이 가정이 성립한다. φ의 도함수는 chain rule로 구한다.
+                problem이다. 모든 t &gt; 0에서 minimizer가 있다고 가정하며, feasible set이 유계이면 이 가정이 성립한다. φ의 도함수는 chain rule로 구한다.
             </p>}/>
             <Equation x="\nabla \phi(x) = \sum_{i=1}^{m} \frac{\nabla f_i(x)}{-f_i(x)}, \qquad \nabla^2 \phi(x) = \sum_{i=1}^{m} \frac{\nabla f_i(x) \nabla f_i(x)^\top}{f_i(x)^2} + \sum_{i=1}^{m} \frac{\nabla^2 f_i(x)}{-f_i(x)}" terms={[
                 ["-f_i(x)", t("distance to the constraint, positive inside", "제약까지의 여유. 안쪽에서 양수")], ["\\nabla f_i, \\nabla^2 f_i", t("derivatives of the constraint functions", "제약 함수의 도함수")], ["m", t("number of inequalities", "부등식의 수")],
             ]}/>
             <T en={<p>
                 For linear constraints <M x="Gx \le h"/> the second sum vanishes, and with <M x="d_i = 1/(h_i - g_i^\top x)"/> the derivatives are{" "}
-                <M x="G^\top d"/> and <M x="G^\top \operatorname{diag}(d)^2 G"/>. The Newton step of the centring problem with equalities minimises the second-order model
+                <M x="G^\top d"/> and <M x="G^\top \operatorname{diag}(d)^2 G"/>. The Newton step of the centering problem with equalities minimizes the second-order model
                 subject to AΔx = 0. The optimality condition for equality constraints turns this into one linear system:
             </p>} ko={<p>
                 선형 제약 <M x="Gx \le h"/>에서는 두 번째 합이 0이고, <M x="d_i = 1/(h_i - g_i^\top x)"/>로 두면 도함수는 <M x="G^\top d"/>와{" "}
@@ -74,7 +74,7 @@ const InteriorPoint = () => {
                 optimality condition을 쓰면 선형 방정식 하나가 된다.
             </p>}/>
             <Equation x="\begin{bmatrix} t \nabla^2 f_0(x) + \nabla^2 \phi(x) & A^\top \\ A & 0 \end{bmatrix} \begin{bmatrix} \Delta x \\ w \end{bmatrix} = - \begin{bmatrix} t \nabla f_0(x) + \nabla \phi(x) \\ 0 \end{bmatrix}" terms={[
-                ["\\Delta x", t("Newton step of the centring problem", "centering 문제의 Newton step")], ["w", t("multipliers of AΔx = 0", "AΔx = 0의 multiplier")],
+                ["\\Delta x", t("Newton step of the centering problem", "centering 문제의 Newton step")], ["w", t("multipliers of AΔx = 0", "AΔx = 0의 multiplier")],
                 ["t", t("weight of the objective", "objective function의 가중치")], ["\\phi", t("logarithmic barrier", "logarithmic barrier")], ["A", t("matrix of the equality constraints", "등식 제약의 행렬")],
             ]}/>
 
@@ -91,7 +91,7 @@ const InteriorPoint = () => {
             <Proof>
                 <T en={<p>
                     The central point satisfies <M x="t \nabla f_0(x) + \nabla \phi(x) + A^\top \hat\nu = 0"/> for some <M x="\hat\nu"/>. Divide by t and insert ∇φ. With the
-                    stated λ and <M x="\nu = \hat\nu/t"/> this reads <M x="\nabla f_0(x) + \sum_i \lambda_i \nabla f_i(x) + A^\top \nu = 0"/>. Hence x*(t) minimises the convex
+                    stated λ and <M x="\nu = \hat\nu/t"/> this reads <M x="\nabla f_0(x) + \sum_i \lambda_i \nabla f_i(x) + A^\top \nu = 0"/>. Hence x*(t) minimizes the convex
                     function <M x="L(\cdot, \lambda, \nu)"/>, and
                 </p>} ko={<p>
                     Central point는 어떤 <M x="\hat\nu"/>에 대해 <M x="t \nabla f_0(x) + \nabla \phi(x) + A^\top \hat\nu = 0"/>을 만족한다. t로 나누고 ∇φ를 대입하면, 위의
@@ -114,7 +114,7 @@ const InteriorPoint = () => {
             </p>}/>
             <Example title={t("a central path in closed form", "closed form으로 구하는 central path")}>
                 <T en={<><p>
-                    Minimise x subject to −x ≤ 0 and x − 1 ≤ 0, so m = 2 and p* = 0. The centring problem minimises{" "}
+                    Minimize x subject to −x ≤ 0 and x − 1 ≤ 0, so m = 2 and p* = 0. The centering problem minimizes{" "}
                     <M x="t x - \log x - \log(1 - x)"/>. Its derivative t − 1/x + 1/(1 − x) vanishes if <M x="t x^2 - (t + 2) x + 1 = 0"/>, and the root in (0, 1) is{" "}
                     <M x="x^\star(t) = \big( t + 2 - \sqrt{t^2 + 4} \big) / (2t)"/>. The multipliers are <M x="\lambda_1 = 1/(t x)"/> and{" "}
                     <M x="\lambda_2 = 1/(t (1 - x))"/>. The first KKT condition requires <M x="1 - \lambda_1 + \lambda_2 = 0"/>, and the dual function is{" "}
@@ -145,9 +145,9 @@ const InteriorPoint = () => {
 
             <h2>Barrier method</h2>
             <T en={<p>
-                Setting t = m/ε at once would give the required accuracy with a single centring problem. Far from the solution, however, the Hessian of this problem changes rapidly near the
-                boundary, and Newton's method needs many damped steps. The barrier method therefore starts with a moderate t, increases it by a factor μ and re-centres with Newton's method
-                from the previous point. The gap after k increases is <M x="m/(\mu^k t^{(0)})"/>. The number of centring
+                Setting t = m/ε at once would give the required accuracy with a single centering problem. Far from the solution, however, the Hessian of this problem changes rapidly near the
+                boundary, and Newton's method needs many damped steps. The barrier method therefore starts with a moderate t, increases it by a factor μ and re-centers with Newton's method
+                from the previous point. The gap after k increases is <M x="m/(\mu^k t^{(0)})"/>. The number of centering
                 steps after the first is
             </p>} ko={<p>
                 처음부터 t = m/ε으로 두면 centering 문제 하나로 원하는 정확도를 얻는다. 그러나 해에서 먼 곳에서는 경계 근처에서 Hessian이 급격히 변하여 Newton's method에 damped
@@ -159,13 +159,13 @@ const InteriorPoint = () => {
                 ["m", t("number of inequalities", "부등식의 수")],
             ]}/>
             <T en={<p>
-                The number of Newton steps in one centring depends on how far the previous central point is from the next one. This distance, measured in the objective of the next centring
+                The number of Newton steps in one centering depends on how far the previous central point is from the next one. This distance, measured in the objective of the next centering
                 problem, has a bound that does not depend on the problem data.
             </p>} ko={<p>
                 한 번의 centering에 필요한 Newton step의 수는 직전의 central point가 다음 central point에서 얼마나 먼지에 달려 있다. 이 거리를 다음 centering 문제의 objective
                 function으로 재면, 문제의 데이터와 무관한 상한이 있다.
             </p>}/>
-            <Theorem title={t("work per centring", "centering 한 번의 계산량")}>
+            <Theorem title={t("work per centering", "centering 한 번의 계산량")}>
                 <T en={<p>Let x = x*(t) and x⁺ = x*(μt). Then</p>} ko={<p>x = x*(t), x⁺ = x*(μt)라고 하면 다음이 성립한다.</p>}/>
                 <Equation x="\big( \mu t f_0(x) + \phi(x) \big) - \big( \mu t f_0(x^+) + \phi(x^+) \big) \;\le\; m (\mu - 1 - \log \mu)" terms={[
                     ["x, x^+", t("central points for t and μt", "t와 μt에 대한 central point")], ["\\phi", t("logarithmic barrier", "logarithmic barrier")],
@@ -190,11 +190,11 @@ const InteriorPoint = () => {
                    ko={<p>Gap <M x="f_0(x) - g(\lambda, \nu)"/>는 m/t과 같으므로 μm − m − m log μ를 얻는다. ∎</p>}/>
             </Proof>
             <T en={<p>
-                If <M x="t f_0 + \phi"/> is self-concordant, which holds for LPs and QPs, the bound of the descent page turns this into a bound on the Newton steps of one centring:{" "}
+                If <M x="t f_0 + \phi"/> is self-concordant, which holds for LPs and QPs, the bound of the descent page turns this into a bound on the Newton steps of one centering:{" "}
                 <M x="m(\mu - 1 - \log\mu)/\gamma_{\text{ls}} + \log_2 \log_2(1/\varepsilon)"/>. A larger μ thus means fewer centrings with more steps each. For the choice{" "}
                 <M x="\mu = 1 + 1/\sqrt m"/> the first term is bounded by a constant, because <M x="\mu - 1 - \log \mu \le (\mu - 1)^2/2 = 1/(2m)"/>, and the number of centrings is of
                 the order <M x="\sqrt m \log(m/(\epsilon t^{(0)}))"/>. This is the polynomial complexity result of Nesterov and Nemirovskii (1994). In practice far larger values such as 10
-                to 20 are faster (Boyd and Vandenberghe, 2004, section 11.3), since the bound greatly overestimates the steps per centring.
+                to 20 are faster (Boyd and Vandenberghe, 2004, section 11.3), since the bound greatly overestimates the steps per centering.
             </p>} ko={<p>
                 LP와 QP에서처럼 <M x="t f_0 + \phi"/>가 self-concordant이면, descent 페이지의 상한에서 centering 한 번의 Newton step 수에 대한 상한{" "}
                 <M x="m(\mu - 1 - \log\mu)/\gamma_{\text{ls}} + \log_2 \log_2(1/\varepsilon)"/>을 얻는다. μ가 클수록 centering 횟수는 줄고 한 번에 필요한 step은 늘어난다.{" "}
@@ -208,7 +208,7 @@ const InteriorPoint = () => {
             </p>} ko={<p>
                 Barrier method에는 strictly feasible한 시작점이 필요하다. 알고 있는 점이 없으면 x와 s를 변수로 하는 다른 convex problem으로 구한다. 이를 phase I이라고 한다.
             </p>}/>
-            <Equation x="\begin{aligned} \text{minimise} \quad & s \\ \text{subject to} \quad & f_i(x) \le s, \quad i = 1, \dots, m, \qquad Ax = b \end{aligned}" terms={[
+            <Equation x="\begin{aligned} \text{minimize} \quad & s \\ \text{subject to} \quad & f_i(x) \le s, \quad i = 1, \dots, m, \qquad Ax = b \end{aligned}" terms={[
                 ["s", t("new term: bound on the largest constraint value", "새로 추가된 항. 제약 함수의 값 가운데 최댓값의 상한")], ["f_i", t("constraint functions of the original problem", "원래 문제의 제약 함수")], ["A, b", t("equality constraints", "등식 제약")],
             ]}/>
             <T en={<p>
@@ -223,8 +223,8 @@ const InteriorPoint = () => {
 
             <h2>{t("Primal-Dual Method for QPs", "QP를 위한 primal-dual method")}</h2>
             <T en={<p>
-                The barrier method solves every centring problem accurately, although only the last one matters. A primal-dual method takes a single Newton step on the perturbed KKT conditions and then
-                changes the target immediately. It also keeps the multipliers as separate variables instead of computing them from x. For the QP of minimising{" "}
+                The barrier method solves every centering problem accurately, although only the last one matters. A primal-dual method takes a single Newton step on the perturbed KKT conditions and then
+                changes the target immediately. It also keeps the multipliers as separate variables instead of computing them from x. For the QP of minimizing{" "}
                 <M x="\tfrac12 x^\top P x + q^\top x"/> subject to Gx ≤ h and Ax = b the conditions read
             </p>} ko={<p>
                 Barrier method는 마지막 문제만 중요한데도 centering 문제를 매번 정확히 푼다. Primal-dual method는 perturbed KKT conditions에 Newton step을 한 번만 적용하고 곧바로
@@ -234,7 +234,7 @@ const InteriorPoint = () => {
             <Equation x="P x + q + G^\top z + A^\top y = 0, \quad G x + s = h, \quad A x = b, \quad s_i z_i = \sigma \, \tfrac{s^\top z}{m}, \quad s, z > 0" terms={[
                 ["P, q", t("quadratic and linear cost", "2차 비용과 1차 비용")], ["G, h", t("inequality constraints Gx ≤ h", "부등식 제약 Gx ≤ h")], ["A, b", t("equality constraints", "등식 제약")],
                 ["s", t("new term: slack of the inequalities", "새로 추가된 항. 부등식의 slack")], ["z, y", t("multipliers of the inequalities and equalities", "부등식과 등식의 multiplier")],
-                ["\\sigma", t("new term: centring parameter between 0 and 1", "새로 추가된 항. 0과 1 사이의 centering parameter")], ["m", t("number of inequalities", "부등식의 수")],
+                ["\\sigma", t("new term: centering parameter between 0 and 1", "새로 추가된 항. 0과 1 사이의 centering parameter")], ["m", t("number of inequalities", "부등식의 수")],
             ]}/>
             <T en={<p>
                 The average <M x="s^\top z/m"/> plays the role of 1/t. For a point that satisfies the three linear equations, <M x="s^\top z"/> is exactly the duality gap: inserting{" "}
@@ -257,7 +257,7 @@ const InteriorPoint = () => {
                 ["r_d, r_p, r_e", t("new terms: dual residual, primal residual and residual of the equalities", "새로 추가된 항. dual residual, primal residual, 등식의 residual")],
                 ["r_c", t("new term: residual of the perturbed complementarity condition", "새로 추가된 항. 섭동을 준 complementarity 조건의 residual")],
                 ["\\circ", t("componentwise product", "성분별 곱")], ["\\mathbf{1}", t("vector of ones", "모든 성분이 1인 벡터")],
-                ["\\Delta x, \\Delta s, \\Delta z, \\Delta y", t("steps of the four groups of variables", "네 변수의 step")], ["\\sigma, m", t("centring parameter and number of inequalities", "centering parameter와 부등식의 수")],
+                ["\\Delta x, \\Delta s, \\Delta z, \\Delta y", t("steps of the four groups of variables", "네 변수의 step")], ["\\sigma, m", t("centering parameter and number of inequalities", "centering parameter와 부등식의 수")],
             ]}/>
             <T en={<p>
                 The second equation gives <M x="\Delta s = -r_p - G \Delta x"/>, and the fourth{" "}
@@ -272,7 +272,7 @@ const InteriorPoint = () => {
                 ["r_d, r_p, r_e, r_c", t("residuals defined above", "위에서 정의한 residual")], ["s, z", t("slacks and multipliers", "slack과 multiplier")],
             ]}/>
             <T en={<p>
-                The matrix has the form of the centring system, with z/s in place of <M x="d_i^2/t"/>. Both agree on the central path. The step size t keeps s and z positive. The three linear
+                The matrix has the form of the centering system, with z/s in place of <M x="d_i^2/t"/>. Both agree on the central path. The step size t keeps s and z positive. The three linear
                 residuals are affine functions of the variables and the Newton step sets them to zero, so after a step of size t they are multiplied by exactly 1 − t. The start need not be feasible,
                 since the residuals decrease along with the gap. One common step size is used because P couples x and z in <M x="r_d"/>. For an LP, where P = 0, separate step sizes for
                 the primal and the dual variables are possible.
@@ -286,8 +286,8 @@ const InteriorPoint = () => {
             <T en={<p>
                 It remains to choose σ. Mehrotra (1992) solves the system twice with the same matrix. A
                 predictor with σ = 0 measures how much the gap can fall before a slack or multiplier reaches zero. If the gap would fall to the fraction ρ, the corrector sets <M x="\sigma = \rho^3"/>: after a successful
-                predictor σ is almost 0, and after a blocked one it is close to 1, which moves the point back towards the central path. The predictor also provides an estimate of the products that were
-                dropped in the linearisation. The corrector adds <M x="\Delta s^{\text{aff}} \circ \Delta z^{\text{aff}}"/> to <M x="r_c"/> to compensate for them.
+                predictor σ is almost 0, and after a blocked one it is close to 1, which moves the point back toward the central path. The predictor also provides an estimate of the products that were
+                dropped in the linearization. The corrector adds <M x="\Delta s^{\text{aff}} \circ \Delta z^{\text{aff}}"/> to <M x="r_c"/> to compensate for them.
             </p>} ko={<p>
                 남은 것은 σ의 선택이다. Mehrotra(1992)의 방법은 같은 행렬로 이 식을 두 번 푼다. σ = 0인 predictor로 slack이나 multiplier가 0에 이르기 전까지 gap을 얼마나 줄일 수
                 있는지 잰다. Gap이 ρ배로 줄어든다면 corrector에서는 <M x="\sigma = \rho^3"/>을 쓴다. Predictor가 gap을 크게 줄이면 σ가 0에 가깝고, 경계에 막혀 거의 줄이지 못하면 1에
@@ -296,7 +296,7 @@ const InteriorPoint = () => {
             </p>}/>
             <Example title={t("the first iteration by hand", "첫 반복의 계산")}>
                 <T en={<><p>
-                    Minimise ½x² subject to x ≥ 1. In the standard notation P = 1, q = 0, G = −1, h = −1, and the solution is x = 1 with z = 1. The implementation starts at x = 0, z = 1 and s = max(h, 1) = 1,
+                    Minimize ½x² subject to x ≥ 1. In the standard notation P = 1, q = 0, G = −1, h = −1, and the solution is x = 1 with z = 1. The implementation starts at x = 0, z = 1 and s = max(h, 1) = 1,
                     which violates the constraint.
                 </p><ol>
                     <li>Residuals: <M x="r_d = 0 + 0 - 1 = -1"/>, <M x="r_p = 0 + 1 + 1 = 2"/>, and the gap is sz = 1.</li>
@@ -328,7 +328,7 @@ const InteriorPoint = () => {
     repeat:
         r ← residuals of the KKT conditions
         if r and sᵀz are small: return x, y, z                     # 1
-        Δ_aff ← solve the linearised KKT system with σ = 0         # 2
+        Δ_aff ← solve the linearized KKT system with σ = 0         # 2
         t_aff ← largest step in (0, 1] that keeps s, z ≥ 0
         σ ← ((s + t_aff Δs_aff)ᵀ(z + t_aff Δz_aff) / sᵀz)³          # 3
         Δ ← solve again with σ and the term Δs_aff ∘ Δz_aff        # 4
@@ -339,15 +339,15 @@ const InteriorPoint = () => {
                     ko: "Residual과 duality gap이 tolerance보다 작아지면 끝낸다.",
                 },
                 {
-                    en: "The predictor is the Newton step towards the optimality conditions without centring.",
+                    en: "The predictor is the Newton step toward the optimality conditions without centering.",
                     ko: "Predictor는 centering 없이 optimality condition을 향하는 Newton step이다.",
                 },
                 {
-                    en: "The centring parameter is the cube of the ratio by which the predictor reduces the gap. If the predictor makes little progress, σ is close to one.",
+                    en: "The centering parameter is the cube of the ratio by which the predictor reduces the gap. If the predictor makes little progress, σ is close to one.",
                     ko: "Centering parameter는 predictor가 gap을 줄이는 비율의 세제곱이다. Predictor의 감소량이 작으면 σ가 1에 가까워진다.",
                 },
                 {
-                    en: "The corrector uses the same matrix with a new right-hand side, which adds the centring and the second-order term of s ∘ z.",
+                    en: "The corrector uses the same matrix with a new right-hand side, which adds the centering and the second-order term of s ∘ z.",
                     ko: "Corrector는 같은 행렬에 right-hand side만 바꾸어 푼다. 여기에 centering과 s ∘ z의 2차 항을 더한다.",
                 },
                 {
@@ -366,15 +366,15 @@ const InteriorPoint = () => {
                 <caption>{t("Table 1. Work of the barrier method on the demo problem (t⁽⁰⁾ = 1, gap below 1e-6)", "표 1. Demo 문제에서 barrier method의 계산량(t⁽⁰⁾ = 1, gap 1e-6 미만)")}</caption>
                 <thead><tr><th>μ</th><th>2</th><th>5</th><th>20</th><th>100</th></tr></thead>
                 <tbody>
-                    <tr><th>{t("centring steps", "centering 횟수")}</th><td>24</td><td>11</td><td>7</td><td>5</td></tr>
+                    <tr><th>{t("centering steps", "centering 횟수")}</th><td>24</td><td>11</td><td>7</td><td>5</td></tr>
                     <tr><th>{t("Newton steps in total", "Newton step 합계")}</th><td>51</td><td>63</td><td>37</td><td>34</td></tr>
-                    <tr><th>{t("Newton steps per centring", "centering 한 번의 평균 Newton step")}</th><td>2.1</td><td>5.7</td><td>5.3</td><td>6.8</td></tr>
+                    <tr><th>{t("Newton steps per centering", "centering 한 번의 평균 Newton step")}</th><td>2.1</td><td>5.7</td><td>5.3</td><td>6.8</td></tr>
                     <tr><th><M x="m(\mu - 1 - \log\mu)"/></th><td>2.1</td><td>16.7</td><td>112</td><td>661</td></tr>
                 </tbody>
             </table>
             <T en={<p>
-                The centring counts equal the formula plus the initial step: for μ = 5, log(7e6)/log 5 = 9.8 is rounded up to 10. The total work varies much less than μ does, because a larger μ needs
-                more Newton steps per centring. The last row shows how strongly the bound on the distance between central points grows compared with the steps that are actually needed. The
+                The centering counts equal the formula plus the initial step: for μ = 5, log(7e6)/log 5 = 9.8 is rounded up to 10. The total work varies much less than μ does, because a larger μ needs
+                more Newton steps per centering. The last row shows how strongly the bound on the distance between central points grows compared with the steps that are actually needed. The
                 primal-dual method solves the same problem in 7 iterations to a tolerance of 1e-9 on residuals and gap, relative to the size of the data, with two solves with the same
                 matrix per iteration.
             </p>} ko={<p>
@@ -387,7 +387,7 @@ const InteriorPoint = () => {
                 <thead><tr><th/><th>interior-point</th><th>active-set</th><th>operator splitting</th></tr></thead>
                 <tbody>
                     <tr><th>{t("idea", "원리")}</th><td>{t("Newton steps on perturbed KKT conditions", "perturbed KKT conditions에 대한 Newton step")}</td><td>{t("guess the active constraints and correct the guess", "active constraint를 가정하고 가정을 고쳐 나감")}</td><td>{t("alternate a linear solve and a projection", "선형 방정식의 풀이와 projection을 번갈아 수행")}</td></tr>
-                    <tr><th>{t("work per iteration", "반복당 계산")}</th><td>{t("a new factorisation", "매번 새로운 factorization")}</td><td>{t("update of a factorisation", "factorization의 갱신")}</td><td>{t("one factorisation reused", "factorization 하나를 재사용")}</td></tr>
+                    <tr><th>{t("work per iteration", "반복당 계산")}</th><td>{t("a new factorization", "매번 새로운 factorization")}</td><td>{t("update of a factorization", "factorization의 갱신")}</td><td>{t("one factorization reused", "factorization 하나를 재사용")}</td></tr>
                     <tr><th>{t("iterations", "반복 수")}</th><td>{t("few, nearly independent of the problem", "적고 문제에 거의 의존하지 않음")}</td><td>{t("depends on the number of changes of the active set", "active set이 바뀌는 횟수에 의존")}</td><td>{t("many, more for high accuracy", "많고, 정확도를 높이면 늘어남")}</td></tr>
                     <tr><th>warm start</th><td>{t("difficult", "어려움")}</td><td>{t("effective", "효과적")}</td><td>{t("effective", "효과적")}</td></tr>
                 </tbody>
@@ -397,7 +397,7 @@ const InteriorPoint = () => {
 
             <h2>{t("Numerical Issues", "수치 계산의 문제")}</h2>
             <T en={<ul>
-                <li><b>Cost.</b> With n variables and m dense inequalities one iteration forms <M x="G^\top W G"/> in about mn² operations and factorises it in about n³/3. The number of iterations
+                <li><b>Cost.</b> With n variables and m dense inequalities one iteration forms <M x="G^\top W G"/> in about mn² operations and factorizes it in about n³/3. The number of iterations
                     depends little on the size. The two examples of this page need 5 and 7, and 36 contact force problems
                     with 12 variables and 20 inequalities need between 7 and 20 (μ between 0.4 and 1, pushes up to 40 N). The structure of G and P, for instance the stages of an MPC problem, determines whether a solver is fast enough, as the page on <Link to={to("/algo/kkt-systems")}>KKT systems</Link> shows.</li>
                 <li><b>Conditioning.</b> On the central path <M x="d_i = t \lambda_i"/>. The weight of an active constraint in the barrier Hessian therefore grows as <M x="t^2"/>, whereas{" "}
@@ -422,14 +422,14 @@ const InteriorPoint = () => {
 
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>
-                The difficulty of warm starting matters for control, because consecutive MPC problems are nearly equal. Operator splitting methods such as
+                The difficulty of warm starting matters for control, because consecutive MPC problems are nearly equal. Operator splitting methods such as{" "}
                 <Link to={to("/algo/admm")}>ADMM</Link> (Stellato et al., 2020) and active-set methods exploit this better. The solver shown here uses dense matrices and reports
-                infeasibility only indirectly, by the divergence of the multipliers or the failure to converge within 40 iterations. The theory requires convexity, and <Link to={to("/algo/sqp")}>sequential quadratic programming</Link> solves nonconvex problems by a sequence of convex ones. For P with a negative eigenvalue the
+                infeasibility only indirectly, by the divergence of the multipliers or the failure to converge within 40 iterations. The theory requires convexity, and <Link to={to("/algo/sqp")}>sequential quadratic programming</Link> solves nonconvex problems by a sequence of convex ones. The same method with −log det as barrier solves <Link to={to("/algo/semidefinite-programming")}>semidefinite programs</Link>. For P with a negative eigenvalue the
                 matrix may be indefinite, and the iteration can approach a point that satisfies the KKT conditions without being a minimum.
             </p>} ko={<p>
                 연속한 MPC 문제는 서로 거의 같으므로 warm start가 어렵다는 점은 제어에서 중요한 한계이다. <Link to={to("/algo/admm")}>ADMM</Link>(Stellato et al., 2020)과 같은 operator splitting
                 방법이나 active-set 방법이 이 점을 더 잘 이용한다. 여기에 보인 solver는 dense matrix를 쓰며, infeasibility는 multiplier의 발산이나
-                40회 안에 수렴하지 못한 사실로 간접적으로만 알린다. 이론에는 convexity가 필요하다. Convex가 아닌 문제는 <Link to={to("/algo/sqp")}>sequential quadratic programming</Link>에서 convex QP를 차례로 풀어 다룬다. P에 음의 eigenvalue가 있으면 행렬이 indefinite일 수 있고, 최솟값이 아니면서 KKT 조건을
+                40회 안에 수렴하지 못한 사실로 간접적으로만 알린다. 이론에는 convexity가 필요하다. Convex가 아닌 문제는 <Link to={to("/algo/sqp")}>sequential quadratic programming</Link>에서 convex QP를 차례로 풀어 다룬다. Barrier로 −log det를 쓰면 같은 방법으로 <Link to={to("/algo/semidefinite-programming")}>semidefinite program</Link>을 풀 수 있다. P에 음의 eigenvalue가 있으면 행렬이 indefinite일 수 있고, 최솟값이 아니면서 KKT 조건을
                 만족하는 점으로 수렴할 수 있다.
             </p>}/>
 

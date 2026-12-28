@@ -84,7 +84,7 @@ def norm(v: Array) -> float:
 
 
 def support(low: Array, high: Array, y: Array) -> float:
-    """Largest y'z over l <= z <= u, infinite when y points towards a missing bound."""
+    """Largest y'z over l <= z <= u, infinite when y points toward a missing bound."""
     up, down = y > 0, y < 0
     return float(high[up] @ y[up]) + float(low[down] @ y[down])
 

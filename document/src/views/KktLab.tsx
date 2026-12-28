@@ -94,7 +94,7 @@ const KktLab = () => {
                 [t("positive, negative pivots", "양수 pivot, 음수 pivot"), `${found.d.filter((v) => v > 0).length}, ${found.d.filter((v) => v < 0).length}`],
                 [t("first input u₀", "첫 입력 u₀"), plan ? `${plan.x[0].toFixed(3)} N` : t("after the last column", "마지막 열을 소거한 뒤")],
             ]}/>
-            <Chart x={HORIZONS} start={2} log xLabel="horizon N" yLabel={t("multiplications of the factorisation", "분해에 필요한 곱셈 횟수")}
+            <Chart x={HORIZONS} start={2} log xLabel="horizon N" yLabel={t("multiplications of the factorization", "분해에 필요한 곱셈 횟수")}
                    series={NAMES.map((n, i) => ({name: titles[n], slot: ([1, 3, 2] as const)[i], values: growth[i]}))}/>
             <p className="hint">{t(
                 "Figure 1. KKT matrix of linear quadratic control of the cart-pole over N steps of 0.05 s, permuted into the selected order. Blue: entries of K. Orange: fill-in created so far. Flat: eliminated rows and columns. After the last column the solution is known: the red arrow is the first input and the transparent carts are the planned states, which do not depend on the order.",

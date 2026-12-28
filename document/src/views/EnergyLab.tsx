@@ -74,7 +74,7 @@ const EnergyLab = () => {
                 <Slider name={t("bound on |w|", "|w|의 bound")} unit="N·m" value={level} range={[0, 12, 0.5]} onChange={setLevel}/>
                 <Slider name={t("start θ₀", "시작 θ₀")} unit="rad" value={start} range={[-1.5, 1.5, 0.1]} onChange={setStart}/>
                 <Slider name="kₚ" value={gains.kp} range={[12, 40, 1]} onChange={(kp) => setGains({...gains, kp})}/>
-                <Slider name="k_d" value={gains.kd} range={[0.5, 12, 0.5]} onChange={(kd) => setGains({...gains, kd})}/>
+                <Slider name={<>k<sub>d</sub></>} value={gains.kd} range={[0.5, 12, 0.5]} onChange={(kd) => setGains({...gains, kd})}/>
             </div>
             <Toggle name={t(`torque limited to ${LIMIT} N·m`, `torque를 ${LIMIT} N·m로 제한`)} value={limited} onChange={setLimited}/>
             <Readout items={[

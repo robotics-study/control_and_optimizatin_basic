@@ -17,7 +17,7 @@ const Descent = () => {
     return (
         <>
             <T en={<p>
-                Without constraints, minimising a smooth convex function means solving ∇f(x) = 0. For a quadratic this is one linear system. For other functions it is a
+                Without constraints, minimizing a smooth convex function means solving ∇f(x) = 0. For a quadratic this is one linear system. For other functions it is a
                 system of nonlinear equations that is solved by iteration. This page derives gradient descent and Newton's method, proves how fast they converge, and
                 measures both on the functions of the earlier page (Boyd and Vandenberghe, 2004, chapter 9). The next page adds
                 equality constraints to the Newton step, and <Link to={to("/algo/interior-point")}>interior-point methods</Link> reduce problems with inequalities to it.
@@ -61,7 +61,7 @@ const Descent = () => {
             ]}/>
             <T en={<p>
                 The inequality is necessary: by the first-order condition, <M x="f(x + t \Delta x) \ge f(x) + t \nabla f(x)^\top \Delta x"/>, so a direction with a
-                nonnegative product never decreases f. An exact line search minimises f along the ray. It is used when this one-dimensional problem has a cheap
+                nonnegative product never decreases f. An exact line search minimizes f along the ray. It is used when this one-dimensional problem has a cheap
                 solution. In general the step size comes from backtracking (Armijo, 1966). Starting at t = 1, t is multiplied by β until the decrease reaches the
                 fraction α of the linear prediction:
             </p>} ko={<p>
@@ -159,13 +159,13 @@ const Descent = () => {
                 </p>}/>
             </Example>
             <T en={<p>
-                If m = 0, the linear rate is lost, but the method still converges when a minimiser exists.
-            </p>} ko={<p>m = 0이면 선형 수렴은 보장되지 않지만, minimiser가 있으면 여전히 수렴한다.</p>}/>
+                If m = 0, the linear rate is lost, but the method still converges when a minimizer exists.
+            </p>} ko={<p>m = 0이면 선형 수렴은 보장되지 않지만, minimizer가 있으면 여전히 수렴한다.</p>}/>
             <Theorem title={t("rate without strong convexity", "strong convexity가 없을 때의 수렴")}>
-                <T en={<p>Let f be convex and M-smooth on the whole space with a minimiser x*. For t = 1/M</p>}
-                   ko={<p>f가 전체 공간에서 convex이고 M-smooth이며 minimiser x*가 있다고 하자. t = 1/M이면 다음이 성립한다.</p>}/>
+                <T en={<p>Let f be convex and M-smooth on the whole space with a minimizer x*. For t = 1/M</p>}
+                   ko={<p>f가 전체 공간에서 convex이고 M-smooth이며 minimizer x*가 있다고 하자. t = 1/M이면 다음이 성립한다.</p>}/>
                 <Equation x="f(x^{(k)}) - p^\star \le \frac{M \lVert x^{(0)} - x^\star \rVert^2}{2k}" terms={[
-                    ["M", t("smoothness constant", "smoothness의 상수")], ["x^\\star", t("minimiser", "minimiser")], ["k", t("number of iterations", "반복 횟수")],
+                    ["M", t("smoothness constant", "smoothness의 상수")], ["x^\\star", t("minimizer", "minimizer")], ["k", t("number of iterations", "반복 횟수")],
                 ]}/>
             </Theorem>
             <Proof>
@@ -175,7 +175,7 @@ const Descent = () => {
                     한 step의 감소량과 1차 조건 <M x="f(x) \le p^\star + \nabla f(x)^\top (x - x^\star)"/>를 결합하고 완전제곱식으로 정리한다.
                 </p>}/>
                 <Equation x="f(x^+) - p^\star \le \nabla f(x)^\top (x - x^\star) - \tfrac{1}{2M} \lVert \nabla f(x) \rVert^2 = \tfrac{M}{2} \big( \lVert x - x^\star \rVert^2 - \lVert x^+ - x^\star \rVert^2 \big)" terms={[
-                    ["x^+", t("next iterate, x − ∇f(x)/M", "다음 iterate. x − ∇f(x)/M")], ["x^\\star, p^\\star", t("minimiser and minimum", "minimiser와 최솟값")], ["M", t("smoothness constant", "smoothness의 상수")],
+                    ["x^+", t("next iterate, x − ∇f(x)/M", "다음 iterate. x − ∇f(x)/M")], ["x^\\star, p^\\star", t("minimizer and minimum", "minimizer와 최솟값")], ["M", t("smoothness constant", "smoothness의 상수")],
                 ]}/>
                 <T en={<p>
                     Summed over k iterations the right side telescopes to at most <M x="\tfrac{M}{2} \lVert x^{(0)} - x^\star \rVert^2"/>. As f decreases in every step, the
@@ -195,7 +195,7 @@ const Descent = () => {
 
             <h2>Newton's method</h2>
             <T en={<p>
-                Gradient descent uses the slope only. Newton's method also uses the curvature: it minimises the second-order model of f around x,{" "}
+                Gradient descent uses the slope only. Newton's method also uses the curvature: it minimizes the second-order model of f around x,{" "}
                 <M x="\hat f(x + v) = f(x) + \nabla f(x)^\top v + \tfrac12 v^\top \nabla^2 f(x) v"/>. Setting the gradient with respect to v to zero gives
             </p>} ko={<p>
                 Gradient descent는 기울기만 쓴다. Newton's method는 curvature도 써서 x 주변에서 f의 2차 모델{" "}
@@ -424,7 +424,7 @@ const Descent = () => {
             <T en={<ul>
                 <li><b>Parameters.</b> α between 0.01 and 0.3 and β between 0.1 and 0.8 are usual (Boyd and Vandenberghe, 2004, section 9.2). Newton's method is insensitive to both, because the last
                     iterations take t = 1.</li>
-                <li><b>Linear system.</b> The Hessian is symmetric and positive definite, so a Cholesky factorisation with about n³/3 operations is used and never an explicit
+                <li><b>Linear system.</b> The Hessian is symmetric and positive definite, so a Cholesky factorization with about n³/3 operations is used and never an explicit
                     inverse. Banded or sparse Hessians reduce the cost.</li>
                 <li><b>Rounding.</b> Near the minimum the decrease λ²/2 falls below the rounding error of f, and the comparison in the line search becomes random. The
                     implementation stops on the predicted decrease, which is computed from the gradient and stays accurate, and limits t from below at 1e-12.</li>

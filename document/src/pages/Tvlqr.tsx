@@ -17,7 +17,7 @@ const Tvlqr = () => {
     return (
         <>
             <T en={<p>
-                LQR regulates a system at an equilibrium. A robot that swings up a pole, jumps or lands moves far away from any equilibrium and has to follow a planned trajectory instead. Linearising the dynamics along the plan gives matrices that change with time, and the finite-horizon LQR for these matrices gives a feedback gain for every step.
+                LQR regulates a system at an equilibrium. A robot that swings up a pole, jumps or lands moves far away from any equilibrium and has to follow a planned trajectory instead. Linearizing the dynamics along the plan gives matrices that change with time, and the finite-horizon LQR for these matrices gives a feedback gain for every step.
                 This page derives the time-varying LQR in discrete and in continuous time and applies it to the swing-up of the cart-pole. The plan comes from the page on <Link to={to("/algo/ilqr")}>iLQR</Link>, which uses the same recursion to find a trajectory.
             </p>} ko={<p>
                 LQR은 equilibrium에서 시스템을 안정화한다. 막대를 세우거나 점프하거나 착지하는 로봇은 equilibrium에서 멀리 떨어져 움직이므로, 계획한 trajectory를 따라가야 한다. 계획을 따라 dynamics를 선형화하면 시간에 따라 변하는 행렬을 얻고, 이 행렬에 대한 finite-horizon LQR에서 step마다 feedback gain이 나온다. 이 페이지에서는
@@ -31,7 +31,7 @@ const Tvlqr = () => {
                 Dynamics <M x="x_{k+1} = f(x_k, u_k)"/>와 k = 0, …, N의 계획 <M x="(x_k^d, u_k^d)"/>가 주어진다. 모든 step에서 <M x="x_{k+1}^d = f(x_k^d, u_k^d)"/>이면 계획이 dynamically feasible하다고 한다. 시작 상태, 모델, 환경이 계획과 다를 때에도 상태를 계획 가까이에 유지하는 feedback law를 구한다.
             </p>}/>
             <T en={<p>
-                Applying the planned inputs alone does not suffice. Near the upright state every deviation grows. A single LQR gain, designed at the upright state, does not suffice either, because it assumes the wrong effect of the force while the pole hangs. The linearisation has to follow the plan:
+                Applying the planned inputs alone does not suffice. Near the upright state every deviation grows. A single LQR gain, designed at the upright state, does not suffice either, because it assumes the wrong effect of the force while the pole hangs. The linearization has to follow the plan:
             </p>} ko={<p>
                 계획한 입력만 적용해서는 안 된다. Upright position 근처에서는 모든 deviation이 커지기 때문이다. Upright position에서 설계한 LQR gain 하나를 계속 쓰는 것도 충분하지 않다. 막대가 매달려 있을 때 힘이 미치는 영향을 잘못 가정하기 때문이다. 따라서 계획을 따라 선형화한다.
             </p>}/>
@@ -60,7 +60,7 @@ const Tvlqr = () => {
             <Proof>
                 <T en={<p>
                     The proof for the finite horizon on the page on <Link to={to("/algo/lqr")}>LQR</Link> applies step by step. Its induction uses the matrices of a single step only: if <M x="V_{k+1}(\tilde x) = \tilde x^\top S_{k+1}\tilde x"/>, completing the square with <M x="H_k = R + B_k^\top S_{k+1}B_k \succ 0"/> gives{" "}
-                    <M x="\tilde u^\top R\tilde u + V_{k+1}(A_k\tilde x + B_k\tilde u) = (\tilde u + K_k\tilde x)^\top H_k(\tilde u + K_k\tilde x) + \tilde x^\top A_k^\top S_{k+1}(A_k - B_kK_k)\tilde x"/>. The minimiser is <M x="\tilde u = -K_k\tilde x"/>, and adding <M x="\tilde x^\top Q\tilde x"/> gives <M x="S_k"/>. Nothing requires the matrices of different steps to be equal. ∎
+                    <M x="\tilde u^\top R\tilde u + V_{k+1}(A_k\tilde x + B_k\tilde u) = (\tilde u + K_k\tilde x)^\top H_k(\tilde u + K_k\tilde x) + \tilde x^\top A_k^\top S_{k+1}(A_k - B_kK_k)\tilde x"/>. The minimizer is <M x="\tilde u = -K_k\tilde x"/>, and adding <M x="\tilde x^\top Q\tilde x"/> gives <M x="S_k"/>. Nothing requires the matrices of different steps to be equal. ∎
                 </p>} ko={<p>
                     <Link to={to("/algo/lqr")}>LQR</Link> 페이지에 있는 finite horizon의 증명을 step마다 그대로 적용한다. 그 귀납법은 한 step의 행렬만 쓴다. <M x="V_{k+1}(\tilde x) = \tilde x^\top S_{k+1}\tilde x"/>이면 <M x="H_k = R + B_k^\top S_{k+1}B_k \succ 0"/>으로 completing the square를 하여{" "}
                     <M x="\tilde u^\top R\tilde u + V_{k+1}(A_k\tilde x + B_k\tilde u) = (\tilde u + K_k\tilde x)^\top H_k(\tilde u + K_k\tilde x) + \tilde x^\top A_k^\top S_{k+1}(A_k - B_kK_k)\tilde x"/>를 얻는다. Minimizer는 <M x="\tilde u = -K_k\tilde x"/>이고, <M x="\tilde x^\top Q\tilde x"/>를 더하면 <M x="S_k"/>가 된다. 서로 다른 step의 행렬이 같아야 한다는 조건은 어디에도 없다. ∎
@@ -243,7 +243,7 @@ def track(x, k):
 
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>
-                The guarantee concerns the linearised deviation. For large deviations the neglected terms and the force limit dominate, which produces the finite values of Table 2. The set of deviations that are recovered can be described by a level <M x="\tilde x^\top S_k\tilde x \le \rho_k"/> for every step, a so-called funnel. Tedrake et al. (2010) compute such levels with
+                The guarantee concerns the linearized deviation. For large deviations the neglected terms and the force limit dominate, which produces the finite values of Table 2. The set of deviations that are recovered can be described by a level <M x="\tilde x^\top S_k\tilde x \le \rho_k"/> for every step, a so-called funnel. Tedrake et al. (2010) compute such levels with
                 sums-of-squares programming and connect several stabilized trajectories to a tree.
             </p>} ko={<p>
                 보장되는 것은 선형화한 deviation에 대한 성질이다. Deviation이 크면 생략한 항과 힘의 제한이 결과를 좌우하며, 표 2의 값이 유한한 것은 이 때문이다. 회복할 수 있는 deviation의 집합은 step마다 <M x="\tilde x^\top S_k\tilde x \le \rho_k"/>인 영역으로 나타낼 수 있고, 이를 funnel이라고 한다. Tedrake et al.(2010)은 sums-of-squares programming으로 이

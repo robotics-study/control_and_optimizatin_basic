@@ -41,9 +41,9 @@ const build = (world: THREE.Group) => {
     const rim = Array.from({length: 73}, (_, i) => [TOP * Math.cos(i * 5 * DEGREE), TOP * Math.sin(i * 5 * DEGREE), TOP])
     const group = new THREE.Group()
     world.add(cone, trail(rim, 0.012, INK.blue), group,
-        arrow([0, 0, 0], [0, 0, TOP + 0.5], 0.012, INK.gray), label("(a + c)/√2", [0.75, 0, TOP + 0.5], 0.2),
-        arrow([0, 0, 0], [TOP + 0.3, 0, 0], 0.012, INK.gray), label("(a − c)/√2", [TOP + 0.2, 0, -0.25], 0.2),
-        arrow([0, 0, 0], [0, TOP + 0.3, 0], 0.012, INK.gray), label("√2 b", [0, TOP + 0.65, 0], 0.2))
+        arrow([0, 0, 0], [0, 0, TOP + 0.5], 0.012, INK.gray), label("(a + c)/√2", [0.9, 0, TOP + 0.55], 0.24),
+        arrow([0, 0, 0], [TOP + 0.3, 0, 0], 0.012, INK.gray), label("(a − c)/√2", [TOP + 0.1, 0, -0.25], 0.24),
+        arrow([0, 0, 0], [0, TOP + 0.3, 0], 0.012, INK.gray), label("√2 b", [0.45, TOP + 0.3, 0], 0.24))
     return {
         show: ({tilt, angle, found}: State) => {
             const {normal, along, cost} = frame(tilt, angle)
@@ -66,7 +66,7 @@ const show = (v: number) => (Math.abs(v) < 5e-4 ? 0 : v).toFixed(3)
 
 const ConeLab = () => {
     const t = useTr()
-    const [tilt, setTilt] = useState(30)
+    const [tilt, setTilt] = useState(20)
     const [angle, setAngle] = useState(120)
     const state = useMemo<State>(() => ({tilt: tilt * DEGREE, angle: angle * DEGREE, found: solve(section(tilt * DEGREE, angle * DEGREE))}), [tilt, angle])
     const {found} = state
@@ -81,7 +81,7 @@ const ConeLab = () => {
     const values = (m: Vector) => eigen(fromCoordinates(m)).values.map(show).join(", ")
     return (
         <div className="lab">
-            <Figure view={{from: [5.6, -5.4, 4.6], target: [0, 0, 1.15]}} build={build} state={state}
+            <Figure view={{from: [2.6, -7.6, 4.2], target: [0.2, 0, 1.05]}} build={build} state={state}
                     label={t("Cone of positive semidefinite 2 by 2 matrices cut by a plane", "평면으로 자른 positive semidefinite 2×2 matrix의 cone")}/>
             <div className="sliders">
                 <Slider name={t("tilt of the plane", "평면의 기울기")} unit="°" value={tilt} range={[0, 75, 5]} onChange={setTilt}/>

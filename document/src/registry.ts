@@ -47,7 +47,7 @@ export const SECTIONS: SectionInfo[] = [
     {
         id: "optimal", title: same("Optimal Control and Trajectory Optimization"), body: lazy(() => import("./pages/intro/Optimal")),
         desc: {
-            en: "Policies and trajectories that minimise a cost over time: dynamic programming, LQR and iLQR.",
+            en: "Policies and trajectories that minimize a cost over time: dynamic programming, LQR and iLQR.",
             ko: "시간에 걸친 비용을 최소로 하는 policy와 trajectory. Dynamic programming, LQR, iLQR을 다룬다.",
         },
     },
@@ -162,7 +162,7 @@ export const PAGES: PageInfo[] = [
         slug: "kkt-systems", section: "algorithms", title: same("Equality Constraints and KKT Systems"), body: lazy(() => import("./pages/KktSystems")),
         topics: ["KKT systems", "Sparsity"], source: source("convex/kkt", "kkt"),
         blurb: {
-            en: "Newton's method with equality constraints, the factorisation of the KKT matrix, and the fill-in of an optimal control problem for three elimination orders.",
+            en: "Newton's method with equality constraints, the factorization of the KKT matrix, and the fill-in of an optimal control problem for three elimination orders.",
             ko: "등식 제약이 있는 Newton's method, KKT matrix의 분해, 최적 제어 문제를 세 가지 순서로 소거할 때 생기는 fill-in.",
         },
     },
@@ -210,7 +210,7 @@ export const PAGES: PageInfo[] = [
         slug: "linear-systems", section: "feedback", title: same("Linear Systems and Discretization"), body: lazy(() => import("./pages/LinearSystems")),
         topics: ["Matrix exponential", "Zero-order hold"], source: source("control/linear", "linear"),
         blurb: {
-            en: "The matrix exponential, the modes of the linearised cart-pole, and exact discretisation compared with the Euler and RK4 methods.",
+            en: "The matrix exponential, the modes of the linearized cart-pole, and exact discretization compared with the Euler and RK4 methods.",
             ko: "Matrix exponential과 선형화한 cart-pole의 mode. 정확한 discretization을 Euler, RK4와 비교한다.",
         },
     },
@@ -218,7 +218,7 @@ export const PAGES: PageInfo[] = [
         slug: "stability", section: "feedback", title: {en: "State Space and Lyapunov Stability", ko: "State Space와 Lyapunov Stability"}, body: lazy(() => import("./pages/Stability")),
         topics: ["Lyapunov"], source: source("control/stability", "stability"),
         blurb: {
-            en: "Linearisation and Lyapunov functions, and the region of attraction of a pendulum with limited torque.",
+            en: "Linearization and Lyapunov functions, and the region of attraction of a pendulum with limited torque.",
             ko: "Linearization과 Lyapunov function, torque가 제한된 pendulum의 region of attraction.",
         },
     },
@@ -346,8 +346,16 @@ export const PAGES: PageInfo[] = [
         slug: "ilqr", section: "optimal", title: {en: "Iterative LQR (iLQR)", ko: "iLQR"}, body: lazy(() => import("./pages/Ilqr")),
         topics: ["iLQR", "Trajectory optimization"], source: source("control/ilqr", "ilqr"),
         blurb: {
-            en: "Trajectory optimisation for nonlinear dynamics: the swing-up of a cart-pole, optimised in the browser.",
+            en: "Trajectory optimization for nonlinear dynamics: the swing-up of a cart-pole, optimized in the browser.",
             ko: "비선형 dynamics의 trajectory optimization. Cart-pole swing-up을 브라우저에서 최적화한다.",
+        },
+    },
+    {
+        slug: "direct-transcription", section: "optimal", title: same("Direct Transcription and Collocation"), body: lazy(() => import("./pages/Collocation")),
+        topics: ["Direct collocation", "Multiple shooting", "Mesh refinement"], source: source("control/transcription", "transcription"),
+        blurb: {
+            en: "Optimal control as a nonlinear program with the states as unknowns: order of accuracy, sparsity, multipliers and costate, and a swing-up on a short track.",
+            ko: "상태까지 미지수로 두고 optimal control을 nonlinear program으로 푸는 방법. 정확도의 차수, sparsity, multiplier와 costate의 관계, 짧은 track에서의 swing-up을 다룬다.",
         },
     },
     {
@@ -356,6 +364,22 @@ export const PAGES: PageInfo[] = [
         blurb: {
             en: "A QP at every sampling instant: horizon, terminal cost and soft constraints, compared with a saturated LQR on a short track.",
             ko: "Sampling instant마다 푸는 QP. Horizon, terminal cost, soft constraint를 다루고 짧은 트랙에서 saturated LQR과 비교한다.",
+        },
+    },
+    {
+        slug: "mpc-invariant-sets", section: "mpc", title: same("Invariant Sets, Feasibility and Stability of MPC"), body: lazy(() => import("./pages/InvariantSets")),
+        topics: ["Invariant sets", "Recursive feasibility"], source: source("control/invariant", "invariant"),
+        blurb: {
+            en: "Predecessor sets, the maximal admissible set and N-step feasible sets as polytopes, the choice of terminal ingredients, and the stability proof of MPC.",
+            ko: "Polytope로 구하는 predecessor set, maximal admissible set, N-step feasible set. Terminal cost와 terminal set의 선택, MPC의 안정성 증명.",
+        },
+    },
+    {
+        slug: "nonlinear-mpc", section: "mpc", title: same("Nonlinear MPC"), body: lazy(() => import("./pages/NonlinearMpc")),
+        topics: ["Nonlinear MPC", "Real-time iteration"], source: source("control/nonlinear_mpc", "nonlinearMpc"),
+        blurb: {
+            en: "Gauss-Newton SQP and the real-time iteration with one QP per sample, for the swing-up of a cart-pole that is pushed on the way.",
+            ko: "Gauss-Newton SQP와 sample마다 QP를 하나만 푸는 real-time iteration. 도중에 밀리는 cart-pole의 swing-up에 적용한다.",
         },
     },
     {
@@ -370,7 +394,7 @@ export const PAGES: PageInfo[] = [
         slug: "feedback-linearization", section: "nonlinear", title: same("Feedback Linearization"), body: lazy(() => import("./pages/FeedbackLinearization")),
         topics: ["Relative degree", "Normal form", "Zero dynamics"], source: source("control/feedback_linearization", "feedbackLinearization"),
         blurb: {
-            en: "Cancelling nonlinear terms with the input, the part of the state that this leaves uncontrolled, and the effect of a wrong mass.",
+            en: "Canceling nonlinear terms with the input, the part of the state that this leaves uncontrolled, and the effect of a wrong mass.",
             ko: "입력으로 비선형 항을 상쇄하는 방법. 이때 제어되지 않고 남는 상태와 질량 오차의 영향을 다룬다.",
         },
     },

@@ -241,14 +241,14 @@ const Sqp = () => {
             <T en={<p>
                 One Newton step on these equations costs one linear system. Eliminating the changes of s and z as for the <Link to={to("/algo/interior-point")}>quadratic program</Link> leaves a KKT matrix with <M x="H + G^\top \operatorname{diag}(z_i/s_i) G"/> in the upper left block. The step is shortened so that s and z stay positive, and a merit function or a
                 filter controls its acceptance (Wächter and Biegler, 2006). The derivatives are evaluated once per linear system, whereas SQP evaluates them once per quadratic program. The method is therefore preferred if derivatives are cheap and constraints are numerous. SQP is preferred if function evaluations are expensive or if a good initial point and initial multipliers are
-                known, as in nonlinear <Link to={to("/algo/mpc")}>MPC</Link>, because near a solution the first quadratic program already identifies the active constraints. The nonlinear interior-point method is described here for comparison and is not implemented in this repository.
+                known, as in <Link to={to("/algo/nonlinear-mpc")}>nonlinear MPC</Link>, because near a solution the first quadratic program already identifies the active constraints. The nonlinear interior-point method is described here for comparison and is not implemented in this repository.
             </p>} ko={<p>
                 이 방정식의 Newton step 하나는 연립 방정식을 한 번 풀면 된다. <Link to={to("/algo/interior-point")}>Quadratic program</Link>에서와 같이 s와 z의 변화량을 소거하면 왼쪽 위 블록이 <M x="H + G^\top \operatorname{diag}(z_i/s_i) G"/>인 KKT matrix가 남는다. s와 z가 양수로 유지되도록 step을 줄이고, merit function이나 filter로 step을 받아들일지
-                정한다(Wächter and Biegler, 2006). 도함수를 연립 방정식마다 한 번 계산하므로, quadratic program마다 한 번 계산하는 SQP와 다르다. 따라서 도함수 계산이 싸고 제약이 많으면 이 방법이 유리하다. 함수 계산이 비싸거나 nonlinear <Link to={to("/algo/mpc")}>MPC</Link>처럼 좋은 초깃값과 multiplier를 알고 있으면 SQP가 유리하다. 해 근처에서는 첫
+                정한다(Wächter and Biegler, 2006). 도함수를 연립 방정식마다 한 번 계산하므로, quadratic program마다 한 번 계산하는 SQP와 다르다. 따라서 도함수 계산이 싸고 제약이 많으면 이 방법이 유리하다. 함수 계산이 비싸거나 <Link to={to("/algo/nonlinear-mpc")}>nonlinear MPC</Link>처럼 좋은 초깃값과 multiplier를 알고 있으면 SQP가 유리하다. 해 근처에서는 첫
                 quadratic program에서 이미 active constraint가 정해지기 때문이다. Nonlinear interior-point method는 비교를 위해 설명한 것이며 이 저장소에는 구현하지 않았다.
             </p>}/>
 
-            <h2>{t("Demo", "데모")}</h2>
+            <h2>Demo</h2>
             <T en={<p>
                 A Husky with an enlarged radius of 0.2 m moves in a corridor from (0, 0) to (4.2, 0) past two obstacles. The unknowns are N − 1 = 13 points <M x="p_k"/> between start and goal. The cost <M x="\tfrac{N}{2} \sum_k \lVert p_{k+1} - p_k \rVert^2"/> penalizes long and uneven segments. The constraints are{" "}
                 <M x="r_i^2 - \lVert p_k - o_i \rVert^2 \le 0"/> for each obstacle, whose radius <M x="r_i"/> includes that of the robot, and bounds on <M x="|y_k|"/>. There are 26 variables and 52 inequalities. The function <M x="r_i^2 - \lVert p - o_i \rVert^2"/> is concave, so its linearization overestimates it. Every point that satisfies the linearized
@@ -277,7 +277,7 @@ const Sqp = () => {
                 </tbody>
             </table>
             <T en={<p>
-                Three different local minima appear for the same problem. For the bend 0.3 the KKT residuals are 0.3, 0.3, 5, 0.8, 0.2, 8 × 10⁻³, 2 × 10⁻⁵ and 2 × 10⁻⁹. They grow while the active constraints are still changing and decrease quadratically afterwards.
+                Three different local minima appear for the same problem. For the bend 0.3 the KKT residuals are 0.3, 0.3, 5, 0.8, 0.2, 8 × 10⁻³, 2 × 10⁻⁵ and 2 × 10⁻⁹. They grow while the active constraints are still changing and decrease quadratically afterward.
             </p>} ko={<p>
                 같은 문제에서 서로 다른 local minimum 세 개가 나온다. 휨이 0.3일 때 KKT residual은 0.3, 0.3, 5, 0.8, 0.2, 8 × 10⁻³, 2 × 10⁻⁵, 2 × 10⁻⁹이다. Active constraint가 바뀌는 동안에는 커지기도 하고, 정해진 뒤에는 quadratic convergence를 보인다.
             </p>}/>
@@ -307,7 +307,7 @@ const Sqp = () => {
                 <li><b>구현.</b> 여기서는 quadratic program을 dense matrix로 풀며 trajectory 문제의 구조를 이용하지 않는다. <Link to={to("/algo/kkt-systems")}>KKT Systems</Link> 페이지의 stage별 소거를 쓰면 계산량이 horizon의 세제곱이 아니라 horizon에 비례한다.</li>
             </ul>}/>
 
-            <h2>{t("Implementation", "구현")}</h2>
+            <h2>Implementation</h2>
             <Source files={[{path: "python/copt/convex/sqp.py", code: python}, {path: "python/copt/control/detour.py", code: detour}, {path: "document/src/engine/sqp.ts", code: typescript}]}/>
             <References works={["nocedal", "sequential", "han", "maratos", "snopt", "ipopt", "hock"]}/>
         </>

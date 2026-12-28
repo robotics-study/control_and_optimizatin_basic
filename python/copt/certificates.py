@@ -17,7 +17,7 @@ from copt.control.invariant import (
 from copt.control.lqr import lqr
 from copt.control.plants import pendulum, rk4
 from copt.convex import sdp
-from copt.convex.polytope import Polytope, area, vertices
+from copt.convex.polytope import Polytope, area, box, vertices
 from copt.convex.symmetric import eigen
 from copt.noise import Noise
 from copt.types import Array
@@ -107,6 +107,39 @@ def set_sizes() -> None:
         print(f"{name} | {last} | {len(mpc.terminal.h)} | {' '.join(areas)} | {' '.join(rows)}")
 
 
+def ellipse_area(p: Array, allowed: Polytope) -> float:
+    """Area of the largest set x'Px <= c in the polytope."""
+    inverse = np.linalg.inv(p)
+    level = min(h**2 / float(g @ inverse @ g) for g, h in zip(allowed.G, allowed.h, strict=True))
+    return float(np.pi * level / np.sqrt(np.linalg.det(p)))
+
+
+def terminal_choices() -> None:
+    print("system | area of the largest ellipse, of O | "
+          "area of X_N for N = 2, 5, 10, 20 with O, with the origin")
+    for name, make in (("cart", scenarios.cart), ("pendulum", scenarios.leaning)):
+        mpc = make(1)
+        c = mpc.plant
+        allowed = closed(c, lqr(c.a, c.b, mpc.q, mpc.r).K)
+        origin = box(np.full(2, -1e-4), np.full(2, 1e-4))
+        rows = [[f"{area(feasible_sets(c, end, 20)[n]):.3f}" for n in (2, 5, 10, 20)]
+                for end in (mpc.terminal, origin)]
+        print(f"{name} | {ellipse_area(mpc.end, allowed):.3f} {area(mpc.terminal):.3f} | "
+              f"{' '.join(rows[0])} | {' '.join(rows[1])}")
+
+
+def input_weights() -> None:
+    print("system | R over its nominal value | gain | last step of O | area of O")
+    for name, make in (("cart", scenarios.cart), ("pendulum", scenarios.leaning)):
+        mpc = make(1)
+        c = mpc.plant
+        for factor in (0.1, 1.0, 10.0, 100.0):
+            k = lqr(c.a, c.b, mpc.q, factor * mpc.r).K
+            largest, last = maximal_admissible(c.a - c.b @ k, closed(c, k))
+            print(f"{name} | {factor:g} | {k[0, 0]:.2f} {k[0, 1]:.2f} | {last} | "
+                  f"{area(largest):.3f}")
+
+
 def horizons_and_terminal_sets() -> None:
     print("N | steps without terminal set | steps with it | costs of both, start (-1.5, 0)")
     for n in HORIZONS:
@@ -187,5 +220,6 @@ def nonlinear_plant() -> None:
 
 TABLES: tuple[Callable[[], None], ...] = (
     perturbed_gaps, eigenvalue_programs, uncertain_lengths, certified_ranges,
-    set_sizes, horizons_and_terminal_sets, lost_starts, value_decrease, nonlinear_plant,
+    set_sizes, terminal_choices, input_weights, horizons_and_terminal_sets, lost_starts,
+    value_decrease, nonlinear_plant,
 )

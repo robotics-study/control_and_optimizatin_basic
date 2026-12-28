@@ -15,7 +15,7 @@ export const pyramid = (mu: number): Matrix => {
     return [[1, 0, -side], [-1, 0, -side], [0, 1, -side], [0, -1, -side]]
 }
 
-// Smallest forces that balance gravity and an external push acting at the centre of mass.
+// Smallest forces that balance gravity and an external push acting at the center of mass.
 export const stance = (com: Vector, push: Vector, mu: number, feet: number[]): Problem => {
     const n = 3 * feet.length
     const arms = feet.map((i) => cross(FEET[i].map((v, j) => v - com[j])))

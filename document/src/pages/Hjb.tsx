@@ -21,7 +21,7 @@ const Hjb = () => {
         <>
             <T en={<p>
                 The introduction of this section derives the Bellman equation for discrete steps. A robot moves in continuous time, and its input can change at every instant. This page derives the corresponding equation for continuous time, the Hamilton–Jacobi–Bellman (HJB) equation. Its solution gives the optimal
-                feedback for every state, also for nonlinear dynamics and limited inputs. The page then explains why a solution in the classical sense often does not exist, which generalised solution replaces it, and how it is computed on a grid. The example is the swing-up of a pendulum whose motor is too weak to lift it directly.
+                feedback for every state, also for nonlinear dynamics and limited inputs. The page then explains why a solution in the classical sense often does not exist, which generalized solution replaces it, and how it is computed on a grid. The example is the swing-up of a pendulum whose motor is too weak to lift it directly.
             </p>} ko={<p>
                 이 대분류의 소개 페이지에서는 step이 discrete인 경우의 Bellman equation을 유도했다. 로봇은 continuous time에서 움직이고 입력도 매 순간 바뀔 수 있다. 이 페이지에서는 이에 해당하는 식인 Hamilton–Jacobi–Bellman(HJB) equation을 유도한다. 이 식의 해를 알면 dynamics가 비선형이고
                 입력이 제한되어 있어도 모든 상태에서 최적 feedback을 얻는다. 이어서 고전적인 의미의 해가 존재하지 않는 경우가 많은 이유와 이를 대신하는 일반화된 해, 그리고 격자에서 해를 계산하는 방법을 설명한다. 예제는 모터가 약해서 곧바로 들어 올릴 수 없는 pendulum의 swing-up이다.
@@ -76,7 +76,7 @@ const Hjb = () => {
                 의존하며, 같은 방법으로 −∂V/∂t = min<sub>u</sub>{"{"}ℓ + ∇Vᵀf{"}"}, V(x, T) = φ(x)를 얻는다. 비용에 discount e<sup>−αt</sup>를 곱하면 우변이 0 대신 αV가 된다.
             </p>}/>
             <T en={<p>
-                For dynamics that are affine in the input, f = a(x) + B(x)u, and the cost ℓ = q(x) + uᵀRu with R ≻ 0 and no input limit, the minimiser follows from setting the gradient 2Ru + Bᵀ∇V to zero:
+                For dynamics that are affine in the input, f = a(x) + B(x)u, and the cost ℓ = q(x) + uᵀRu with R ≻ 0 and no input limit, the minimizer follows from setting the gradient 2Ru + Bᵀ∇V to zero:
             </p>} ko={<p>
                 Dynamics가 입력에 대해 affine, 즉 f = a(x) + B(x)u이고 비용이 ℓ = q(x) + uᵀRu(R ≻ 0)이며 입력에 제한이 없으면, gradient 2Ru + Bᵀ∇V를 0으로 두어 minimizer를 구한다.
             </p>}/>
@@ -123,7 +123,7 @@ const Hjb = () => {
                 </p>}/>
             </Proof>
             <T en={<p>
-                The condition that the closed loop converges cannot be omitted. For <M x="\dot x = x + u"/> and ℓ = u² the function W = px² gives min<sub>u</sub>{"{"}u² + 2px(x + u){"}"} = (2p − p²)x², so both p = 0 and p = 2 solve the equation. For p = 0 the feedback is u = 0. It costs nothing, but the state diverges, because the cost does not observe it. For p = 2 the feedback u = −2x stabilises the system, and 2x² is the
+                The condition that the closed loop converges cannot be omitted. For <M x="\dot x = x + u"/> and ℓ = u² the function W = px² gives min<sub>u</sub>{"{"}u² + 2px(x + u){"}"} = (2p − p²)x², so both p = 0 and p = 2 solve the equation. For p = 0 the feedback is u = 0. It costs nothing, but the state diverges, because the cost does not observe it. For p = 2 the feedback u = −2x stabilizes the system, and 2x² is the
                 smallest cost of any input that brings the state to 0. The HJB equation alone does not select the solution.
             </p>} ko={<p>
                 Closed loop가 수렴한다는 조건은 생략할 수 없다. <M x="\dot x = x + u"/>, ℓ = u²에 W = px²을 대입하면 min<sub>u</sub>{"{"}u² + 2px(x + u){"}"} = (2p − p²)x²이므로 p = 0과 p = 2가 모두 해이다. p = 0이면 feedback은 u = 0이다. 비용은 들지 않지만 상태는 발산하며, 비용에 상태가 나타나지 않으므로 이를 알 수 없다. p = 2이면 u = −2x가 시스템을 안정화하고, 2x²은
@@ -156,7 +156,7 @@ const Hjb = () => {
                 <T en={<ul>
                     <li>Here F = |p| − 1. For V = 1 − |x| and x₀ = 0, a smooth φ touching from above satisfies |φ′(0)| ≤ 1, so F ≤ 0 as required. No smooth φ touches from below, because φ′(0) would have to be at least 1 (from the left) and at most −1 (from the right). The condition for a supersolution is void. V is a viscosity solution.</li>
                     <li>For W = |x| − 1 the roles are exchanged. The constant φ = −1 touches W from below at 0, and F = |0| − 1 = −1 &lt; 0 violates the condition for a supersolution. W is rejected. In the same way every kink that points downwards is excluded, and 1 − |x| is the only remaining zigzag line.</li>
-                    <li>The name comes from the regularised equation −εV″ + |V′| − 1 = 0, in which the second derivative acts like the viscosity of a fluid. Its smooth solution is V<sub>ε</sub> = 1 − |x| + ε(e<sup>−1/ε</sup> − e<sup>−|x|/ε</sup>), as substitution shows: for x &gt; 0, V<sub>ε</sub>′ = −1 + e<sup>−x/ε</sup> and −εV<sub>ε</sub>″ = e<sup>−x/ε</sup>. For ε → 0 it converges to 1 − |x| and not to any other zigzag line.</li>
+                    <li>The name comes from the regularized equation −εV″ + |V′| − 1 = 0, in which the second derivative acts like the viscosity of a fluid. Its smooth solution is V<sub>ε</sub> = 1 − |x| + ε(e<sup>−1/ε</sup> − e<sup>−|x|/ε</sup>), as substitution shows: for x &gt; 0, V<sub>ε</sub>′ = −1 + e<sup>−x/ε</sup> and −εV<sub>ε</sub>″ = e<sup>−x/ε</sup>. For ε → 0 it converges to 1 − |x| and not to any other zigzag line.</li>
                 </ul>} ko={<ul>
                     <li>여기서는 F = |p| − 1이다. V = 1 − |x|, x₀ = 0에서 위에서 접하는 매끄러운 φ는 |φ′(0)| ≤ 1이므로 F ≤ 0이 성립한다. 아래에서 접하는 매끄러운 φ는 없다. φ′(0)이 왼쪽 조건으로는 1 이상, 오른쪽 조건으로는 −1 이하여야 하기 때문이다. 따라서 supersolution의 조건은 확인할 것이 없고, V는 viscosity solution이다.</li>
                     <li>W = |x| − 1에서는 반대가 된다. 상수 함수 φ = −1이 0에서 W에 아래에서 접하고, F = |0| − 1 = −1 &lt; 0이므로 supersolution의 조건을 만족하지 않는다. 그래서 W는 제외된다. 마찬가지로 아래로 뾰족한 꺾인 점은 모두 제외되고, 꺾은선 가운데 1 − |x|만 남는다.</li>

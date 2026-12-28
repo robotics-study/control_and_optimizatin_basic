@@ -17,7 +17,7 @@ const LeastSquares = () => {
     return (
         <>
             <T en={<p>
-                Parameters of a robot are usually obtained from more measurements than there are unknowns. The equations then contradict each other, and an estimate minimises a
+                Parameters of a robot are usually obtained from more measurements than there are unknowns. The equations then contradict each other, and an estimate minimizes a
                 function of the residuals. The <Link to={to("/algo/convex-problems")}>previous page</Link> classified such problems as QPs or LPs. This page treats the sum of squares,
                 which has a solution in closed form, and answers three questions: how the solution is computed accurately, how uncertain it is, and what to change when the data determine
                 it poorly or contain outliers.
@@ -61,8 +61,8 @@ const LeastSquares = () => {
             <h2>{t("Normal Equations and Projection", "Normal equation과 projection")}</h2>
             <Theorem title={t("projection theorem", "projection theorem")}>
                 <T en={<p>
-                    x minimises <M x="\lVert Ax - y \rVert_2"/> if and only if its residual is orthogonal to every column of A. A minimiser always exists, the vector Ax is the same for all
-                    minimisers, and x is unique exactly when the columns of A are linearly independent.
+                    x minimizes <M x="\lVert Ax - y \rVert_2"/> if and only if its residual is orthogonal to every column of A. A minimizer always exists, the vector Ax is the same for all
+                    minimizers, and x is unique exactly when the columns of A are linearly independent.
                 </p>} ko={<p>
                     x가 <M x="\lVert Ax - y \rVert_2"/>를 최소화할 필요충분조건은 residual이 A의 모든 열과 직교하는 것이다. 최소점은 항상 존재하고 Ax는 모든 최소점에서 같다. x가 유일할 필요충분조건은 A의 열이 선형
                     독립인 것이다.
@@ -79,7 +79,7 @@ const LeastSquares = () => {
                     Az = Ax. If the columns are independent, this implies z = x. Otherwise any vector of the null space can be added to x.
                 </p><p>
                     Conversely, if <M x="g = A^\top(Ax - y) \ne 0"/>, then <M x="\lVert A(x - sg) - y \rVert^2 = \lVert Ax - y \rVert^2 - 2s \lVert g \rVert^2 + s^2 \lVert Ag \rVert^2"/> is smaller than at s = 0
-                    for small s &gt; 0, so x is no minimiser. A minimiser exists because the range of A is a closed convex set, onto which every point has a{" "}
+                    for small s &gt; 0, so x is no minimizer. A minimizer exists because the range of A is a closed convex set, onto which every point has a{" "}
                     <Link to={to("/algo/convex-sets")}>projection</Link>. ∎
                 </p></>} ko={<><p>
                     x가 식을 만족하고 z가 임의의 벡터라고 하자. <M x="Az - y = (Ax - y) + A(z - x)"/>이고 두 부분의 내적은 <M x="(z-x)^\top A^\top (Ax - y) = 0"/>이다. 따라서{" "}
@@ -115,7 +115,7 @@ const LeastSquares = () => {
                 </p>}/>
             </Example>
 
-            <h2>{t("Solution by QR Factorisation", "QR factorization으로 푸는 방법")}</h2>
+            <h2>{t("Solution by QR Factorization", "QR factorization으로 푸는 방법")}</h2>
             <T en={<p>
                 Solving the normal equations is cheap but loses accuracy, as shown below. An orthogonal transformation avoids forming <M x="A^\top A"/> (Golub, 1965). It uses{" "}
                 <M x="\lVert Q^\top v \rVert = \lVert v \rVert"/> for an orthogonal matrix Q, so the problem can be rotated without changing its solution.
@@ -161,7 +161,7 @@ const LeastSquares = () => {
                 좌표 <M x="z = V^\top x"/>에서 normal equation은 <M x="\sigma_i^2 z_i = \sigma_i u_i^\top y"/>로 분리된다. 따라서 열이 독립이 아닌 경우도 풀 수 있다.
             </p>}/>
             <Theorem title={t("minimum-norm solution", "minimum-norm solution")}>
-                <T en={<p>Among all minimisers of <M x="\lVert Ax - y \rVert"/> the shortest one is</p>} ko={<p><M x="\lVert Ax - y \rVert"/>의 최소점 가운데 길이가 가장 짧은 것은 다음과 같다.</p>}/>
+                <T en={<p>Among all minimizers of <M x="\lVert Ax - y \rVert"/> the shortest one is</p>} ko={<p><M x="\lVert Ax - y \rVert"/>의 최소점 가운데 길이가 가장 짧은 것은 다음과 같다.</p>}/>
                 <Equation x="x = A^+ y = \sum_{i=1}^{r} \frac{u_i^\top y}{\sigma_i} \, v_i" terms={[
                     ["A^+", t("new term: pseudoinverse of A", "새로 추가된 항. A의 pseudoinverse")], ["u_i, v_i, \\sigma_i", t("singular vectors and singular values", "singular vector와 singular value")],
                     ["r", t("rank of A", "A의 rank")], ["y", t("measured values", "측정값")],
@@ -197,7 +197,7 @@ const LeastSquares = () => {
                 <T en={<p>
                     Take the columns <M x="(1, \epsilon, 0)"/> and <M x="(1, 0, \epsilon)"/> with ε = 10⁻⁸. The exact product is{" "}
                     <M x="A^\top A = \begin{bmatrix} 1 + \epsilon^2 & 1 \\ 1 & 1 + \epsilon^2 \end{bmatrix}"/>, but 1 + 10⁻¹⁶ is rounded to 1 in double precision. The computed matrix is singular, although{" "}
-                    <M x="\kappa(A) = \sqrt{2 + \epsilon^2}/\epsilon \approx 1.4 \times 10^8"/> is far below 10¹⁶. For y = (2, ε, ε) the QR factorisation returns the solution (1, 1).
+                    <M x="\kappa(A) = \sqrt{2 + \epsilon^2}/\epsilon \approx 1.4 \times 10^8"/> is far below 10¹⁶. For y = (2, ε, ε) the QR factorization returns the solution (1, 1).
                 </p>} ko={<p>
                     ε = 10⁻⁸이고 두 열이 <M x="(1, \epsilon, 0)"/>, <M x="(1, 0, \epsilon)"/>이라고 하자. 정확한 곱은{" "}
                     <M x="A^\top A = \begin{bmatrix} 1 + \epsilon^2 & 1 \\ 1 & 1 + \epsilon^2 \end{bmatrix}"/>이지만 double precision에서는 1 + 10⁻¹⁶이 1로 반올림된다.{" "}
@@ -258,19 +258,19 @@ const LeastSquares = () => {
                 어떤 A에 대해서도 해가 유일하다.
             </p>}/>
             <Equation x="\begin{gathered} \min_x \; \lVert Ax - y \rVert^2 + \lambda \lVert x \rVert^2 = \left\lVert \begin{bmatrix} A \\ \sqrt\lambda \, I \end{bmatrix} x - \begin{bmatrix} y \\ 0 \end{bmatrix} \right\rVert^2, \\ x_\lambda = (A^\top A + \lambda I)^{-1} A^\top y = \sum_{i} \frac{\sigma_i^2}{\sigma_i^2 + \lambda} \cdot \frac{u_i^\top y}{\sigma_i} \, v_i \end{gathered}" terms={[
-                ["\\lambda", t("new term: weight of the regularisation, λ > 0", "새로 추가된 항. Regularization의 가중치. λ > 0")], ["x_\\lambda", t("ridge estimate", "ridge estimate")],
+                ["\\lambda", t("new term: weight of the regularization, λ > 0", "새로 추가된 항. Regularization의 가중치. λ > 0")], ["x_\\lambda", t("ridge estimate", "ridge estimate")],
                 ["\\tfrac{\\sigma_i^2}{\\sigma_i^2 + \\lambda}", t("factor between 0 and 1 that multiplies the component of the least-squares solution", "least-squares solution의 각 성분에 곱하는 0과 1 사이의 값")],
                 ["u_i, v_i, \\sigma_i", t("singular vectors and singular values of A", "A의 singular vector와 singular value")], ["I", t("identity matrix", "단위 행렬")],
             ]}/>
             <T en={<p>
                 Components with <M x="\sigma_i^2 \gg \lambda"/> remain almost unchanged. Components with <M x="\sigma_i^2 \ll \lambda"/>, which the data hardly determine, are pulled to zero. As λ → 0 the estimate tends to
-                the minimum-norm solution, and as λ → ∞ to zero. If a previous estimate <M x="\bar x"/> is known, <M x="\lambda \lVert x - \bar x \rVert^2"/> pulls towards it instead. This is the
+                the minimum-norm solution, and as λ → ∞ to zero. If a previous estimate <M x="\bar x"/> is known, <M x="\lambda \lVert x - \bar x \rVert^2"/> pulls toward it instead. This is the
                 maximum-a-posteriori estimate for a Gaussian prior with standard deviation <M x="s/\sqrt\lambda"/>.
             </p>} ko={<p>
                 <M x="\sigma_i^2 \gg \lambda"/>인 성분은 거의 바뀌지 않고, 데이터로 거의 결정되지 않는 <M x="\sigma_i^2 \ll \lambda"/>인 성분은 0에 가까워진다. λ → 0이면 minimum-norm solution으로, λ → ∞이면 0으로 간다. 이전 추정값{" "}
                 <M x="\bar x"/>를 알면 <M x="\lambda \lVert x - \bar x \rVert^2"/>를 써서 0 대신 그 값에 가까워지게 한다. 이는 표준 편차가 <M x="s/\sqrt\lambda"/>인 Gaussian prior에 대한 maximum-a-posteriori estimate이다.
             </p>}/>
-            <Theorem title={t("some regularisation always reduces the error", "작은 λ는 항상 오차를 줄인다")}>
+            <Theorem title={t("some regularization always reduces the error", "작은 λ는 항상 오차를 줄인다")}>
                 <T en={<p>
                     Let the columns be independent, <M x="x_\circ \ne 0"/> and <M x="\alpha_i = v_i^\top x_\circ"/>. The mean square error of the ridge estimate is
                 </p>} ko={<p>
@@ -279,7 +279,7 @@ const LeastSquares = () => {
                 <Equation x="E \lVert x_\lambda - x_\circ \rVert^2 = \sum_{i=1}^n \frac{s^2 \sigma_i^2 + \lambda^2 \alpha_i^2}{(\sigma_i^2 + \lambda)^2}" terms={[
                     ["E", t("expected value over the measurement errors", "측정 오차에 대한 기댓값")], ["x_\\circ", t("new term: true parameters", "새로 추가된 항. 실제 parameter")],
                     ["\\alpha_i", t("new term: component of the true parameters along vᵢ", "새로 추가된 항. 실제 parameter의 vᵢ 방향 성분")], ["s", t("standard deviation of the measurement error", "측정 오차의 표준 편차")],
-                    ["\\sigma_i, \\lambda", t("singular values and regularisation weight", "singular value와 regularization 가중치")],
+                    ["\\sigma_i, \\lambda", t("singular values and regularization weight", "singular value와 regularization 가중치")],
                 ]}/>
                 <T en={<p>
                     and it is smaller than the error of least squares for every <M x="0 < \lambda \le s^2/\lVert x_\circ \rVert^2"/>.
@@ -312,7 +312,7 @@ const LeastSquares = () => {
             <h2>{t("Outliers and the Huber Penalty", "Outlier와 Huber penalty")}</h2>
             <T en={<p>
                 Squaring gives a large residual a large influence. The <Link to={to("/algo/convex-problems")}>example with three distances</Link> on the previous page showed that the mean follows a single wrong
-                value without limit, whereas the median, the minimiser of the absolute values, does not. The absolute value, however, uses the small errors of the good measurements less efficiently.
+                value without limit, whereas the median, the minimizer of the absolute values, does not. The absolute value, however, uses the small errors of the good measurements less efficiently.
                 Huber (1964) combined the two:
             </p>} ko={<p>
                 제곱을 하면 큰 residual의 영향이 커진다. 앞 페이지의 <Link to={to("/algo/convex-problems")}>거리를 세 번 측정한 예제</Link>에서 평균은 잘못된 값 하나를 끝없이 따라가지만, 절댓값의 합을 최소화하는 median은 그렇지
@@ -324,7 +324,7 @@ const LeastSquares = () => {
             ]}/>
             <T en={<p>
                 Its derivative is r inside the threshold and ±M outside. A measurement therefore enters the optimality condition <M x="\sum_i \phi'(r_i) \, a_i = 0"/> with a force of at most M, however wrong
-                it is. For M → ∞ the problem is least squares, and for M → 0 the minimisation of <M x="\sum |r_i|"/>. The problem is convex and can be written as a QP. A shorter method uses
+                it is. For M → ∞ the problem is least squares, and for M → 0 the minimization of <M x="\sum |r_i|"/>. The problem is convex and can be written as a QP. A shorter method uses
                 weighted least squares:
             </p>} ko={<p>
                 도함수는 threshold 안에서 r, 밖에서 ±M이다. 따라서 측정값이 아무리 잘못되어도 optimality condition <M x="\sum_i \phi'(r_i) \, a_i = 0"/>에 들어가는 계수의 크기는 M을 넘지 않는다. M → ∞이면 least squares가 되고, M →
@@ -341,7 +341,7 @@ const LeastSquares = () => {
                 <T en={<p>
                     As a function of <M x="q = r^2"/> the penalty is q/2 up to M² and <M x="M\sqrt q - M^2/2"/> beyond. Its slope is 1/2 and then <M x="M/(2\sqrt q)"/>, which does not increase, so the
                     function is concave in q and lies below its tangent at <M x="q_i = r_i(x^{(k)})^2"/>. The slope of this tangent is <M x="w_i/2"/>, hence{" "}
-                    <M x="\phi(r) \le \phi(r_i^{(k)}) + \tfrac{w_i}{2} (r^2 - (r_i^{(k)})^2)"/> with equality at <M x="r = r_i^{(k)}"/>. The next iterate minimises the sum of the right-hand
+                    <M x="\phi(r) \le \phi(r_i^{(k)}) + \tfrac{w_i}{2} (r^2 - (r_i^{(k)})^2)"/> with equality at <M x="r = r_i^{(k)}"/>. The next iterate minimizes the sum of the right-hand
                     sides, so the sum of the left-hand sides does not exceed its old value. If the iterate does not move, the weighted normal equations hold at{" "}
                     <M x="x^{(k)}"/>. Because <M x="w_i r_i = \phi'(r_i)"/>, they are the optimality condition of the convex Huber problem. ∎
                 </p>} ko={<p>
@@ -416,7 +416,7 @@ def huber(A, y, M):
                 Reinsch, 1970), n이 클 때 더 빠르다.
             </p>}/>
 
-            <h2>{t("Demo", "데모")}</h2>
+            <h2>Demo</h2>
             <DemoBoundary><RegressionLab/></DemoBoundary>
             <T en={<p>
                 With widely spread speeds the cost surface is a bowl. When Δ is small it becomes a long valley: an increase of c by 2 N·m can be compensated by a decrease of b by 1 N·m·s/rad, because all
@@ -465,7 +465,7 @@ def huber(A, y, M):
                 <li><b>Errors in the regressors.</b> The derivation assumes that A is exact. If the measured speed contains an independent error of variance η², the slope tends to{" "}
                     <M x="b \operatorname{var}(\omega)/(\operatorname{var}(\omega) + \eta^2)"/> for many measurements, a value that is too small. More data do not remove this bias.</li>
                 <li><b>Wrong model.</b> Friction near zero speed does not follow c + bω, and c changes its sign with the direction of motion. Residuals that show a pattern when plotted against the speed indicate a missing regressor.</li>
-                <li><b>Nonlinear parameters.</b> If the parameters enter nonlinearly, the residual is linearised repeatedly, and each step is a least-squares problem of this page. See <Link to={to("/algo/nonlinear-least-squares")}>Nonlinear Least Squares and Trust Regions</Link>.</li>
+                <li><b>Nonlinear parameters.</b> If the parameters enter nonlinearly, the residual is linearized repeatedly, and each step is a least-squares problem of this page. See <Link to={to("/algo/nonlinear-least-squares")}>Nonlinear Least Squares and Trust Regions</Link>.</li>
             </ul>} ko={<ul>
                 <li><b>Regressor의 outlier.</b> 측정 하나의 영향은 <M x="\phi'(r_i) \, a_i"/>이다. Huber penalty는 첫째 인수만 제한한다. 속도 1, 2, 3, 4, 20 rad/s에서 마지막 torque만 5.4 대신 2.0 N·m로 잘못 측정하면, b는 0.25가 아니라
                     least squares에서 0.060, Huber(M = 0.067)에서 0.059가 된다. 멀리 떨어진 점이 직선을 끌어당겨 그 점의 residual이 작아지기 때문이다.</li>
@@ -475,7 +475,7 @@ def huber(A, y, M):
                 <li><b>비선형 parameter.</b> Parameter가 비선형으로 들어가면 residual을 반복하여 선형화한다. 이때 각 step이 이 페이지의 least squares가 된다. <Link to={to("/algo/nonlinear-least-squares")}>Nonlinear Least Squares and Trust Regions</Link>에서 다룬다.</li>
             </ul>}/>
 
-            <h2>{t("Implementation", "구현")}</h2>
+            <h2>Implementation</h2>
             <Source files={[{path: "python/copt/convex/regression.py", code: python}, {path: "document/src/engine/regression.ts", code: typescript}]}/>
             <References works={["boyd", "nocedal", "golub", "reinsch", "hestenes", "hoerl", "huber"]}/>
         </>

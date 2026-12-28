@@ -17,7 +17,7 @@ const Pid = () => {
     return (
         <>
             <T en={<p>
-                The page on Lyapunov stability analysed a given feedback law. This page designs one. The height z of a multirotor is measured, a target height is
+                The page on Lyapunov stability analyzed a given feedback law. This page designs one. The height z of a multirotor is measured, a target height is
                 given, and the thrust is to be chosen such that z reaches the target although the mass is known only approximately. The PID controller computes the
                 input from the present error, its integral and its derivative. It needs no model of the plant beyond a few gains. The page derives the role of each
                 term, the steady-state error and a choice of gains, and treats actuator saturation, which the textbook form ignores.
@@ -236,11 +236,11 @@ const Pid = () => {
             </p>}/>
             <Equation x="D(s) = -\frac{K_d s}{T_f s + 1} Z(s), \qquad d_k = d_{k-1} + \frac{h}{T_f + h} \Big( -\frac{z_k - z_{k-1}}{h} - d_{k-1} \Big)" terms={[
                 ["D(s)", t("derivative term of the thrust, here not the disturbance", "추력의 derivative 항. 여기서는 disturbance가 아니다")], ["T_f", t("new term: time constant of the derivative filter, 0.02 s", "새로 추가된 항. derivative filter의 time constant. 0.02 s")],
-                ["d_k", t("new term: filtered rate at sample k, multiplied by the derivative gain afterwards", "새로 추가된 항. sample k에서 filter를 거친 속도의 음수. 뒤에 derivative gain을 곱한다")], ["h", t("sampling period", "sampling period")], ["z_k, Z(s)", t("measured height and its transform", "측정한 높이와 그 transform")],
+                ["d_k", t("new term: filtered rate at sample k, multiplied by the derivative gain afterward", "새로 추가된 항. sample k에서 filter를 거친 속도의 음수. 뒤에 derivative gain을 곱한다")], ["h", t("sampling period", "sampling period")], ["z_k, Z(s)", t("measured height and its transform", "측정한 높이와 그 transform")],
             ]}/>
             <T en={<p>
                 The recursion follows from <M x="T_f \dot d + d = v"/> with the raw rate v, when the derivative is replaced by the backward difference:{" "}
-                <M x="T_f (d_k - d_{k-1})/h + d_k = v_k"/>, solved for d<sub>k</sub>. At high frequency the magnitude stays below K<sub>d</sub>/T<sub>f</sub> = 4/0.02 = 200 N per metre. A filtered
+                <M x="T_f (d_k - d_{k-1})/h + d_k = v_k"/>, solved for d<sub>k</sub>. At high frequency the magnitude stays below K<sub>d</sub>/T<sub>f</sub> = 4/0.02 = 200 N per meter. A filtered
                 derivative of the error would still react to a step of 3 m with 600 N, while the motors supply at most 20 N. The filter also delays the useful signal. Its phase lag
                 arctan(ωT<sub>f</sub>) is 4.8° at 4.2 rad/s, where the loop gain of the PD controller crosses one. A larger T<sub>f</sub> rejects more noise and reduces the phase margin.
             </p>} ko={<p>

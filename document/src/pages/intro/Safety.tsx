@@ -30,7 +30,7 @@ const Safety = () => {
             </p>}/>
             <Example title={t("braking in front of a wall", "벽 앞에서의 제동")}>
                 <T en={<p>
-                    A robot drives at the speed v towards a wall at the distance d and can brake with at most a = 2 m/s². It needs the distance v²/(2a) to stop. At v = 3 m/s this is 2.25 m, so the state d = 1 m, v = 3 m/s is free of collision but not safe. The largest set that can
+                    A robot drives at the speed v toward a wall at the distance d and can brake with at most a = 2 m/s². It needs the distance v²/(2a) to stop. At v = 3 m/s this is 2.25 m, so the state d = 1 m, v = 3 m/s is free of collision but not safe. The largest set that can
                     be made invariant is d ≥ v²/(2a) for v ≥ 0.
                 </p>} ko={<p>
                     로봇이 거리 d만큼 떨어진 벽을 향해 속력 v로 달리며, 최대 a = 2 m/s²로 감속할 수 있다고 하자. 멈추는 데 필요한 거리는 v²/(2a)이다. v = 3 m/s이면 2.25 m이므로, d = 1 m이고 v = 3 m/s인 상태는 아직 충돌하지 않았지만 안전하지 않다. v ≥ 0에서 forward
@@ -52,7 +52,7 @@ const Safety = () => {
                 ["S", "safe set"],
             ]}/>
             <T en={<p>
-                A control barrier function describes S by a scalar function h(x) ≥ 0 and turns <M x="U_S(x)"/> into a linear inequality for control-affine dynamics. The filter is then a small QP. No cost over time is minimised, and the function h takes the place of a prediction.
+                A control barrier function describes S by a scalar function h(x) ≥ 0 and turns <M x="U_S(x)"/> into a linear inequality for control-affine dynamics. The filter is then a small QP. No cost over time is minimized, and the function h takes the place of a prediction.
             </p>} ko={<p>
                 Control barrier function은 S를 스칼라 함수 h(x) ≥ 0으로 나타내며, control-affine dynamics에서는 <M x="U_S(x)"/>가 선형 부등식이 된다. 이때 filter는 작은 QP이다. 시간에 걸친 비용을 최소화하지 않으며, 함수 h가 예측을 대신한다.
             </p>}/>
@@ -68,7 +68,7 @@ const Safety = () => {
                 </tbody>
             </table>
             <T en={<p>
-                The guarantees differ as well. LQR stabilises the linear model from every state. MPC does so from every feasible state if the terminal cost and the terminal set are chosen suitably. A CBF-QP guarantees that the safe set is not left but not that the goal is reached. iLQR gives a
+                The guarantees differ as well. LQR stabilizes the linear model from every state. MPC does so from every feasible state if the terminal cost and the terminal set are chosen suitably. A CBF-QP guarantees that the safe set is not left but not that the goal is reached. iLQR gives a
                 locally optimal trajectory at best, and its gains are valid near that trajectory. All four rely on the model, so each page also examines what happens when its assumptions fail.
             </p>} ko={<p>
                 보장하는 내용도 다르다. LQR은 모든 상태에서 선형 모델을 안정화한다. MPC는 terminal cost와 terminal set을 적절히 정하면 모든 feasible state에서 안정화한다. CBF-QP는 safe set을 벗어나지 않음을 보장하지만 목표에 도달함을 보장하지는

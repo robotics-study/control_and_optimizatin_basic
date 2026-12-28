@@ -76,7 +76,7 @@ const Observers = () => {
                     <li>For unit mass and length <M x="\ddot\theta = 9.81\,\theta + u"/>, so A = [0 1; 9.81 0], B = (0, 1)<sup>⊤</sup> and C = (1, 0). The matrix with the rows C and CA is the identity, and the system is observable.</li>
                     <li>With L = (l₁, l₂)<sup>⊤</sup>, A − LC = [−l₁ 1; 9.81 − l₂ 0] has the characteristic polynomial s² + l₁s + l₂ − 9.81.</li>
                     <li>Two poles at −8 require s² + 16s + 64, hence L = (16, 73.81).</li>
-                    <li>From <M x="\tilde\theta(0) = 0.1"/> rad and an exact rate, the error of the rate starts with the slope 9.81 · 0.1 − 73.81 · 0.1 = −6.4 rad/s². An error of the angle thus first creates an error of the rate, which decays afterwards.</li>
+                    <li>From <M x="\tilde\theta(0) = 0.1"/> rad and an exact rate, the error of the rate starts with the slope 9.81 · 0.1 − 73.81 · 0.1 = −6.4 rad/s². An error of the angle thus first creates an error of the rate, which decays afterward.</li>
                 </ol>} ko={<ol>
                     <li>질량과 길이가 1이면 <M x="\ddot\theta = 9.81\,\theta + u"/>이므로 A = [0 1; 9.81 0], B = (0, 1)<sup>⊤</sup>, C = (1, 0)이다. C와 CA를 행으로 하는 행렬이 단위행렬이므로 observable하다.</li>
                     <li>L = (l₁, l₂)<sup>⊤</sup>이면 A − LC = [−l₁ 1; 9.81 − l₂ 0]의 characteristic polynomial은 s² + l₁s + l₂ − 9.81이다.</li>
@@ -123,7 +123,7 @@ const Observers = () => {
 
             <h2>{t("Discrete-Time Observer of the Cart-Pole", "Cart-pole의 discrete-time observer")}</h2>
             <T en={<p>
-                A digital controller receives a measurement every 0.02 s. With the exact discretisation of the plant the observer becomes <M x="\hat x_{k+1} = A\hat x_k + Bu_k + L(y_k - C\hat x_k)"/>, and the error obeys <M x="\tilde x_{k+1} = (A - LC)\tilde x_k"/>. It decays if all eigenvalues lie inside the unit circle. A continuous pole at −α corresponds to{" "}
+                A digital controller receives a measurement every 0.02 s. With the exact discretization of the plant the observer becomes <M x="\hat x_{k+1} = A\hat x_k + Bu_k + L(y_k - C\hat x_k)"/>, and the error obeys <M x="\tilde x_{k+1} = (A - LC)\tilde x_k"/>. It decays if all eigenvalues lie inside the unit circle. A continuous pole at −α corresponds to{" "}
                 <M x="\rho = e^{-0.02\alpha}"/>.
             </p>} ko={<p>
                 디지털 제어기는 0.02 s마다 측정값을 받는다. Plant를 정확히 이산화하면 observer는 <M x="\hat x_{k+1} = A\hat x_k + Bu_k + L(y_k - C\hat x_k)"/>이고 오차는 <M x="\tilde x_{k+1} = (A - LC)\tilde x_k"/>를 따른다. 모든 eigenvalue가 단위원 안에 있으면 오차가 감쇠한다. Continuous-time의 pole −α는{" "}
@@ -207,7 +207,7 @@ const Observers = () => {
             ]}/>
             <T en={<p>
                 The minimum follows from dP/dL = 0, that is 2LV(L − a) = W + L²V, or L²V − 2aLV − W = 0. For a = 1, W = 3 and V = 1 the best gain is L = 3 with P = 3. The slower choice L = 2 gives 3.5 and the faster choice L = 6 gives 3.9. The best speed depends only on the ratio W/V. The{" "}
-                <Link to={to("/algo/kalman-filter")}>Kalman filter</Link> carries out this minimisation for any number of states.
+                <Link to={to("/algo/kalman-filter")}>Kalman filter</Link> carries out this minimization for any number of states.
             </p>} ko={<p>
                 최솟값은 dP/dL = 0, 즉 2LV(L − a) = W + L²V에서 L²V − 2aLV − W = 0을 풀어 얻는다. a = 1, W = 3, V = 1이면 L = 3에서 P = 3으로 최소이다. 더 느린 L = 2에서는 3.5, 더 빠른 L = 6에서는 3.9이다. 가장 좋은 속도는 W/V의 비율에만 의존한다.{" "}
                 <Link to={to("/algo/kalman-filter")}>Kalman filter</Link>는 상태의 수와 관계없이 이 최소화 문제를 푼다.

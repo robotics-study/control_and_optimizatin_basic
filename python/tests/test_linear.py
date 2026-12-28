@@ -43,7 +43,7 @@ def test_cart_pole_matrices_and_modes() -> None:
     assert np.allclose(a[2:, 1], [-1.962, 19.62], atol=1e-6)
     assert np.allclose(b[:, 0], [0, 0, 1, -1 / 0.6], atol=1e-6)
     rate = math.sqrt(19.62)
-    # The common centre of mass stays at rest: 1.2 p + 0.2 * 0.6 theta = 0.
+    # The common center of mass stays at rest: 1.2 p + 0.2 * 0.6 theta = 0.
     mode = np.array([-0.1, 1.0, -0.1 * rate, rate])
     assert np.allclose(a @ mode, rate * mode, atol=1e-5)
     assert np.allclose(linear.expm(0.5 * a) @ mode, math.exp(0.5 * rate) * mode, atol=1e-4)

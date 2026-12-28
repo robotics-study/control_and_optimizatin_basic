@@ -7,9 +7,11 @@ import {Predictive, regulator} from "./invariant"
 import {apply, diag, Matrix, Vector} from "./linalg"
 import {linearise, lqr} from "./lqr"
 import {Mpc, Planner} from "./mpc"
+import {Controller, controller} from "./nonlinearMpc"
 import {Noise} from "./noise"
 import {cartpole, doubleIntegrator, pendulum, rk4} from "./plants"
 import {box} from "./polytope"
+import {Method, Transcription} from "./transcription"
 
 // Settings shared with python/copt/control/scenarios.py.
 export const BALANCE_DT = 0.05
@@ -23,6 +25,7 @@ export const OBSTACLES: Obstacle[] = [
 ]
 export const HANGING: Vector = [0, Math.PI, 0, 0]
 export const SWING_STEPS = 75
+export const SWING_FORCE = 20                           // N
 export const FRICTION: Vector = [0.4, 0.25]             // Coulomb friction (N m) and viscous friction (N m s/rad)
 export const [SAMPLES, TORQUE_NOISE, SPIKE] = [24, 0.05, 1.5]       // measurements, N m, N m
 // Altitude loop with a crossover near 3 rad/s: lead, lag, notch on the suspension of the sensor.
@@ -42,6 +45,22 @@ export const detour = (wall: number): Detour => ({
 export const swingUp = (): Task => ({
     dynamics: cartpole, dt: 0.04, goal: [0, 0, 0, 0], q: diag([0.1, 0.1, 0.02, 0.02]), r: [[0.02]], final: diag([200, 400, 50, 50]),
 })
+
+// The cost of swingUp() as an integral over the time, with limits of force and track.
+export const swingProgram = (intervals: number, method: Method, track: number, seconds = 3): Transcription => {
+    const {q, r: [[r]], final, goal, dt} = swingUp()
+    return {
+        task: {
+            dynamics: cartpole, q: q.map((row) => row.map((v) => v / dt)), r: r / dt, final, goal, start: HANGING, force: SWING_FORCE, track, soft: 200,
+        },
+        mesh: Array.from({length: intervals + 1}, (_, k) => seconds * k / intervals), method, exact: true,
+    }
+}
+
+// Nonlinear MPC that swings the pole up and keeps it upright.
+export const swingMpc = (horizon: number, track = 0.8, scale = 1): Controller => controller({
+    dynamics: cartpole, q: diag([5, 10, 0.5, 0.5]), r: 0.05, goal: [0, 0, 0, 0], start: HANGING, force: SWING_FORCE, track, soft: 200,
+}, BALANCE_DT, horizon, scale)
 
 export interface Moment {
     x: Vector

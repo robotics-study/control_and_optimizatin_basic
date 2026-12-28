@@ -32,7 +32,7 @@ cartpole = cart_pole(CART, POLE, LENGTH)
 def multirotor(mass: float, inertia: float = INERTIA, arm: float = ARM) -> Dynamics:
     """Planar multirotor with the state (x, z, theta, vx, vz, omega) and the thrusts (rear, front).
 
-    z points up. A positive pitch theta tilts the thrust towards positive x.
+    z points up. A positive pitch theta tilts the thrust toward positive x.
     """
 
     def f(x: Array, u: Array) -> Array:

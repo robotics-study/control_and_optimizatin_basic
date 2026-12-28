@@ -9,8 +9,8 @@ export const [DT, HOLD] = [0.0025, 4]               // integration step in secon
 const [STIFF, DAMPED] = [100, 20]                   // feedback of every task, in 1/s^2 and 1/s
 const [SMALL, TINY] = [1e-5, 1e-9]                  // weights that make the last and the earlier programs strictly convex
 const [ACCELERATION, FORCE] = [10, 30]              // typical sizes in m/s^2 or rad/s^2 and in N
-export const [RAISED, LIFT] = [0.08, 0.8]           // height of the lifted foot in metres, time of the lift in seconds
-const AWAY = times([-1, -0.7, 0], 1 / Math.hypot(1, 0.7))       // from the FL foot towards the RR foot
+export const [RAISED, LIFT] = [0.08, 0.8]           // height of the lifted foot in meters, time of the lift in seconds
+const AWAY = times([-1, -0.7, 0], 1 / Math.hypot(1, 0.7))       // from the FL foot toward the RR foot
 
 // Wanted: A dv = b.
 export interface Task {

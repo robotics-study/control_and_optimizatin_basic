@@ -26,7 +26,7 @@ from copt.types import Array
 PERIOD, STANCE = 0.4, 0.2  # of the gait, and time of one foot on the ground, in seconds
 OFFSET = np.array([0.0, 0.5, 0.5, 0.0])  # phase of FL FR RL RR
 STEP, EVERY = 0.04, 16  # step of the prediction in seconds, integration steps between solutions
-CLEARANCE, REACH = 0.07, 0.2  # height of a swing foot, largest step from below the hip, metres
+CLEARANCE, REACH = 0.07, 0.2  # height of a swing foot, largest step from below the hip, meters
 STIFF, DAMPED = 900.0, 60.0  # feedback of a swing foot, in 1/s^2 and 1/s
 KICK = 0.05  # duration of a push in seconds
 # Weights of roll, pitch, yaw, position, angular velocity and velocity, and of the forces.

@@ -35,7 +35,7 @@ const Optimal = () => {
 
             <h2>{t("Dynamic Programming", "Dynamic programming")}</h2>
             <T en={<p>
-                The optimal policy is characterised by the cost-to-go <M x="V_k(x)"/>, the smallest cost of the steps k, …, N when the state at step k is x. States without an admissible continuation have the cost-to-go ∞.
+                The optimal policy is characterized by the cost-to-go <M x="V_k(x)"/>, the smallest cost of the steps k, …, N when the state at step k is x. States without an admissible continuation have the cost-to-go ∞.
             </p>} ko={<p>
                 최적 policy는 cost-to-go <M x="V_k(x)"/>로 나타낼 수 있다. 이는 step k의 상태가 x일 때 step k, …, N에 드는 비용의 최솟값이다. 제약을 지키며 계속할 수 없는 상태의 cost-to-go는 ∞로 둔다.
             </p>}/>
@@ -82,19 +82,20 @@ const Optimal = () => {
 
             <h2>{t("Order of the Pages", "페이지의 순서")}</h2>
             <T en={<p>
-                Dynamic programming and its continuous-time form, the Hamilton–Jacobi–Bellman equation, characterise the optimal policy for all states. LQR is the case in which this characterisation can be solved exactly. The minimum principle gives necessary
-                conditions for one trajectory instead of a policy. If a trajectory of a nonlinear system is given, linearisation along it leads to an LQR problem with time-varying matrices, whose gains track the trajectory. iLQR uses the same recursion to improve the trajectory itself. Constraints that must
+                Dynamic programming and its continuous-time form, the Hamilton–Jacobi–Bellman equation, characterize the optimal policy for all states. LQR is the case in which this characterization can be solved exactly. The minimum principle gives necessary
+                conditions for one trajectory instead of a policy. If a trajectory of a nonlinear system is given, linearization along it leads to an LQR problem with time-varying matrices, whose gains track the trajectory. iLQR uses the same recursion to improve the trajectory itself. Direct transcription treats the states as unknowns as well and thereby admits limits on them. Constraints that must
                 hold at every step are the subject of the following section on model predictive control.
             </p>} ko={<p>
                 Dynamic programming과 이를 continuous time으로 쓴 Hamilton–Jacobi–Bellman equation은 모든 상태에서의 최적 policy를 나타낸다. LQR은 이 식을 정확히 풀 수 있는 경우이다. Minimum principle은 policy가 아니라 trajectory 하나에 대한 필요조건이다. 비선형 시스템의 trajectory가
-                주어지면 이를 따라 linearization하여 행렬이 시간에 따라 변하는 LQR 문제를 얻고, 그 gain으로 trajectory를 추종한다. iLQR은 같은 재귀식으로 trajectory 자체를 개선한다. Step마다 지켜야 하는 제약은 다음 대분류인 model predictive control에서 다룬다.
+                주어지면 이를 따라 linearization하여 행렬이 시간에 따라 변하는 LQR 문제를 얻고, 그 gain으로 trajectory를 추종한다. iLQR은 같은 재귀식으로 trajectory 자체를 개선한다. Direct transcription은 상태도 미지수로 두므로 상태의 제한을 다룰 수 있다. Step마다 지켜야 하는 제약은 다음 대분류인 model predictive control에서 다룬다.
             </p>}/>
 
             <PageTable section="optimal" questions={{
-                "lqr": {en: "Which linear feedback minimises a quadratic cost?", ko: "Quadratic cost를 최소로 하는 linear feedback은 무엇인가?"},
+                "lqr": {en: "Which linear feedback minimizes a quadratic cost?", ko: "Quadratic cost를 최소로 하는 linear feedback은 무엇인가?"},
                 "lqg": {en: "What remains of LQR when the state is estimated from noisy measurements?", ko: "Noise가 있는 측정값으로 상태를 추정하면 LQR의 성질 가운데 무엇이 유지되는가?"},
                 "tvlqr": {en: "How does a nonlinear system stay near a planned trajectory?", ko: "비선형 시스템이 계획한 trajectory를 벗어나지 않게 하려면 어떻게 하는가?"},
-                "ilqr": {en: "How is a trajectory of a nonlinear system optimised?", ko: "비선형 시스템의 trajectory를 어떻게 최적화하는가?"},
+                "ilqr": {en: "How is a trajectory of a nonlinear system optimized?", ko: "비선형 시스템의 trajectory를 어떻게 최적화하는가?"},
+                "direct-transcription": {en: "How are limits on the state included when a trajectory is optimized?", ko: "Trajectory를 최적화할 때 상태의 제한을 어떻게 포함하는가?"},
             }}/>
         </>
     )

@@ -23,7 +23,7 @@ def pyramid(mu: float) -> Array:
 
 
 def stance(com: Array, push: Array, mu: float, feet: list[int]) -> Problem:
-    """Smallest forces that balance gravity and an external push acting at the centre of mass."""
+    """Smallest forces that balance gravity and an external push acting at the center of mass."""
     k = len(feet)
     force = np.hstack([np.eye(3)] * k)
     torque = np.hstack([cross(FEET[i] - com) for i in feet])

@@ -157,7 +157,18 @@ const WORKS = {
     helmberg: ["C. Helmberg, F. Rendl, R. J. Vanderbei, H. Wolkowicz", "An Interior-Point Method for Semidefinite Programming", "SIAM Journal on Optimization, 1996", "https://doi.org/10.1137/0806020"],
     slemma: ["I. Pólik, T. Terlaky", "A Survey of the S-Lemma", "SIAM Review 49(3), 371–418, 2007", "https://doi.org/10.1137/S003614450444614X"],
     sturmzhang: ["J. F. Sturm, S. Zhang", "On Cones of Nonnegative Quadratic Functions", "Mathematics of Operations Research, 2003", "https://doi.org/10.1287/moor.28.2.246.14485"],
+    scokaert: ["P. O. M. Scokaert, J. B. Rawlings", "Constrained linear quadratic regulation", "IEEE Transactions on Automatic Control 43(8), 1163–1169, 1998", "https://doi.org/10.1109/9.704994"],
     gilberttan: ["E. G. Gilbert, K. T. Tan", "Linear systems with state and control constraints: the theory and application of maximal output admissible sets", "IEEE Transactions on Automatic Control 36(9), 1008–1020, 1991", "https://doi.org/10.1109/9.83532"],
+    kelly: ["M. Kelly", "An Introduction to Trajectory Optimization: How to Do Your Own Direct Collocation", "SIAM Review 59(4), 849–904, 2017", "https://doi.org/10.1137/16M1062569"],
+    hargraves: ["C. R. Hargraves, S. W. Paris", "Direct trajectory optimization using nonlinear programming and collocation", "Journal of Guidance, Control, and Dynamics 10(4), 338–342, 1987", "https://doi.org/10.2514/3.20223"],
+    plitt: ["H. G. Bock, K. J. Plitt", "A Multiple Shooting Algorithm for Direct Solution of Optimal Control Problems", "IFAC Proceedings Volumes 17(2), 1603–1608, 1984", "https://doi.org/10.1016/S1474-6670(17)61205-9"],
+    surveybetts: ["J. T. Betts", "Survey of Numerical Methods for Trajectory Optimization", "Journal of Guidance, Control, and Dynamics 21(2), 193–207, 1998", "https://doi.org/10.2514/2.4231"],
+    transformed: ["W. W. Hager", "Runge-Kutta methods in optimal control and the transformed adjoint system", "Numerische Mathematik 87(2), 247–282, 2000", "https://doi.org/10.1007/s002110000178"],
+    meshrefinement: ["J. T. Betts, W. P. Huffman", "Mesh refinement in direct transcription methods for optimal control", "Optimal Control Applications and Methods 19(1), 1–21, 1998", "https://doi.org/10.1002/(SICI)1099-1514(199801/02)19:1%3C1::AID-OCA616%3E3.0.CO;2-Q"],
+    realtime: ["M. Diehl, H. G. Bock, J. P. Schlöder", "A Real-Time Iteration Scheme for Nonlinear Optimization in Optimal Feedback Control", "SIAM Journal on Control and Optimization 43(5), 1714–1736, 2005", "https://doi.org/10.1137/S0363012902400713"],
+    nominal: ["M. Diehl, R. Findeisen, F. Allgöwer, H. G. Bock, J. P. Schlöder", "Nominal stability of real-time iteration scheme for nonlinear model predictive control", "IEE Proceedings: Control Theory and Applications 152(3), 296–308, 2005", "https://doi.org/10.1049/ip-cta:20040008"],
+    acados: ["R. Verschueren et al.", "acados—a modular open-source framework for fast embedded optimal control", "Mathematical Programming Computation 14(1), 147–183, 2022", "https://doi.org/10.1007/s12532-021-00208-8"],
+    suboptimal: ["P. O. M. Scokaert, D. Q. Mayne, J. B. Rawlings", "Suboptimal model predictive control (feasibility implies stability)", "IEEE Transactions on Automatic Control 44(3), 648–654, 1999", "https://doi.org/10.1109/9.751369"],
 } as const
 
 const References = ({works}: {works: Array<keyof typeof WORKS>}) => (

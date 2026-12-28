@@ -50,14 +50,16 @@ const Predictive = () => {
             </Example>
             <T en={<p>
                 A feasible problem at one instant thus does not imply a feasible problem at the next one. A terminal set in which a known controller satisfies all constraints restores this property, and a suitable terminal cost makes the closed loop stable. Both
-                conditions are derived on the MPC page, which requires the LQR solution, the interior-point QP solver and the Lyapunov functions of the earlier sections.
+                conditions are stated on the MPC page and proved on the page on invariant sets. They require the LQR solution, the interior-point QP solver and the Lyapunov functions of the earlier sections.
             </p>} ko={<p>
-                따라서 한 시점에서 문제가 feasible이어도 다음 시점에서 feasible이라는 보장은 없다. 모든 제약을 지키는 제어기를 알고 있는 terminal set을 두면 이 성질이 보장되고, terminal cost를 적절히 정하면 closed loop가 안정하다. 두 조건은 MPC 페이지에서 유도하며,
+                따라서 한 시점에서 문제가 feasible이어도 다음 시점에서 feasible이라는 보장은 없다. 모든 제약을 지키는 제어기를 알고 있는 terminal set을 두면 이 성질이 보장되고, terminal cost를 적절히 정하면 closed loop가 안정하다. 두 조건은 MPC 페이지에서 설명하고 invariant set 페이지에서 증명하며,
                 앞에서 다룬 LQR의 해, interior-point QP solver, Lyapunov function을 이용한다.
             </p>}/>
 
             <PageTable section="mpc" questions={{
                 "mpc": {en: "How are limits on inputs and states taken into account?", ko: "입력과 상태의 제한을 어떻게 반영하는가?"},
+                "mpc-invariant-sets": {en: "From which states is the problem feasible at every step, and why is the closed loop stable?", ko: "어떤 상태에서 시작해야 모든 step에서 문제가 feasible이며, closed loop는 왜 안정한가?"},
+                "nonlinear-mpc": {en: "How is the problem solved in time when the prediction uses the nonlinear dynamics?", ko: "예측에 비선형 dynamics를 쓸 때 문제를 어떻게 제시간에 푸는가?"},
             }}/>
             <References works={["rawlings", "mayne"]}/>
         </>

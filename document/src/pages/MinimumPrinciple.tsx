@@ -86,7 +86,7 @@ const MinimumPrinciple = () => {
 
             <h2>Minimum principle</h2>
             <T en={<p>
-                The derivation fails if the input is limited. At a limit δu may point only inwards, and ∂H/∂u need not vanish. If H is linear in u, ∂H/∂u = 0 does not even contain u. Pontryagin and his coworkers replaced the condition by a minimisation of H over <M x="\mathcal{U}"/>, which requires no derivative with respect to u and permits any set <M x="\mathcal{U}"/>, including a finite one.
+                The derivation fails if the input is limited. At a limit δu may point only inwards, and ∂H/∂u need not vanish. If H is linear in u, ∂H/∂u = 0 does not even contain u. Pontryagin and his coworkers replaced the condition by a minimization of H over <M x="\mathcal{U}"/>, which requires no derivative with respect to u and permits any set <M x="\mathcal{U}"/>, including a finite one.
             </p>} ko={<p>
                 입력에 제한이 있으면 위의 유도를 그대로 쓸 수 없다. 한계 위에서 δu는 안쪽으로만 향할 수 있으므로 ∂H/∂u가 0일 필요가 없다. H가 u에 대해 선형이면 ∂H/∂u = 0에는 u가 나타나지도 않는다. Pontryagin과 동료들은 이 조건을 <M x="\mathcal{U}"/>에서 H를 최소화하는 조건으로 바꾸었다. 이 조건에는 u에 대한 미분이 필요 없고, <M x="\mathcal{U}"/>는 유한 집합을 비롯해 어떤 집합이어도 된다.
             </p>}/>
@@ -102,7 +102,7 @@ const MinimumPrinciple = () => {
                 ]}/>
             </Theorem>
             <T en={<p>
-                If the final state is free, the tangent space is the whole space, and λ(T) = ∇φ as before. If it is prescribed, the tangent space contains only 0 and λ(T) is unrestricted. In both cases there are n conditions at 0 and n at T for the 2n functions. A trajectory that satisfies all conditions is called an <b>extremal</b>. Pontryagin&apos;s original text maximises −H and is therefore known as the maximum principle.
+                If the final state is free, the tangent space is the whole space, and λ(T) = ∇φ as before. If it is prescribed, the tangent space contains only 0 and λ(T) is unrestricted. In both cases there are n conditions at 0 and n at T for the 2n functions. A trajectory that satisfies all conditions is called an <b>extremal</b>. Pontryagin&apos;s original text maximizes −H and is therefore known as the maximum principle.
             </p>} ko={<p>
                 최종 상태가 자유로우면 tangent space가 공간 전체이므로 앞에서와 같이 λ(T) = ∇φ이다. 최종 상태가 주어지면 tangent space는 0뿐이므로 λ(T)에는 조건이 없다. 어느 경우든 함수 2n개에 대해 시각 0에서 n개, T에서 n개의 조건이 있다. 모든 조건을 만족하는 trajectory를 <b>extremal</b>이라고 한다. Pontryagin의 원문은 −H를 최대화하는 형태이므로 maximum principle이라고도 부른다.
             </p>}/>
@@ -149,7 +149,7 @@ const MinimumPrinciple = () => {
                 </p>}/>
             </Proof>
             <T en={<p>
-                λ(0) states by how much the optimal cost changes per unit of change of the initial state. This is the shadow price interpretation of a multiplier. The HJB equation and the minimum principle minimise the same function H. The former does so for all x with λ = ∇V(x), the latter along one trajectory with λ from a differential equation. For the <Link to={to("/algo/lqr")}>LQR</Link> problem V = xᵀPx, and λ = 2Px turns the boundary value problem into a Riccati equation. In discrete time the costate
+                λ(0) states by how much the optimal cost changes per unit of change of the initial state. This is the shadow price interpretation of a multiplier. The HJB equation and the minimum principle minimize the same function H. The former does so for all x with λ = ∇V(x), the latter along one trajectory with λ from a differential equation. For the <Link to={to("/algo/lqr")}>LQR</Link> problem V = xᵀPx, and λ = 2Px turns the boundary value problem into a Riccati equation. In discrete time the costate
                 is the multiplier of x<sub>k+1</sub> = f(x<sub>k</sub>, u<sub>k</sub>) in the KKT conditions.
             </p>} ko={<p>
                 λ(0)은 초기 상태가 단위량만큼 변할 때 최적 비용이 얼마나 변하는지를 나타낸다. 이는 multiplier를 shadow price로 보는 해석과 같다. HJB equation과 minimum principle은 같은 함수 H를 최소화한다. 전자는 모든 x에서 λ = ∇V(x)로, 후자는 trajectory 하나를 따라 미분방정식으로 구한 λ로 최소화한다. <Link to={to("/algo/lqr")}>LQR</Link> 문제에서는 V = xᵀPx이므로 λ = 2Px이고, boundary value problem은 Riccati equation으로 바뀐다. Discrete time에서
@@ -215,7 +215,7 @@ const MinimumPrinciple = () => {
             </p>}/>
             <Example title={t("bang-singular solution", "bang arc 뒤에 singular arc가 오는 해")}>
                 <T en={<ol>
-                    <li>Minimise ∫x² dt over [0, T] with <M x="\dot x = u"/>, |u| ≤ 1, x(0) = 2 and T &gt; 2. H = x² + λu, <M x="\dot\lambda = -2x"/> and λ(T) = 0.</li>
+                    <li>Minimize ∫x² dt over [0, T] with <M x="\dot x = u"/>, |u| ≤ 1, x(0) = 2 and T &gt; 2. H = x² + λu, <M x="\dot\lambda = -2x"/> and λ(T) = 0.</li>
                     <li>On a singular arc λ = 0, so <M x="\dot\lambda = -2x = 0"/> and x = 0. The next derivative gives <M x="\ddot\lambda = -2u = 0"/>, that is u = 0.</li>
                     <li>From x = 2 the input is −1 until x = 0 at t = 2, then 0. With λ(2) = 0, λ(t) = (2 − t)², which is positive before t = 2 as required.</li>
                     <li>The cost is ∫₀²(2 − t)² dt = 8/3. In general V = |x|³/3 for T &gt; |x|, and V′(2) = 4 = λ(0).</li>
@@ -227,7 +227,7 @@ const MinimumPrinciple = () => {
                 </ol>}/>
             </Example>
             <T en={<p>
-                Not every singular extremal is a minimum. A necessary condition is the generalised Legendre–Clebsch condition (Robbins, 1967): if u appears for the first time in the derivative of order 2q of ∂H/∂u, then <M x="(-1)^q \frac{\partial}{\partial u} \frac{d^{2q}}{dt^{2q}} \frac{\partial H}{\partial u} \ge 0"/>. In the example q = 1 and the value is −(−2) = 2.
+                Not every singular extremal is a minimum. A necessary condition is the generalized Legendre–Clebsch condition (Robbins, 1967): if u appears for the first time in the derivative of order 2q of ∂H/∂u, then <M x="(-1)^q \frac{\partial}{\partial u} \frac{d^{2q}}{dt^{2q}} \frac{\partial H}{\partial u} \ge 0"/>. In the example q = 1 and the value is −(−2) = 2.
             </p>} ko={<p>
                 Singular extremal이 모두 최소인 것은 아니다. 필요조건으로 generalized Legendre–Clebsch condition(Robbins, 1967)이 있다. ∂H/∂u를 2q번 미분했을 때 u가 처음 나타나면 <M x="(-1)^q \frac{\partial}{\partial u} \frac{d^{2q}}{dt^{2q}} \frac{\partial H}{\partial u} \ge 0"/>이어야 한다. 위의 예제에서는 q = 1이고 값은 −(−2) = 2이다.
             </p>}/>
@@ -243,7 +243,7 @@ const MinimumPrinciple = () => {
                 ["p, v", t("position and velocity", "위치와 속도")], ["\\lambda_1, \\lambda_2, T, H", t("costate, final time and Hamiltonian", "costate, final time, Hamiltonian")],
             ]}/>
             <T en={<p>
-                With a bang-bang input this fails. If λ₂ has no sign change in [0, T], a small change of λ(0) does not change the trajectory at all, and the Jacobian of r is singular. The common remedy is a smoothed problem with the running cost 1 + εu²/2 (Bertrand and Epenoy, 2002, compare several such terms). Minimising εu²/2 + λ₂u over |u| ≤ 1 gives a continuous input:
+                With a bang-bang input this fails. If λ₂ has no sign change in [0, T], a small change of λ(0) does not change the trajectory at all, and the Jacobian of r is singular. The common remedy is a smoothed problem with the running cost 1 + εu²/2 (Bertrand and Epenoy, 2002, compare several such terms). Minimizing εu²/2 + λ₂u over |u| ≤ 1 gives a continuous input:
             </p>} ko={<p>
                 입력이 bang-bang이면 이 방법은 실패한다. [0, T]에서 λ₂의 부호가 바뀌지 않으면 λ(0)을 조금 바꾸어도 trajectory가 전혀 변하지 않으므로 r의 Jacobian이 singular이다. 흔히 쓰는 방법은 running cost를 1 + εu²/2로 바꾼 smoothing이다(Bertrand and Epenoy(2002)는 이런 항을 여러 가지 비교한다). |u| ≤ 1에서 εu²/2 + λ₂u를 최소화하면 입력이 연속이 된다.
             </p>}/>
@@ -268,7 +268,7 @@ const MinimumPrinciple = () => {
             α ← 1; halve α until |r(z + α d)| decreases     # 5
             z ← z + α d
     return z`} steps={[
-                {en: "The costate has no direct physical meaning, so a guess is difficult. Useful sources are a grid solution of a simplified model, since λ = ∇V, or the multipliers of a discretised problem.", ko: "Costate는 물리적인 의미가 직접 드러나지 않아 추측하기 어렵다. λ = ∇V이므로 단순한 모델의 격자 해를 쓰거나, 이산화한 문제의 multiplier를 쓸 수 있다."},
+                {en: "The costate has no direct physical meaning, so a guess is difficult. Useful sources are a grid solution of a simplified model, since λ = ∇V, or the multipliers of a discretized problem.", ko: "Costate는 물리적인 의미가 직접 드러나지 않아 추측하기 어렵다. λ = ∇V이므로 단순한 모델의 격자 해를 쓰거나, 이산화한 문제의 multiplier를 쓸 수 있다."},
                 {en: "If a stage does not converge, the sequence stops. A finer sequence of ε may help.", ko: "어느 단계에서 수렴하지 않으면 중단한다. ε을 더 촘촘하게 줄이면 나아질 수 있다."},
                 {en: "One integration has 200 Runge–Kutta steps. The steps scale with T, so the residual depends smoothly on T.", ko: "적분 한 번에 Runge–Kutta step을 200번 쓴다. Step의 길이가 T에 비례하므로 residual은 T에 대해 매끄럽다."},
                 {en: "Central differences need two integrations per unknown, 2(n + 1) in total. If J is singular, the method stops.", ko: "Central difference는 미지수마다 적분이 두 번, 모두 2(n + 1)번 필요하다. J가 singular이면 중단한다."},
@@ -323,12 +323,12 @@ const MinimumPrinciple = () => {
             <T en={<ul>
                 <li><b>Necessary, not sufficient.</b> An extremal can be a local minimum, a saddle point or a maximum. Here uniqueness settles the question. For nonlinear systems several extremals usually exist, for example one for each number of swings of a pendulum, and their costs have to be compared.</li>
                 <li><b>Sensitivity.</b> The costate equation has the matrix −(∂f/∂x)ᵀ, so directions in which the state decays grow in the costate. For a pendulum near the upright state the rate is √(g/l) = 3.13 s⁻¹. An error in λ(0) grows by the factor e<sup>3.13·4</sup> ≈ 2.8 · 10⁵ within 4 s. Multiple shooting divides the interval into short parts and avoids this growth.</li>
-                <li><b>State constraints.</b> Limits on the state add multipliers and jumps of the costate, and the sequence of active limits has to be known in advance. Direct methods, which discretise the problem first and pass it to an optimisation solver, are therefore more common in robotics.</li>
+                <li><b>State constraints.</b> Limits on the state add multipliers and jumps of the costate, and the sequence of active limits has to be known in advance. <Link to={to("/algo/direct-transcription")}>Direct methods</Link>, which discretize the problem first and pass it to an optimization solver, are therefore more common in robotics.</li>
                 <li><b>Open loop.</b> The result is an input for one initial state. Feedback has to be added by tracking (<Link to={to("/algo/tvlqr")}>time-varying LQR</Link>) or by repeated solution (<Link to={to("/algo/mpc")}>MPC</Link>). The bang-bang feedback of this page, applied with a sampling period, switches back and forth along the switching curve and near the origin. In practice it is combined with a linear controller near the target.</li>
             </ul>} ko={<ul>
                 <li><b>필요조건이며 충분조건이 아니다.</b> Extremal은 local minimum일 수도, saddle point나 maximum일 수도 있다. 이 페이지에서는 extremal이 하나뿐이어서 문제가 되지 않았다. 비선형 시스템에는 보통 extremal이 여러 개 있다. 예를 들어 pendulum에서는 흔드는 횟수마다 하나씩 있을 수 있으며, 비용을 서로 비교해야 한다.</li>
                 <li><b>민감도.</b> Costate equation의 행렬은 −(∂f/∂x)ᵀ이므로, 상태가 감쇠하는 방향에서 costate는 커진다. Upright position 근처의 pendulum에서 그 속도는 √(g/l) = 3.13 s⁻¹이다. λ(0)의 오차는 4 s 동안 e<sup>3.13·4</sup> ≈ 2.8 · 10⁵배가 된다. Multiple shooting은 구간을 짧게 나누어 이 증가를 피한다.</li>
-                <li><b>상태 제약.</b> 상태에 한계가 있으면 multiplier가 추가되고 costate가 불연속으로 변하며, 어떤 한계가 어떤 순서로 활성화되는지를 미리 알아야 한다. 그래서 로봇에서는 문제를 먼저 이산화한 다음 optimization solver로 푸는 direct method를 더 많이 쓴다.</li>
+                <li><b>상태 제약.</b> 상태에 한계가 있으면 multiplier가 추가되고 costate가 불연속으로 변하며, 어떤 한계가 어떤 순서로 활성화되는지를 미리 알아야 한다. 그래서 로봇에서는 문제를 먼저 이산화한 다음 optimization solver로 푸는 <Link to={to("/algo/direct-transcription")}>direct method</Link>를 더 많이 쓴다.</li>
                 <li><b>Open loop.</b> 결과는 초기 상태 하나에 대한 입력이다. Feedback은 tracking(<Link to={to("/algo/tvlqr")}>time-varying LQR</Link>)이나 반복 계산(<Link to={to("/algo/mpc")}>MPC</Link>)으로 추가해야 한다. 이 페이지의 bang-bang feedback을 sampling period마다 적용하면 switching curve와 원점 근처에서 입력이 계속 오간다. 실제로는 목표 근처에서 선형 제어기와 함께 쓴다.</li>
             </ul>}/>
 

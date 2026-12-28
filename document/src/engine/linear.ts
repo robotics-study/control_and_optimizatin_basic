@@ -48,5 +48,5 @@ export const rollout = (ad: Matrix, bd: Matrix, x: Vector, us: Vector[]): Vector
     return xs
 }
 
-// Cart-pole linearised at the upright or at the hanging equilibrium point.
+// Cart-pole linearized at the upright or at the hanging equilibrium point.
 export const cart = (upright: boolean): [Matrix, Matrix] => jacobians(cartpole, [0, upright ? 0 : Math.PI, 0, 0], [0])

@@ -3,6 +3,7 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
+from copt import certificates
 from copt.control import scenarios
 from copt.control.invariant import (
     Constrained,
@@ -113,6 +114,18 @@ def test_feasibility_is_lost_without_the_terminal_set() -> None:
     _, plans = simulate(replace(mpc, terminal=mpc.plant.states), start, 40)
     assert 0 < len(plans) < 40
     assert mpc.plan(np.array([0.2, 0])) is None  # behind the end of the track
+
+
+def test_no_start_is_lost_with_the_terminal_set(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setattr(certificates, "GRID", 5)
+    certificates.lost_starts()
+    rows = [line.split(" | ") for line in capsys.readouterr().out.splitlines()[1:]]
+    assert [row[0] for row in rows] == ["2", "5", "8", "12"]
+    assert all(row[4] == "0" for row in rows)
+    assert int(rows[0][2]) > 0
+    assert all(int(row[3]) <= int(row[1]) for row in rows)
 
 
 def test_unstable_scalar_plant_reaches_the_limit_only_asymptotically() -> None:

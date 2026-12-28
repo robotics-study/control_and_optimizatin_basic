@@ -119,7 +119,7 @@ const Margins = () => {
             <T en={<p>
                 On the large semicircle L is close to zero if it decays at high frequency, also with a delay, since <M x="|e^{-sT}| \le 1"/> there. The curve is therefore given by L(jω) for ω &gt; 0
                 and its mirror image for ω &lt; 0. N is counted at the ray from −1 to −∞: each clockwise crossing adds 1 and each counterclockwise crossing subtracts 1. No unstable factor may
-                have been cancelled in L. Unlike the Routh–Hurwitz criterion, the result remains valid with a time delay, and it can be applied to a measured frequency response without a model.
+                have been canceled in L. Unlike the Routh–Hurwitz criterion, the result remains valid with a time delay, and it can be applied to a measured frequency response without a model.
             </p>} ko={<p>
                 높은 주파수에서 L이 줄어들면 큰 반원 위에서 L은 0에 가깝다. 그곳에서는 <M x="|e^{-sT}| \le 1"/>이므로 delay가 있어도 마찬가지이다. 따라서 곡선은 ω &gt; 0에서의 L(jω)와, ω
                 &lt; 0에 해당하는 그 대칭상으로 이루어진다. N은 −1에서 −∞로 뻗은 반직선을 지나는 횟수로 센다. 시계 방향으로 지나면 1을 더하고 반시계 방향으로 지나면 1을 뺀다. L을 만들 때 약분된 불안정한
@@ -370,7 +370,7 @@ const Margins = () => {
                 "그림 2. Delay가 없을 때의 ln|S|. 주파수축은 선형이고 −4 아래는 잘라 냈다. 전체 주파수에서 보면 각 곡선의 0 위쪽 넓이와 아래쪽 넓이가 같다.")}</p>
             <T en={<p>
                 The assumption of two excess poles matters. For L = 1/s, |S| = ω/√(1 + ω²) &lt; 1 at every frequency. Every real loop eventually has the additional poles of its
-                actuator and sensor. If the plant is unstable, the right side is positive and more amplification than reduction is needed only to stabilise it. The available bandwidth makes this
+                actuator and sensor. If the plant is unstable, the right side is positive and more amplification than reduction is needed only to stabilize it. The available bandwidth makes this
                 quantitative. If |S| ≈ 1 above a frequency Ω, because actuator and sensors do not respond there, the area must fit below Ω, which requires
             </p>} ko={<p>
                 Pole이 두 개 이상 많다는 가정은 꼭 필요하다. L = 1/s이면 모든 주파수에서 |S| = ω/√(1 + ω²) &lt; 1이다. 그러나 실제 loop에는 actuator와 sensor의 pole이 더 있다. Plant가

@@ -1,7 +1,7 @@
 import {apply, applyTransposed, dot, eye, Matrix, plus, times, Vector} from "./linalg"
 import {Problem} from "./qp"
 
-// A fingertip pulled by a spring towards a target behind rigid walls. The rows of G are unit normals,
+// A fingertip pulled by a spring toward a target behind rigid walls. The rows of G are unit normals,
 // so a multiplier is a contact force in newtons.
 const SLOPE = 0.5       // inclination of the ramp in radians
 export const WALLS: Matrix = [[0, 0, -1], [Math.cos(SLOPE), 0, -Math.sin(SLOPE)], [0, 1, 0]]
@@ -9,7 +9,7 @@ export const OFFSETS: Vector = [0, 0.5, 0.6]
 
 export interface Ascent {
     multipliers: Vector
-    x: Vector           // minimiser of the Lagrangian
+    x: Vector           // minimizer of the Lagrangian
     dual: number        // g(multipliers), a lower bound on the optimal value
 }
 

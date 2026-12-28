@@ -1,7 +1,7 @@
 import {useDeferredValue, useMemo, useState} from "react"
 import * as THREE from "three"
 import {alias, Digital, growth, LOAD, Predictor, simulate, STEP, steps, transition} from "../engine/digital"
-import {useTr} from "../i18n"
+import {T, useTr} from "../i18n"
 import {hover} from "../ui/altitude"
 import Chart from "../ui/Chart"
 import {Chips, Player, Readout, Slider, Toggle} from "../ui/controls"
@@ -82,9 +82,7 @@ const DigitalLab = () => {
             ]}/>
             <Chart x={time} xLabel={t("time (s)", "시간(s)")} yLabel={t("height (m)", "높이(m)")} cursor={play.frame} range={[-0.5, 2.5]} limits={[{y: 1, name: t("target", "목표")}]} series={[
                 {name: t("height used by the controller", "제어기가 사용하는 높이"), slot: 2, values: run.used}, {name: t("actual height", "실제 높이"), slot: 1, values: run.heights}]}/>
-            <p className="hint">{t(
-                "Figure 1. Altitude loop with K_p = 6 N/m and K_d = 4 N s/m that measures only the height. The multirotor starts at 0 m and the target is the green ring at 1 m. Orange plate: height used by the controller, which is the reading of the encoder or, with a predictor, the predicted height. Both are drawn within −0.4 to 2.6 m. The assumed delay has an effect only with a predictor.",
-                "그림 1. 높이만 측정하는 고도 제어 loop. K_p = 6 N/m, K_d = 4 N s/m이다. Multirotor는 0 m에서 출발하고 목표는 1 m에 있는 초록 고리이다. 주황 판은 제어기가 사용하는 높이로, encoder의 측정값이거나 predictor가 예측한 높이이다. 둘 다 −0.4 m와 2.6 m 사이에서만 그린다. Predictor가 가정하는 delay는 predictor를 쓸 때만 영향을 준다.")}</p>
+            <p className="hint"><T en={<>Figure 1. Altitude loop with K<sub>p</sub> = 6 N/m and K<sub>d</sub> = 4 N s/m that measures only the height. The multirotor starts at 0 m and the target is the green ring at 1 m. Orange plate: height used by the controller, which is the reading of the encoder or, with a predictor, the predicted height. Both are drawn within −0.4 to 2.6 m. The assumed delay has an effect only with a predictor.</>} ko={<>그림 1. 높이만 측정하는 고도 제어 loop. K<sub>p</sub> = 6 N/m, K<sub>d</sub> = 4 N s/m이다. Multirotor는 0 m에서 출발하고 목표는 1 m에 있는 초록 고리이다. 주황 판은 제어기가 사용하는 높이로, encoder의 측정값이거나 predictor가 예측한 높이이다. 둘 다 −0.4 m와 2.6 m 사이에서만 그린다. Predictor가 가정하는 delay는 predictor를 쓸 때만 영향을 준다.</>}/></p>
         </div>
     )
 }

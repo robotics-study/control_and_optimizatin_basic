@@ -29,7 +29,7 @@ const SlidingMode = () => {
                 ["x, u", t("state and input", "상태와 입력")], ["f, g", t("known vector fields", "알려진 vector field")], ["d", t("new term: matched disturbance, unknown", "새로 추가된 항. matched disturbance. 값을 모른다")], ["D", t("new term: known bound on the disturbance", "새로 추가된 항. 알고 있는 disturbance의 bound")],
             ]}/>
             <T en={<p>
-                A disturbance is called matched if it enters through the same vector field as the input, so that the input could cancel it if it were known. The external torque on a joint, friction in the motor and an error of the gravity model are matched. The example is the pendulum of unit mass and length with a motor at the pivot, to be stabilised at θ = 0:
+                A disturbance is called matched if it enters through the same vector field as the input, so that the input could cancel it if it were known. The external torque on a joint, friction in the motor and an error of the gravity model are matched. The example is the pendulum of unit mass and length with a motor at the pivot, to be stabilized at θ = 0:
             </p>} ko={<p>
                 Disturbance가 입력과 같은 vector field를 통해 들어오면 matched라고 한다. 값을 안다면 입력으로 상쇄할 수 있는 disturbance이다. 관절에 가해지는 외부 torque, 모터의 마찰, 중력 모델의 오차가 여기에 해당한다. 예제는 질량과 길이가 1이고 회전축에 모터가 있는 pendulum이며, θ = 0에서 안정화하는 것이 목표이다.
             </p>}/>
@@ -55,7 +55,7 @@ const SlidingMode = () => {
             </p>}/>
 
             <h2>{t("Reaching Condition", "Reaching condition")}</h2>
-            <T en={<p>The input has to make |s| decrease for every admissible disturbance. The derivative of s is <M x="\dot s = g\sin\theta + \lambda\omega + u + d"/>. The known terms are cancelled and a switching term is added:</p>}
+            <T en={<p>The input has to make |s| decrease for every admissible disturbance. The derivative of s is <M x="\dot s = g\sin\theta + \lambda\omega + u + d"/>. The known terms are canceled and a switching term is added:</p>}
                ko={<p>허용된 모든 disturbance에서 |s|가 감소하도록 입력을 정해야 한다. s의 미분은 <M x="\dot s = g\sin\theta + \lambda\omega + u + d"/>이다. 알려진 항을 상쇄하고 부호에 따라 전환되는 항을 더한다.</p>}/>
             <Equation x="u = -g\sin\theta - \lambda\omega - K\operatorname{sgn}(s) \quad\Rightarrow\quad \dot s = -K\operatorname{sgn}(s) + d(t)" terms={[
                 ["K", t("new term: gain of the switching term, K > D", "새로 추가된 항. 전환되는 항의 gain. K > D")], ["\\operatorname{sgn}(s)", t("sign of s, +1 or −1", "s의 부호. +1 또는 −1")], ["d", t("matched disturbance, |d| ≤ D", "matched disturbance. |d| ≤ D")], ["g, \\lambda", t("gravitational acceleration and slope of the surface", "중력 가속도와 surface의 기울기")],
@@ -132,7 +132,7 @@ const SlidingMode = () => {
                 </p>}/>
             </Definition>
             <T en={<p>
-                With the sampling period T the switching term is constant during a period. Neglecting the change of the cancelled terms within the period, s changes by at most (K + D)T. If s &gt; 0 at a sampling instant, it decreases and can end no lower than −(K + D)T. The state therefore remains in the band
+                With the sampling period T the switching term is constant during a period. Neglecting the change of the canceled terms within the period, s changes by at most (K + D)T. If s &gt; 0 at a sampling instant, it decreases and can end no lower than −(K + D)T. The state therefore remains in the band
             </p>} ko={<p>
                 Sampling period가 T이면 전환되는 항은 한 주기 동안 일정하다. 상쇄한 항이 주기 안에서 변하는 것을 무시하면 s는 최대 (K + D)T만큼 변한다. 어떤 sampling 시각에 s &gt; 0이면 s는 감소하며 −(K + D)T보다 작아지지 않는다. 따라서 상태는 다음 범위에 머문다.
             </p>}/>
@@ -155,7 +155,7 @@ const SlidingMode = () => {
                 ["\\Phi", t("new term: half-width of the boundary layer in rad/s", "새로 추가된 항. boundary layer의 반폭(rad/s)")], ["\\operatorname{sat}", t("identity on [−1, 1], ±1 outside", "[−1, 1]에서는 입력과 같고 바깥에서는 ±1인 함수")], ["K, \\lambda, g", t("switching gain, slope of the surface, gravitational acceleration", "전환되는 항의 gain, surface의 기울기, 중력 가속도")], ["d", t("matched disturbance", "matched disturbance")],
             ]}/>
             <T en={<ul>
-                <li><b>Accuracy.</b> Outside the layer the reaching condition is unchanged, so the state enters the layer in finite time. Inside, s follows a stable linear equation. In the limit |s| ≤ ΦD/K and |θ| ≤ ΦD/(Kλ). The state is confined to a neighbourhood of the origin and no longer converges to it.</li>
+                <li><b>Accuracy.</b> Outside the layer the reaching condition is unchanged, so the state enters the layer in finite time. Inside, s follows a stable linear equation. In the limit |s| ≤ ΦD/K and |θ| ≤ ΦD/(Kλ). The state is confined to a neighborhood of the origin and no longer converges to it.</li>
                 <li><b>Relation to PD control.</b> Inside the layer <M x="u = -g\sin\theta - (\lambda + K/\Phi)\,\omega - (\lambda K/\Phi)\,\theta"/>. This is gravity compensation with <M x="k_p = \lambda K/\Phi"/> and <M x="k_d = \lambda + K/\Phi"/>. For λ = 3, K = 5 and Φ = 0.5 the gains are 30 and 13. A thin layer is a high gain.</li>
                 <li><b>Lower limit of Φ.</b> With a held input, <M x="s_{k+1} \approx (1 - KT/\Phi)\,s_k + Td_k"/>. This recursion is stable if and only if KT/Φ &lt; 2, that is Φ &gt; KT/2. A thinner layer chatters like the sign function. At T = 10 ms and K = 5 the limit is 0.025 rad/s, and at 1 ms it is 0.0025 rad/s. For KT/Φ ≤ 1 s approaches its limit without alternating in sign.</li>
             </ul>} ko={<ul>

@@ -27,7 +27,7 @@ const Lqr = () => {
             <T en={<p>
                 A controllable linear system can be given any closed-loop poles by state feedback. The poles, however, do not say how large the
                 input becomes, and with several inputs many gains produce the same poles. LQR replaces the choice of poles by the choice of a cost.
-                The designer states how undesirable each state and input is, and the gain follows from the minimisation. This page first
+                The designer states how undesirable each state and input is, and the gain follows from the minimization. This page first
                 solves the problem with a finite horizon, then lets the horizon grow, and finally examines what the resulting gain guarantees.
             </p>} ko={<p>
                 Controllable한 선형 시스템은 state feedback으로 closed-loop pole을 원하는 곳에 둘 수 있다. 그러나 pole만 보아서는 입력이 얼마나 커지는지
@@ -39,7 +39,7 @@ const Lqr = () => {
             <h2>{t("Formulation", "정식화")}</h2>
             <Equation x="\min_{u_0, u_1, \dots} \; \sum_{k=0}^{\infty} \big( x_k^\top Q x_k + u_k^\top R u_k \big) \quad \text{s.t.} \quad x_{k+1} = A x_k + B u_k" terms={[
                 ["x_k", t("state at step k: cart position, pole angle and their rates", "step k의 상태. 카트의 위치, 막대의 각도와 각각의 속도")], ["u_k", t("force on the cart", "카트에 가하는 힘")],
-                ["A, B", t("dynamics linearised at the upright state, exactly discretised with 0.05 s", "upright position에서 선형화하고 0.05초로 정확히 이산화한 dynamics")],
+                ["A, B", t("dynamics linearized at the upright state, exactly discretized with 0.05 s", "upright position에서 선형화하고 0.05초로 정확히 이산화한 dynamics")],
                 ["Q", t("positive semidefinite state cost", "positive semidefinite인 상태 비용")], ["R", t("positive definite input cost", "positive definite인 입력 비용")],
             ]}/>
             <T en={<p>
@@ -52,7 +52,7 @@ const Lqr = () => {
             <Definition title={t("stabilisable and detectable", "stabilizable과 detectable")}>
                 <T en={<p>
                     A matrix is called Schur if all its eigenvalues lie strictly inside the unit circle. The pair (A, B) is <b>stabilisable</b> if a matrix F
-                    exists for which A − BF is Schur. With a factorisation <M x="Q = C^\top C"/>, the pair (A, C) is <b>detectable</b> if a matrix G exists for
+                    exists for which A − BF is Schur. With a factorization <M x="Q = C^\top C"/>, the pair (A, C) is <b>detectable</b> if a matrix G exists for
                     which A − GC is Schur. The first property says that the input can act on every mode that does not decay by itself. The second says that every such mode
                     appears in the cost.
                 </p>} ko={<p>
@@ -99,7 +99,7 @@ const Lqr = () => {
                     ["x, u", t("state and input at step k", "step k의 상태와 입력")], ["A, B, R", t("dynamics and input cost", "dynamics와 입력 비용")],
                 ]}/>
                 <T en={<p>
-                    Only the first term depends on u. It is nonnegative and vanishes exactly for u = −Kx, which is therefore the unique minimiser. The
+                    Only the first term depends on u. It is nonnegative and vanishes exactly for u = −Kx, which is therefore the unique minimizer. The
                     remaining terms give <M x="P_k = Q + A^\top P A - K^\top S K"/>. Since <M x="K^\top S K = A^\top P B K"/>, this equals <M x="Q + A^\top P (A - BK)"/>.
                     Finally <M x="V_k"/> is a minimum of nonnegative costs, so <M x="P_k \succeq 0"/>. ∎
                 </p>} ko={<p>
@@ -308,7 +308,7 @@ const Lqr = () => {
 
             <h2>{t("Choice of the Weights", "가중치의 선택")}</h2>
             <T en={<p>
-                States and inputs have different units, so equal weights rarely express equal importance. A common starting point, known as Bryson&apos;s rule, normalises
+                States and inputs have different units, so equal weights rarely express equal importance. A common starting point, known as Bryson&apos;s rule, normalizes
                 each quantity by its largest acceptable value (MIT 16.30 lecture notes, topic 12):
             </p>} ko={<p>
                 상태와 입력은 단위가 서로 다르므로 가중치가 같다고 해서 중요도가 같은 것은 아니다. 흔히 쓰는 출발점은 각 값을 허용할 수 있는 최댓값으로 정규화하는 것이며,
@@ -392,7 +392,7 @@ const Lqr = () => {
                     </p>
                     <p>
                         Hence <M x="|1 + L| \ge 1"/>, and the Nyquist plot stays outside the open unit disk around −1. If the gain is multiplied by g, stability can only be lost when the plot passes through −1/g.
-                        The points −1/g with g &gt; 1/2 lie inside the disk, so this does not happen. A phase shift φ can only destabilise the loop where |L| = 1 and L has the angle φ to the
+                        The points −1/g with g &gt; 1/2 lie inside the disk, so this does not happen. A phase shift φ can only destabilize the loop where |L| = 1 and L has the angle φ to the
                         negative real axis. There <M x="|1 + L| = 2\sin(\varphi/2)"/>, which is at least 1 only for φ ≥ 60°. ∎
                     </p>
                 </>} ko={<>
@@ -422,8 +422,8 @@ const Lqr = () => {
             ]}/>
             <T en={<p>
                 In the scalar example ϱ = 0.437, which guarantees stability for 0.70 &lt; g &lt; 1.78. The exact range follows from |2 − 1.618g| &lt; 1 and is 0.62 &lt; g &lt; 1.85. For the cart-pole ϱ = 0.727
-                and the guaranteed range is 0.58–3.66. Tested in steps of 0.01, the linearised loop is stable for gain factors between 0.48 and 3.68. Table 1 lists the
-                spectral radius of the linearised cart-pole for the gain K of this page when the input arrives late.
+                and the guaranteed range is 0.58–3.66. Tested in steps of 0.01, the linearized loop is stable for gain factors between 0.48 and 3.68. Table 1 lists the
+                spectral radius of the linearized cart-pole for the gain K of this page when the input arrives late.
             </p>} ko={<p>
                 Scalar 예제에서는 ϱ = 0.437이므로 0.70 &lt; g &lt; 1.78에서 안정성이 보장된다. 정확한 범위는 |2 − 1.618g| &lt; 1에서 0.62 &lt; g &lt; 1.85이다. Cart-pole에서는 ϱ = 0.727이고 보장되는
                 범위는 0.58–3.66이다. 배수를 0.01 간격으로 바꾸어 확인하면 선형화 모델의 loop는 0.48–3.68에서 안정하다. 표 1은 이 페이지의 gain K를 쓰고 입력이 늦게
@@ -449,15 +449,15 @@ const Lqr = () => {
                     ko: "상태 비용 한 항만 있는 horizon의 비용에서 시작한다.",
                 },
                 {
-                    en: "K minimises the Bellman equation for the current P.",
+                    en: "K minimizes the Bellman equation for the current P.",
                     ko: "현재 P에 대해 Bellman equation의 최소화 문제를 풀어 K를 얻는다.",
                 },
                 {
-                    en: "Substituting the minimiser gives the cost matrix of a horizon that is one step longer.",
+                    en: "Substituting the minimizer gives the cost matrix of a horizon that is one step longer.",
                     ko: "Minimizer를 대입하면 horizon이 한 step 더 긴 문제의 cost matrix가 된다.",
                 },
                 {
-                    en: "If (A, B) is stabilizable and (A, C) with Q = CᵀC is detectable, P converges to the stabilising solution of the Riccati equation. K is then computed once and used at every step.",
+                    en: "If (A, B) is stabilizable and (A, C) with Q = CᵀC is detectable, P converges to the stabilizing solution of the Riccati equation. K is then computed once and used at every step.",
                     ko: "(A, B)가 stabilizable이고 Q = CᵀC인 (A, C)가 detectable이면 P는 Riccati equation의 stabilizing solution으로 수렴한다. K는 한 번만 계산하여 모든 step에서 쓴다.",
                 },
             ]}/>
@@ -478,8 +478,8 @@ const Lqr = () => {
             <h2>Demo</h2>
             <DemoBoundary><LqrLab/></DemoBoundary>
             <T en={<p>
-                From a tilted start the cart first moves in the direction of the lean and afterwards returns to the origin. To move back it must
-                first tilt the pole towards the origin. No gain can avoid this order, which becomes important once the track is bounded.
+                From a tilted start the cart first moves in the direction of the lean and afterward returns to the origin. To move back it must
+                first tilt the pole toward the origin. No gain can avoid this order, which becomes important once the track is bounded.
             </p>} ko={<p>
                 막대가 기운 상태에서 시작하면 카트는 먼저 기운 쪽으로 움직이고, 그다음 원점으로 돌아온다. 돌아오려면 먼저 막대를 원점 쪽으로
                 기울여야 한다. 어떤 gain을 써도 이 순서를 피할 수 없으며, 트랙의 길이가 제한되면 이 점이 중요해진다.
@@ -487,7 +487,7 @@ const Lqr = () => {
 
             <h2>{t("Noise and State Estimation", "Noise와 상태 추정")}</h2>
             <T en={<p>
-                White process noise does not change the optimal gain. It only adds a constant to the average cost. If the state is not measured, the same K is applied to the estimate of a Kalman filter. This controller minimises the expected cost, but the margins above are no longer guaranteed (Doyle, 1978). Both statements are proved on the page on{" "}
+                White process noise does not change the optimal gain. It only adds a constant to the average cost. If the state is not measured, the same K is applied to the estimate of a Kalman filter. This controller minimizes the expected cost, but the margins above are no longer guaranteed (Doyle, 1978). Both statements are proved on the page on{" "}
                 <Link to={to("/algo/lqg")}>LQG control</Link>.
             </p>} ko={<p>
                 Process noise가 white noise이면 최적 gain은 바뀌지 않고 평균 비용에 상수가 더해질 뿐이다. 상태를 측정할 수 없으면 Kalman filter의 추정값에 같은 K를 곱한다. 이 제어기는 비용의 기댓값을 최소로 하지만, 위의 margin은 더 이상 보장되지 않는다(Doyle, 1978). 두 가지 모두 <Link to={to("/algo/lqg")}>LQG control</Link> 페이지에서 증명한다.
@@ -495,7 +495,7 @@ const Lqr = () => {
 
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>
-                Optimality holds for the linear model and without constraints. Far from the upright state the linearisation is wrong, and input saturation removes both optimality and the stability guarantee. Table 2 shows how much of the state space is lost.
+                Optimality holds for the linear model and without constraints. Far from the upright state the linearization is wrong, and input saturation removes both optimality and the stability guarantee. Table 2 shows how much of the state space is lost.
                 At 0.39 rad the gain requests 15.7 N, more than twice the limit of 6 N. Beyond this angle the saturated LQR lets the pole fall, although the linear theory promises
                 stability from every state.
             </p>} ko={<p>

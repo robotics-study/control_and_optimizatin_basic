@@ -1,6 +1,6 @@
 """Quadratic programming by a primal-dual interior-point method (Mehrotra predictor-corrector).
 
-minimise (1/2) x'Px + q'x   subject to   Gx <= h,  Ax = b
+minimize (1/2) x'Px + q'x   subject to   Gx <= h,  Ax = b
 """
 
 from collections.abc import Callable
@@ -76,7 +76,7 @@ def solve(problem: Problem, factorize: Factorization = dense) -> Solution:
         eliminate = factorize(problem, z / s)
 
         def newton(target: Array) -> tuple[Array, Array, Array, Array]:
-            """Step towards s_i z_i = s_i z_i - target_i and zero residuals."""
+            """Step toward s_i z_i = s_i z_i - target_i and zero residuals."""
             rhs = np.concatenate([-dual - G.T @ ((z * slack - target) / s), -equal])  # noqa: B023
             step = eliminate(rhs)  # noqa: B023
             dx, dy = step[:n], step[n:]
@@ -88,7 +88,7 @@ def solve(problem: Problem, factorize: Factorization = dense) -> Solution:
         except np.linalg.LinAlgError:  # slacks of an infeasible problem became too small
             break
         t = min(longest(s, ds), longest(z, dz))
-        # The predictor shows how far the gap can fall. The less it falls, the more centring.
+        # The predictor shows how far the gap can fall. The less it falls, the more centering.
         sigma = (float((s + t * ds) @ (z + t * dz)) / gap) ** 3
         dx, dy, ds, dz = newton(s * z + ds * dz - sigma * gap / m)
         t = min(1.0, 0.99 * min(longest(s, ds), longest(z, dz)))

@@ -37,7 +37,7 @@ export const rotate = (reflections: Vector[], b: Vector): Vector => {
     return out
 }
 
-// The x that minimises |Ax - b|^2, for a matrix with independent columns.
+// The x that minimizes |Ax - b|^2, for a matrix with independent columns.
 export const leastSquares = (a: Matrix, b: Vector): Vector => {
     const n = a[0].length
     const {r, reflections} = householder(a)
@@ -91,14 +91,14 @@ export const svd = (a: Matrix): Svd => {
     }
 }
 
-// The shortest minimiser of |Ax - b|. Relatively small singular values count as zero.
+// The shortest minimizer of |Ax - b|. Relatively small singular values count as zero.
 export const minimumNorm = (a: Matrix, b: Vector, tolerance = 1e-10): Vector => {
     const {u, sizes, v} = svd(a)
     const parts = apply(transpose(u), b).map((e, i) => (sizes[i] > tolerance * sizes[0] ? e / sizes[i] : 0))
     return apply(v, parts)
 }
 
-// The x that minimises |Ax - b|^2 + weight |x - prior|^2, as one least-squares problem.
+// The x that minimizes |Ax - b|^2 + weight |x - prior|^2, as one least-squares problem.
 export const ridge = (a: Matrix, b: Vector, weight: number, prior?: Vector): Vector => {
     const n = a[0].length
     const root = Math.sqrt(weight)

@@ -83,7 +83,7 @@ export const solve = (problem: Problem): Solution => {
         const roots = [s, z].map((list) => list.map((v) => power(v, -0.5)))
         // Entry (i, j) is the sum of tr(Fi S^-1 Fj Z). The matrix is symmetric.
         const system = transpose(c.map((_, j) => against(blocks, blocks.map(({slopes}, k) => multiply(multiply(inverse[k], slopes[j]), z[k])))))
-        // Step towards S Z = center I and zero residuals. extra corrects the linearization.
+        // Step toward S Z = center I and zero residuals. extra corrects the linearization.
         const newton = (center: number, extra: Matrix[] | null) => {
             const aims = inverse.map((t, k) => {
                 const product = multiply(primal[k], z[k])

@@ -24,8 +24,8 @@ DT, HOLD = 0.0025, 4  # integration step in seconds, steps per solution of the p
 STIFF, DAMPED = 100.0, 20.0  # feedback of every task, in 1/s^2 and 1/s
 SMALL, TINY = 1e-5, 1e-9  # weights that make the last and the earlier programs strictly convex
 ACCELERATION, FORCE = 10.0, 30.0  # typical sizes in m/s^2 or rad/s^2 and in N
-RAISED, LIFT = 0.08, 0.8  # height of the lifted foot in metres, time of the lift in seconds
-AWAY = -np.array([1.0, 0.7, 0.0]) / np.hypot(1.0, 0.7)  # from the FL foot towards the RR foot
+RAISED, LIFT = 0.08, 0.8  # height of the lifted foot in meters, time of the lift in seconds
+AWAY = -np.array([1.0, 0.7, 0.0]) / np.hypot(1.0, 0.7)  # from the FL foot toward the RR foot
 
 
 @dataclass(frozen=True)

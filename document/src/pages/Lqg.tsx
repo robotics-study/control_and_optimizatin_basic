@@ -75,7 +75,7 @@ const Lqg = () => {
                     </p>
                 </>}/>
                 <Equation x="J = \mathbb{E}\big[x_0^\top P_0 x_0\big] + \sum_{k=0}^{N-1} \operatorname{tr}(P_{k+1}W) + \sum_{k=0}^{N-1} \mathbb{E}\big[(u_k + K_k x_k)^\top S_k (u_k + K_k x_k)\big]" terms={[
-                    ["J", t("expected cost of the inputs u₀, …, u_{N−1}", "입력 u₀, …, u_{N−1}에 대한 비용의 기댓값")], ["x_k, u_k", t("state and input at step k", "step k의 상태와 입력")], ["P_k, K_k, S_k", t("matrices of the Riccati recursion", "Riccati recursion의 행렬")], ["W", t("covariance of the process noise", "process noise의 covariance")],
+                    ["J", <T en={<>expected cost of the inputs u₀, …, u<sub>N−1</sub></>} ko={<>입력 u₀, …, u<sub>N−1</sub>에 대한 비용의 기댓값</>}/>], ["x_k, u_k", t("state and input at step k", "step k의 상태와 입력")], ["P_k, K_k, S_k", t("matrices of the Riccati recursion", "Riccati recursion의 행렬")], ["W", t("covariance of the process noise", "process noise의 covariance")],
                 ]}/>
                 <T en={<>
                     <p>

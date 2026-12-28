@@ -219,7 +219,7 @@ const DigitalControl = () => {
                 Sensor 처리, 통신, 계산 때문에 명령은 T만큼 늦게 작용한다. Continuous time에서는 delay e<sup>−sT</sup> 때문에 characteristic equation이 다항식이 아니다. Discrete time에서는 delay가 유한 개의 상태를 더할 뿐이다. 추가되는 상태는 이미 보냈지만 아직 작용하지 않은 명령이다.
             </p>}/>
             <Equation x="\begin{gathered} x_{k+1} = A_d\, x_k + \Gamma_1\, u_{k-n} + \Gamma_0\, u_{k-n+1}, \qquad T = (n - 1)h + T' \\ \Gamma_0 = \int_0^{h - T'}\! e^{A\sigma} d\sigma\, B, \qquad \Gamma_1 = \int_{h - T'}^{h}\! e^{A\sigma} d\sigma\, B \end{gathered}" terms={[
-                ["x_k, u_k", t("state and command at the sample k", "sample k에서의 상태와 명령")], ["A_d", t("exact transition matrix over one period, e^{Ah}", "한 주기 동안의 정확한 transition matrix e^{Ah}")], ["T, n, T'", t("new term: delay, divided into full periods and a remainder 0 < T' ≤ h", "새로 추가된 항. Delay를 주기의 배수와 나머지 0 < T' ≤ h로 나눈다")],
+                ["x_k, u_k", t("state and command at the sample k", "sample k에서의 상태와 명령")], ["A_d", <T en={<>exact transition matrix over one period, e<sup>Ah</sup></>} ko={<>한 주기 동안의 정확한 transition matrix e<sup>Ah</sup></>}/>], ["T, n, T'", t("new term: delay, divided into full periods and a remainder 0 < T' ≤ h", "새로 추가된 항. Delay를 주기의 배수와 나머지 0 < T' ≤ h로 나눈다")],
                 ["\\Gamma_0, \\Gamma_1", t("new term: effect of the newer and of the older command within one period", "새로 추가된 항. 한 주기 안에서 새 명령과 이전 명령이 미치는 영향")], ["A, B", t("continuous-time plant", "continuous-time plant")],
             ]}/>
             <T en={<p>

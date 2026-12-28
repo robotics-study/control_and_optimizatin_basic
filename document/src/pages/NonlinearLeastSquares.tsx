@@ -209,7 +209,7 @@ const NonlinearLeastSquares = () => {
             </Proof>
             <Example title={t("J = diag(2, 1), r = (−4, −2), Δ = 1", "J = diag(2, 1), r = (−4, −2), Δ = 1")}>
                 <T en={<p>
-                    The gradient is <M x="J^\top r = (-8, -2)"/>, and p(λ) = (8/(4 + λ), 2/(1 + λ)). The Gauss-Newton step (2, 2) has the length 2.828. In the first step the sum is <M x="64/4^3 + 4/1^3 = 5"/>, so λ = 8 · 1.828/5 = 2.925. The step also turns: the ratio of its components changes from 1 to 2.6, towards the ratio 4 of the
+                    The gradient is <M x="J^\top r = (-8, -2)"/>, and p(λ) = (8/(4 + λ), 2/(1 + λ)). The Gauss-Newton step (2, 2) has the length 2.828. In the first step the sum is <M x="64/4^3 + 4/1^3 = 5"/>, so λ = 8 · 1.828/5 = 2.925. The step also turns: the ratio of its components changes from 1 to 2.6, toward the ratio 4 of the
                     negative gradient.
                 </p>} ko={<p>
                     Gradient는 <M x="J^\top r = (-8, -2)"/>이고 p(λ) = (8/(4 + λ), 2/(1 + λ))이다. Gauss-Newton step (2, 2)의 길이는 2.828이다. 첫 반복에서 분모의 합은 <M x="64/4^3 + 4/1^3 = 5"/>이므로 λ = 8 · 1.828/5 = 2.925이다. Step의 방향도 달라진다. 두 성분의 비는 1에서 2.6으로 바뀌어
@@ -320,7 +320,7 @@ const NonlinearLeastSquares = () => {
                 Iteration마다 Jacobian을 한 번 계산하고 m × n 행렬을 한 번 분해하며, 분해에는 O(mn²)이 든다. 변수가 많고 sparse한 문제에서는 SVD 대신 λ마다 damping한 연립 방정식을 sparse Cholesky나 QR로 분해한다. 길이가 Δ와 정확히 같을 필요는 없으므로 λ를 두세 번만 계산하면 충분하다.
             </p>}/>
 
-            <h2>{t("Demo", "데모")}</h2>
+            <h2>Demo</h2>
             <T en={<p>
                 The masses and the pole length of a cart-pole are identified from a recorded motion. The record is simulated: the pole is released at rest, 1.2 rad from the hanging position, a known force A sin(4t) acts on the cart for 2 s, and the position and the angle are sampled every 0.04 s with Gaussian noise of 5 mm
                 and 0.01 rad. The unknowns are x = (M, m, L). For a trial x the model is integrated from the same start, and the residual contains the 100 differences divided by the standard deviations. Nonpositive parameters are outside the domain.
@@ -383,7 +383,7 @@ const NonlinearLeastSquares = () => {
                 <li><b>회전.</b> x + p라는 update는 벡터 공간을 가정한다. Pose에서는 tangent space에서 step을 계산해 manifold에 적용한다. 유도는 SLAM 사이트의 <a href={`${SLAM}/algo/nonlinear_least_squares`}>Nonlinear Least Squares</a> 페이지에 있다.</li>
             </ul>}/>
 
-            <h2>{t("Implementation", "구현")}</h2>
+            <h2>Implementation</h2>
             <Source files={[
                 {path: "python/copt/convex/nonlinear.py", code: python}, {path: "python/copt/control/identify.py", code: identify}, {path: "document/src/engine/leastSquares.ts", code: typescript},
             ]}/>
