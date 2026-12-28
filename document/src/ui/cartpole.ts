@@ -36,6 +36,14 @@ export class CartPole {
     }
 }
 
+// 추정한 상태나 계획한 상태를 겹쳐 그리는 반투명한 cart-pole
+export const shadow = ([p, theta]: Point, color: string, length = LENGTH): THREE.Group => {
+    const group = new THREE.Group()
+    const tip = [p + length * Math.sin(theta), -0.12, PIVOT + length * Math.cos(theta)]
+    group.add(block([0.34, 0.22, 0.14], color, [p, 0, RAIL + 0.08], 0.25), rod([p, -0.12, PIVOT], tip, 0.018, color, 0.55), dot(tip, 0.056, color, 0.45))
+    return group
+}
+
 export const rail = (half: number, y = 0): THREE.Group => {
     const group = new THREE.Group()
     group.add(block([2 * half, 0.05, 0.03], INK.steel, [0, y, RAIL - 0.05]))

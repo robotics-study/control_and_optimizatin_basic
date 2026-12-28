@@ -17,7 +17,7 @@ export const response = (k: Loop, delay: number, w: number): Complex => {
 }
 
 // Frequencies at which f changes sign, refined by bisection.
-const crossings = (f: (w: number) => number): number[] => {
+export const crossings = (f: (w: number) => number): number[] => {
     const values = GRID.map(f)
     return GRID.slice(1).flatMap((end, i) => {
         if (values[i] > 0 === values[i + 1] > 0) return []
@@ -41,17 +41,26 @@ export interface Margins {
     peak: number                // largest |1 / (1 + L)|, the inverse distance of L from -1
 }
 
-export const margins = (k: Loop, delay: number): Margins => {
-    const spare = crossings((w) => size(k, w) - 1).map((w) => ({w, left: (Math.PI + phase(k, delay, w)) / w}))
+// Margins of any loop from |L| and the continuous phase of L without its delay.
+export const marginsOf = (sizeAt: (w: number) => number, phaseAt: (w: number) => number, delay: number): Margins => {
+    const turn = 2 * Math.PI
+    const late = (w: number) => phaseAt(w) - w * delay
+    // Below -180 degrees, a further delay first has to turn the curve around to -180 - 360.
+    const spare = crossings((w) => sizeAt(w) - 1).map((w) => {
+        const above = (Math.PI + phaseAt(w)) % turn
+        return {w, left: (above < 0 ? above + turn : above) / w - delay}
+    })
     const least = spare.reduce((best, s) => (s.left < best.left ? s : best), {w: NaN, left: Infinity})
     // A delay can wind the curve past -180 degrees again.
-    const gains = [0, 1, 2].flatMap((turn) => crossings((w) => phase(k, delay, w) + Math.PI + 2 * Math.PI * turn)).map((w) => 1 / size(k, w))
+    const gains = [0, 1, 2].flatMap((n) => crossings((w) => late(w) + Math.PI + turn * n)).map((w) => 1 / sizeAt(w))
     return {
         crossover: least.w, phase: least.left * least.w, delay: least.left,
         upper: Math.min(Infinity, ...gains.filter((g) => g > 1)), lower: Math.max(0, ...gains.filter((g) => g < 1)),
         peak: Math.max(...GRID.map((w) => {
-            const [re, im] = response(k, delay, w)
-            return 1 / Math.hypot(1 + re, im)
+            const [r, a] = [sizeAt(w), late(w)]
+            return 1 / Math.hypot(1 + r * Math.cos(a), r * Math.sin(a))
         })),
     }
 }
+
+export const margins = (k: Loop, delay: number): Margins => marginsOf((w) => size(k, w), (w) => phase(k, 0, w), delay)

@@ -1,8 +1,8 @@
 import {norm, plus, times, Vector} from "./linalg"
 import {Solution, solve} from "./qp"
 
-export const AHEAD = 0.15       // the controlled point lies this far in front of the axle, in metres
-export const ROBOT = 0.25       // radius of the robot in metres
+export const AHEAD = 0.15       // the controlled point lies this far in front of the axle, in meters
+export const ROBOT = 0.25       // radius of the robot in meters
 export const SPEED = 1          // limit on each velocity component of the point, in m/s
 
 export interface Obstacle {
@@ -20,7 +20,7 @@ export const point = ([x, y, heading]: Vector): Vector => [x + AHEAD * Math.cos(
 export const barrier = (p: Vector, o: Obstacle): number =>
     (p[0] - o.x) ** 2 + (p[1] - o.y) ** 2 - (o.radius + ROBOT + AHEAD) ** 2
 
-// Proportional controller towards the goal, which ignores the obstacles.
+// Proportional controller toward the goal, which ignores the obstacles.
 export const nominal = (p: Vector, goal: Vector): Vector => {
     const u = times(plus(goal, p, -1), 1.2)
     return times(u, Math.min(1, SPEED / Math.max(norm(u), 1e-9)))

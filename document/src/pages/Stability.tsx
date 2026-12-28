@@ -20,13 +20,13 @@ const Stability = () => {
             <T en={<p>
                 A controller must first of all keep the system near the desired state. The question of this page is the following. The closed loop{" "}
                 <M x="\dot x = f(x)"/> and a state at which it can rest are given. It is to be decided whether every solution that starts nearby stays
-                nearby, whether it converges, and from how far away it still converges. The solution is known in closed form only for linear systems and
+                nearby, whether it converges, and from how far away it still converges. The solution is known in closed form only for <Link to={to("/algo/linear-systems")}>linear systems</Link> and
                 a few nonlinear ones, and a simulation covers one initial state at a time. Lyapunov's methods answer the question from f
                 alone. The example is a pendulum held upright by a motor with limited torque.
             </p>} ko={<p>
                 제어기는 무엇보다 시스템을 원하는 상태 근처에 유지해야 한다. 이 페이지에서 다루는 문제는 다음과 같다. Closed loop{" "}
                 <M x="\dot x = f(x)"/>와 시스템이 정지해 있을 수 있는 상태가 주어진다. 근처에서 시작한 해가 계속 근처에 머무는지, 그 상태로 수렴하는지,
-                얼마나 먼 곳에서 시작해도 수렴하는지를 판별해야 한다. 해를 식으로 구할 수 있는 것은 선형 시스템과 일부 비선형 시스템뿐이고, 시뮬레이션은 한 번에 초기 상태
+                얼마나 먼 곳에서 시작해도 수렴하는지를 판별해야 한다. 해를 식으로 구할 수 있는 것은 <Link to={to("/algo/linear-systems")}>선형 시스템</Link>과 일부 비선형 시스템뿐이고, 시뮬레이션은 한 번에 초기 상태
                 하나만 확인한다. Lyapunov의 방법은 해를 구하지 않고 f만으로 이 문제에 답한다. 예제는 torque가 제한된 모터로 세운 pendulum이다.
             </p>}/>
 
@@ -84,8 +84,8 @@ const Stability = () => {
             ]}/>
             <T en={<ul>
                 <li><b>Stable</b>: the condition above holds. The state stays close but need not converge. An undamped pendulum hanging down is an example.</li>
-                <li><b>Asymptotically stable</b>: stable, and x(t) → 0 for all x(0) in a neighbourhood. The set of all such x(0) is the <b>region of attraction</b>. If it is the whole state space, the equilibrium point is <b>globally asymptotically stable</b>.</li>
-                <li><b>Exponentially stable</b>: ‖x(t)‖ ≤ k‖x(0)‖e<sup>−λt</sup> in a neighbourhood for some k, λ &gt; 0. For linear systems asymptotic and exponential stability coincide.</li>
+                <li><b>Asymptotically stable</b>: stable, and x(t) → 0 for all x(0) in a neighborhood. The set of all such x(0) is the <b>region of attraction</b>. If it is the whole state space, the equilibrium point is <b>globally asymptotically stable</b>.</li>
+                <li><b>Exponentially stable</b>: ‖x(t)‖ ≤ k‖x(0)‖e<sup>−λt</sup> in a neighborhood for some k, λ &gt; 0. For linear systems asymptotic and exponential stability coincide.</li>
             </ul>} ko={<ul>
                 <li><b>Stable</b>: 위 조건이 성립한다. 상태가 가까이 머물지만 수렴할 필요는 없다. 마찰 없이 아래로 매달린 pendulum이 그 예이다.</li>
                 <li><b>Asymptotically stable</b>: stable이고, 근방의 모든 x(0)에서 x(t) → 0이다. 이러한 x(0)의 집합이 <b>region of attraction</b>이다. 이 집합이 전체 상태 공간이면 <b>globally asymptotically stable</b>이다.</li>
@@ -200,7 +200,7 @@ const Stability = () => {
             </Proof>
             <T en={<p>
                 The integral also interprets V. x<sup>⊤</sup>Px is the total cost <M x="\int_0^\infty x(t)^\top Q x(t)\,dt"/> that the closed loop accumulates
-                from x. LQR minimises a cost of this form over the feedback gain.
+                from x. LQR minimizes a cost of this form over the feedback gain.
             </p>} ko={<p>
                 이 적분은 V의 의미도 보여 준다. x<sup>⊤</sup>Px는 x에서 시작한 closed loop가 누적하는 비용 <M x="\int_0^\infty x(t)^\top Q x(t)\,dt"/>이다.
                 LQR은 이런 형태의 비용을 최소로 하는 feedback gain을 구한다.
@@ -230,7 +230,7 @@ const Stability = () => {
                 </p>}/>
             </Example>
 
-            <h2>{t("Linearisation (Lyapunov's Indirect Method)", "Linearization (Lyapunov's indirect method)")}</h2>
+            <h2>{t("Linearization (Lyapunov's Indirect Method)", "Linearization (Lyapunov's indirect method)")}</h2>
             <T en={<p>
                 The quadratic function of the linear system also works for the nonlinear system close to the equilibrium point, because the
                 neglected terms are small compared with the linear ones.
@@ -272,7 +272,7 @@ const Stability = () => {
             <T en={<p>
                 The proportional gain must exceed the gradient of the gravity torque, and any positive derivative gain then suffices. Two limits of the
                 method remain. The result is local and does not state how far from upright the pendulum may start. If the largest real part is zero, the
-                linearisation is inconclusive: x = 0 is unstable for ẋ = x³ and asymptotically stable for ẋ = −x³, and both have the linearisation ẋ = 0.
+                linearization is inconclusive: x = 0 is unstable for ẋ = x³ and asymptotically stable for ẋ = −x³, and both have the linearization ẋ = 0.
             </p>} ko={<p>
                 Proportional gain은 중력 torque의 기울기보다 커야 하며, 그러면 derivative gain은 양수이기만 하면 된다. 이 방법에는 두 가지 한계가 있다. 결과가
                 국소적이므로 pendulum이 얼마나 기운 상태에서 시작해도 되는지는 알 수 없다. 또한 실수부의 최댓값이 0이면 linearization으로 판별할 수 없다. ẋ = x³에서 x = 0은
@@ -327,7 +327,7 @@ const Stability = () => {
 
             <h2>{t("Estimating the Region of Attraction", "Region of attraction의 추정")}</h2>
             <T en={<p>
-                For the nonlinear closed loop the function <M x="V = x^\top P x"/> from the linearisation is a candidate on a larger set. The set to look for is a
+                For the nonlinear closed loop the function <M x="V = x^\top P x"/> from the linearization is a candidate on a larger set. The set to look for is a
                 sublevel set, because V̇ &lt; 0 on a region of another shape does not prevent a solution from leaving that region.
             </p>} ko={<p>
                 비선형 closed loop에서는 linearization으로 구한 <M x="V = x^\top P x"/>를 더 넓은 집합에서 후보로 쓴다. 이때 sublevel set을 찾아야 한다. 다른 모양의
@@ -390,7 +390,7 @@ const Stability = () => {
             if 2 xᵀP f(x, π(x)) ≥ 0:                   # 4
                 return the previous level`} steps={[
                 {
-                    en: "The closed loop is linearised at the upright equilibrium, where the torque limit is not active.",
+                    en: "The closed loop is linearized at the upright equilibrium, where the torque limit is not active.",
                     ko: "Torque 제한에 걸리지 않는 upright equilibrium point에서 closed loop를 linearization한다.",
                 },
                 {
@@ -495,8 +495,10 @@ const Stability = () => {
                     <tr><th>{t("linear with time delay, or measured response", "time delay가 있는 선형 시스템, 측정한 frequency response")}</th><td>Nyquist criterion</td><td>Z = N + P = 0</td><td><Link to={to("/algo/margins")}>Stability Margins</Link></td></tr>
                     <tr><th>{t("nonlinear, local", "비선형, 국소")}</th><td>{t("Lyapunov's indirect method", "Lyapunov's indirect method")}</td><td>{t("Re λ < 0 for the Jacobian", "Jacobian의 Re λ < 0")}</td><td>{t("this page", "이 페이지")}</td></tr>
                     <tr><th>{t("nonlinear, region of attraction", "비선형, region of attraction")}</th><td>{t("Lyapunov's direct method, LaSalle", "Lyapunov's direct method, LaSalle")}</td><td>V &gt; 0, V̇ &lt; 0</td><td>{t("this page", "이 페이지")}</td></tr>
-                    <tr><th>{t("existence of a stabilising gain", "안정화하는 gain의 존재")}</th><td>PBH test</td><td>stabilizable</td><td><Link to={to("/algo/controllability")}>Controllability</Link></td></tr>
-                    <tr><th>MPC</th><td>{t("terminal cost and terminal set", "terminal cost, terminal set")}</td><td>{t("optimal cost decreases", "optimal cost가 감소")}</td><td><Link to={to("/algo/mpc")}>MPC</Link></td></tr>
+                    <tr><th>{t("nonlinear, with a disturbance", "비선형, disturbance가 있을 때")}</th><td>ISS-Lyapunov function</td><td>V̇ ≤ −α(|x|) + σ(|w|)</td><td><Link to={to("/algo/iss-passivity")}>ISS</Link></td></tr>
+                    <tr><th>{t("nonlinear, linearized by feedback", "비선형, feedback으로 선형화")}</th><td>zero dynamics</td><td>{t("minimum phase", "minimum phase")}</td><td><Link to={to("/algo/feedback-linearization")}>Feedback Linearization</Link></td></tr>
+                    <tr><th>{t("existence of a stabilizing gain", "안정화하는 gain의 존재")}</th><td>PBH test</td><td>stabilizable</td><td><Link to={to("/algo/controllability")}>Controllability</Link></td></tr>
+                    <tr><th>MPC</th><td>{t("terminal cost and terminal set", "terminal cost, terminal set")}</td><td>{t("optimal cost decreases", "optimal cost가 감소")}</td><td><Link to={to("/algo/mpc-invariant-sets")}>{t("stability of MPC", "MPC의 안정성")}</Link></td></tr>
                     <tr><th>{t("safety instead of convergence", "수렴이 아닌 safety")}</th><td>control barrier function</td><td>ḣ ≥ −αh</td><td><Link to={to("/algo/cbf")}>CBF</Link></td></tr>
                 </tbody>
             </table>
@@ -505,13 +507,15 @@ const Stability = () => {
             <T en={<p>
                 The size of the certified region depends on the choice of Q, and a quadratic V is a poor fit far from the equilibrium. The check on
                 samples is numerical evidence and not a proof between the samples. For polynomial dynamics, sum-of-squares programming (Parrilo, 2000) replaces
-                the sign condition on V̇ by the condition that a polynomial is a sum of squares, which is a convex problem and holds at every point. All
-                statements concern the model. An unmodelled motor lag or time delay changes f, and a system that is stable for the model may then be unstable. The pages on
+                the sign condition on V̇ by the condition that a polynomial is a sum of squares, which is a convex problem and holds at every point. If the system matrix is uncertain or varies in time, one V for
+                all matrices is found by <Link to={to("/algo/semidefinite-programming")}>semidefinite programming</Link>. All
+                statements concern the model. An unmodeled motor lag or time delay changes f, and a system that is stable for the model may then be unstable. The pages on
                 poles and stability margins quantify this for linear systems.
             </p>} ko={<p>
                 이렇게 구한 region of attraction의 크기는 Q의 선택에 달려 있으며, equilibrium point에서 멀어지면 2차 함수 V는 잘 맞지 않는다. Sample에서의 검사는 수치적 근거일 뿐
                 sample 사이에 대한 증명은 아니다. Dynamics가 polynomial이면 sum-of-squares programming(Parrilo, 2000)을 쓸 수 있다. V̇의 부호 조건을 polynomial이
-                sum of squares라는 조건으로 바꾸면 convex problem이 되고, 결과가 모든 점에서 성립한다. 또한 여기의 결론은 모두 모델에 대한 것이다. 모델에 없는 motor lag나 time
+                sum of squares라는 조건으로 바꾸면 convex problem이 되고, 결과가 모든 점에서 성립한다. System matrix가 불확실하거나 시간에 따라 변하면 모든 행렬에 공통인 V를{" "}
+                <Link to={to("/algo/semidefinite-programming")}>semidefinite programming</Link>으로 구한다. 또한 여기의 결론은 모두 모델에 대한 것이다. 모델에 없는 motor lag나 time
                 delay가 있으면 f가 달라지므로, 모델에서 stable인 시스템도 실제로는 unstable일 수 있다. 선형 시스템에서 그 영향의 크기는 pole과 stability margin 페이지에서
                 다룬다.
             </p>}/>

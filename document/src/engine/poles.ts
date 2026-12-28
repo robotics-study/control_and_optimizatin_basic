@@ -1,5 +1,5 @@
 import {add, apply, eye, Matrix, multiply, Vector} from "./linalg"
-import {discretise} from "./lqr"
+import {discretise} from "./linear"
 import {LAG, MASS} from "./pid"
 
 export const STEP = 0.005       // integration step of the simulation in seconds
@@ -67,7 +67,7 @@ export const routh = (coefficients: Vector): Vector => {
 export const signChanges = (column: Vector): number => column.filter((v, i) => i > 0 && v > 0 !== column[i - 1] > 0).length
 
 // State (z, v, thrust deviation).
-const PLANT: [Matrix, Matrix] = [[[0, 1, 0], [0, 0, 1 / MASS], [0, 0, -1 / LAG]], [[0], [0], [1 / LAG]]]
+export const PLANT: [Matrix, Matrix] = [[[0, 1, 0], [0, 0, 1 / MASS], [0, 0, -1 / LAG]], [[0], [0], [1 / LAG]]]
 
 // Closed-loop matrix from one sample to the next, with the input held in between.
 export const sampled = ({kp, ki, kd}: Loop, period: number): Matrix => {

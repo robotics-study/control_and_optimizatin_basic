@@ -13,7 +13,7 @@ const ConvexFunctions = () => {
     return (
         <>
             <T en={<p>
-                The previous page described the sets over which one can optimise. This page treats the functions that are minimised. A convex function has
+                The previous page described the sets over which one can optimize. This page treats the functions that are minimized. A convex function has
                 no local minimum that is not global, which is a statement about the whole domain. The question is how to establish convexity from
                 information that can be computed: values, gradients and Hessians. The page states the definition, proves the first- and
                 second-order conditions, lists the operations that preserve convexity, and introduces the two constants, strong convexity and
@@ -112,7 +112,7 @@ const ConvexFunctions = () => {
                     ["s", t("position on the segment from x to y", "x에서 y로 향하는 선분 위의 위치")], ["x, y", t("two points of the domain", "정의역의 두 점")],
                 ]}/>
                 <T en={<p>
-                    Conversely, let the tangent condition hold and let <M x="z = \theta x + (1-\theta) y"/>. Apply it at z towards x and towards y,
+                    Conversely, let the tangent condition hold and let <M x="z = \theta x + (1-\theta) y"/>. Apply it at z toward x and toward y,
                     multiply by θ and 1 − θ, and add. The gradient terms sum to{" "}
                     <M x="\nabla f(z)^\top (\theta x + (1-\theta) y - z) = 0"/>, which leaves <M x="\theta f(x) + (1-\theta) f(y) \ge f(z)"/>. ∎
                 </p>} ko={<p>
@@ -123,11 +123,11 @@ const ConvexFunctions = () => {
             </Proof>
             <T en={<p>
                 Local information, the gradient at one point, thus yields a bound that holds globally. Setting ∇f(x) = 0 gives f(y) ≥ f(x) for all
-                y, so a stationary point of a convex function is a global minimiser. In terms of the previous page, the tangent plane is a supporting hyperplane
+                y, so a stationary point of a convex function is a global minimizer. In terms of the previous page, the tangent plane is a supporting hyperplane
                 of the epigraph at (x, f(x)), with the normal <M x="(\nabla f(x), -1)"/>.
             </p>} ko={<p>
                 한 점의 gradient라는 local information에서 global underestimator를 얻는다. ∇f(x) = 0을 대입하면 모든 y에서 f(y) ≥ f(x)이므로, convex
-                function의 stationary point는 global minimiser이다. 앞 페이지의 용어로 말하면 tangent plane은 (x, f(x))에서 epigraph의 supporting
+                function의 stationary point는 global minimizer이다. 앞 페이지의 용어로 말하면 tangent plane은 (x, f(x))에서 epigraph의 supporting
                 hyperplane이고, 그 normal은 <M x="(\nabla f(x), -1)"/>이다.
             </p>}/>
 
@@ -244,7 +244,7 @@ const ConvexFunctions = () => {
                 <M x="\sum_k \lVert x_k - r_k \rVert_Q^2"/> is convex in the inputs when the states depend affinely on them, which is
                 the case for linear dynamics. With nonlinear dynamics the same cost is in general not convex. This difference separates the MPC
                 page from the iLQR page. Rule 3 shows that the largest joint torque <M x="\max_i |\tau_i|"/> is convex in the contact forces. Rule 5 shows that
-                minimising over the current input keeps the cost-to-go convex in the state. For a quadratic the minimum has a closed form, which is the step from
+                minimizing over the current input keeps the cost-to-go convex in the state. For a quadratic the minimum has a closed form, which is the step from
                 which the Riccati equation of the LQR page is derived:
             </p>} ko={<p>
                 제어 페이지에 나오는 비용은 이 규칙으로 판별할 수 있다. 상태가 입력에 대해 affine이면, 즉 dynamics가 선형이면 규칙 1과 2에 의해 추종 비용{" "}
@@ -255,7 +255,7 @@ const ConvexFunctions = () => {
             </p>}/>
             <Equation x="\inf_y \begin{bmatrix} x \\ y \end{bmatrix}^{\!\top} \begin{bmatrix} A & B \\ B^\top & C \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = x^\top \big( A - B C^{-1} B^\top \big) x, \qquad y^\star = -C^{-1} B^\top x" terms={[
                 ["A, B, C", t("blocks of a positive semidefinite matrix, with C positive definite", "positive semidefinite 행렬의 블록. C는 positive definite이다")],
-                ["y^\\star", t("minimiser for the given x, where 2Bᵀx + 2Cy = 0", "주어진 x에 대한 minimiser. 2Bᵀx + 2Cy = 0을 만족한다")],
+                ["y^\\star", t("minimizer for the given x, where 2Bᵀx + 2Cy = 0", "주어진 x에 대한 minimizer. 2Bᵀx + 2Cy = 0을 만족한다")],
                 ["A - B C^{-1} B^\\top", t("new term: Schur complement of C, positive semidefinite by rule 5", "새로 추가된 항. C의 Schur complement. 규칙 5에 의해 positive semidefinite이다")],
             ]}/>
 
@@ -318,12 +318,12 @@ const ConvexFunctions = () => {
                 ]}/>
                 <T en={<p>If S is the whole space and p* is the minimum of f, attained at x*, then</p>} ko={<p>S가 전체 공간이고 f의 최솟값 p*를 x*에서 갖는다면 다음도 성립한다.</p>}/>
                 <Equation x="\frac{1}{2M} \lVert \nabla f(x) \rVert^2 \;\le\; f(x) - p^\star \;\le\; \frac{1}{2m} \lVert \nabla f(x) \rVert^2, \qquad \lVert x - x^\star \rVert \le \frac{1}{m} \lVert \nabla f(x) \rVert" terms={[
-                    ["p^\\star, x^\\star", t("minimum and minimiser of f", "f의 최솟값과 minimiser")], ["\\nabla f(x)", t("gradient at x, which can be computed", "x에서의 gradient. 계산할 수 있는 양이다")],
+                    ["p^\\star, x^\\star", t("minimum and minimizer of f", "f의 최솟값과 minimizer")], ["\\nabla f(x)", t("gradient at x, which can be computed", "x에서의 gradient. 계산할 수 있는 양이다")],
                 ]}/>
             </Theorem>
             <Proof>
                 <T en={<p>
-                    The first line is Taylor's theorem with the bounds on the Hessian. For the second line fix x and minimise all parts of{" "}
+                    The first line is Taylor's theorem with the bounds on the Hessian. For the second line fix x and minimize all parts of{" "}
                     <M x="f(x) + \nabla f(x)^\top (y-x) + \tfrac{m}{2} \lVert y - x \rVert^2 \le f(y) \le f(x) + \nabla f(x)^\top (y-x) + \tfrac{M}{2} \lVert y - x \rVert^2"/>{" "}
                     over y. The quadratic with the constant c is smallest at <M x="y = x - \nabla f(x)/c"/> with the value{" "}
                     <M x="f(x) - \lVert \nabla f(x) \rVert^2 / (2c)"/>. Hence{" "}
@@ -377,17 +377,17 @@ const ConvexFunctions = () => {
 
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<ul>
-                <li>Convexity does not guarantee that a minimiser exists. The function <M x="e^{x}"/> is convex and has none. Strong convexity on the whole
+                <li>Convexity does not guarantee that a minimizer exists. The function <M x="e^{x}"/> is convex and has none. Strong convexity on the whole
                     space guarantees a unique one, since the quadratic lower bound makes all sublevel sets bounded.</li>
                 <li>Convexity does not imply fast algorithms, because the curvature may vanish or differ strongly between directions. The descent page
                     quantifies this by the condition number.</li>
                 <li>Numerical tests can refute convexity and cannot prove it. One pair of points with a negative chord gap is a counterexample, whereas any finite
                     number of successful tests leaves the rest of the domain open.</li>
                 <li>Exponentials overflow in double precision for arguments above about 709. The implementation of log-sum-exp subtracts the largest exponent before
-                    exponentiating and adds it back afterwards, which changes neither the value nor the weights.</li>
+                    exponentiating and adds it back afterward, which changes neither the value nor the weights.</li>
             </ul>} ko={<ul>
-                <li>Convexity는 minimiser의 존재를 보장하지 않는다. <M x="e^{x}"/>는 convex이지만 minimiser가 없다. 전체 공간에서 strongly convex이면 quadratic
-                    하한에 의해 모든 sublevel set이 유계이므로 minimiser가 존재하고 유일하다.</li>
+                <li>Convexity는 minimizer의 존재를 보장하지 않는다. <M x="e^{x}"/>는 convex이지만 minimizer가 없다. 전체 공간에서 strongly convex이면 quadratic
+                    하한에 의해 모든 sublevel set이 유계이므로 minimizer가 존재하고 유일하다.</li>
                 <li>Convexity는 빠른 수렴을 보장하지도 않는다. Curvature가 0에 가까워지거나 방향에 따라 크게 다를 수 있기 때문이다. Descent 페이지에서 이를 condition
                     number로 정량화한다.</li>
                 <li>수치 실험으로는 convexity를 반증할 수 있을 뿐 증명할 수 없다. Chord와 그래프의 간격이 음수인 두 점이 하나라도 있으면 반례가 되지만, 유한한 횟수의 시험을

@@ -1,4 +1,4 @@
-"""The logarithmic barrier method for a linear program: minimise c.x subject to Gx <= h."""
+"""The logarithmic barrier method for a linear program: minimize c.x subject to Gx <= h."""
 
 from dataclasses import dataclass
 
@@ -10,7 +10,7 @@ from copt.types import Array
 @dataclass(frozen=True)
 class Centre:
     t: float
-    x: Array  # minimiser of t c.x - sum log(h - Gx)
+    x: Array  # minimizer of t c.x - sum log(h - Gx)
     newton: int  # Newton steps used
     gap: float  # m / t, a bound on c.x - p*
 

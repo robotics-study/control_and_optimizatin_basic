@@ -1,8 +1,10 @@
+import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
 import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
+import {useTo} from "../ui/Shell"
 import Source from "../ui/Source"
 import {Definition, Example, Proof, Theorem} from "../ui/Statement"
 import DualGeometry from "../views/DualGeometry"
@@ -12,23 +14,24 @@ import typescript from "../engine/duality.ts?raw"
 
 const Duality = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
-                The optimality condition of the previous page compares a point with all feasible points and is not a finite computation when inequalities are present.
+                The optimality condition for <Link to={to("/algo/convex-problems")}>convex problems</Link> compares a point with all feasible points and is not a finite computation when inequalities are present.
                 Duality replaces it by a finite system of equations and inequalities. A Lagrange multiplier is introduced for every constraint. The multipliers give a
                 lower bound on the optimal value, a test for optimality, and the sensitivity of the optimum to the constraints (Boyd and
                 Vandenberghe, 2004, chapter 5). For a robot finger pressed against a wall
                 the multiplier is the contact force, which the demo shows.
             </p>} ko={<p>
-                앞 페이지의 optimality condition은 한 점을 모든 feasible point와 비교하는 조건이므로, 부등식 제약이 있으면 유한한 계산으로 확인할 수 없다. Duality는
+                <Link to={to("/algo/convex-problems")}>Convex problem</Link>의 optimality condition은 한 점을 모든 feasible point와 비교하는 조건이므로, 부등식 제약이 있으면 유한한 계산으로 확인할 수 없다. Duality는
                 이를 유한한 개수의 등식과 부등식으로 바꾼다. 제약마다 Lagrange multiplier를 두면 optimal value의 하한, optimality 판정, 제약에 대한 optimal
                 value의 sensitivity를 얻는다(Boyd와 Vandenberghe, 2004, 5장). 벽에 눌린 로봇 손끝에서 multiplier는 contact force이며, demo에서 이를 확인한다.
             </p>}/>
 
             <h2>Lagrangian</h2>
             <T en={<p>
-                Consider the problem of minimising <M x="f_0(x)"/> subject to <M x="f_i(x) \le 0"/> for i = 1, …, m and Ax = b, over x in a domain D. This is the{" "}
+                Consider the problem of minimizing <M x="f_0(x)"/> subject to <M x="f_i(x) \le 0"/> for i = 1, …, m and Ax = b, over x in a domain D. This is the{" "}
                 <b>primal problem</b>. Convexity is not assumed yet. The Lagrangian adds the weighted constraints to the objective, and the dual function is its
                 infimum over x:
             </p>} ko={<p>
@@ -73,7 +76,7 @@ const Duality = () => {
                 </p>}/>
             </Proof>
             <T en={<p>
-                The best bound is found by the <b>dual problem</b> of maximising g(λ, ν) subject to λ ≥ 0. Its value is d* ≤ p*, and it is a convex problem for
+                The best bound is found by the <b>dual problem</b> of maximizing g(λ, ν) subject to λ ≥ 0. Its value is d* ≤ p*, and it is a convex problem for
                 every primal problem. For a feasible x and a dual feasible (λ, ν) the difference <M x="f_0(x) - g(\lambda, \nu)"/> is the{" "}
                 <b>duality gap</b>. It bounds the suboptimality of x without knowing p*, and solvers use it as a stopping criterion. The word dual is justified by a
                 symmetric form: the supremum of L over λ ≥ 0 and ν is <M x="f_0(x)"/> for a feasible x and +∞ otherwise, so
@@ -89,7 +92,7 @@ const Duality = () => {
             ]}/>
             <Example title={t("the dual of a QP and of an LP", "QP와 LP의 dual")}>
                 <T en={<p>
-                    Take the QP of minimising <M x="\tfrac12 x^\top P x + q^\top x"/> subject to <M x="Gx \le h"/> with P ≻ 0. The gradient of the Lagrangian,{" "}
+                    Take the QP of minimizing <M x="\tfrac12 x^\top P x + q^\top x"/> subject to <M x="Gx \le h"/> with P ≻ 0. The gradient of the Lagrangian,{" "}
                     <M x="Px + q + G^\top \lambda"/>, vanishes at <M x="x = -P^{-1}(q + G^\top \lambda)"/>. Inserting this point gives
                 </p>} ko={<p>
                     P ≻ 0일 때 <M x="Gx \le h"/>를 지키며 <M x="\tfrac12 x^\top P x + q^\top x"/>를 최소화하는 QP를 생각하자. Lagrangian의 gradient{" "}
@@ -99,9 +102,9 @@ const Duality = () => {
                     ["P, q", t("quadratic and linear cost", "2차 비용과 1차 비용")], ["G, h", t("inequality constraints Gx ≤ h", "부등식 제약 Gx ≤ h")], ["\\lambda", t("multipliers, λ ≥ 0", "multiplier. λ ≥ 0")],
                 ]}/>
                 <T en={<p>
-                    The dual is again a QP, with one variable per constraint and only sign constraints. For the LP of minimising <M x="c^\top x"/> subject to Gx ≤ h the
+                    The dual is again a QP, with one variable per constraint and only sign constraints. For the LP of minimizing <M x="c^\top x"/> subject to Gx ≤ h the
                     Lagrangian <M x="(c + G^\top \lambda)^\top x - h^\top \lambda"/> is linear in x. Its infimum is −∞ unless{" "}
-                    <M x="c + G^\top \lambda = 0"/>. The dual is therefore the LP of maximising <M x="-h^\top \lambda"/> subject to this equation and λ ≥ 0.
+                    <M x="c + G^\top \lambda = 0"/>. The dual is therefore the LP of maximizing <M x="-h^\top \lambda"/> subject to this equation and λ ≥ 0.
                 </p>} ko={<p>
                     Dual은 제약마다 변수가 하나씩 있고 부호 제약만 있는 QP이다. Gx ≤ h를 지키며 <M x="c^\top x"/>를 최소화하는 LP에서는 Lagrangian{" "}
                     <M x="(c + G^\top \lambda)^\top x - h^\top \lambda"/>가 x에 대해 선형이다. <M x="c + G^\top \lambda = 0"/>이 아니면 하한이 −∞이다.
@@ -162,9 +165,9 @@ const Duality = () => {
             <T en={<p>
                 For LPs and QPs all inequalities are affine, so feasibility alone is sufficient. The proof also has a geometric reading for one constraint. The
                 set of all pairs <M x="(f_1(x), f_0(x))"/> is drawn in a plane. A line with the slope −λ that supports the set from below meets the vertical axis at the
-                height g(λ). Two problems are compared in figure 1. In the first, <M x="x^2"/> is minimised over [0, 2] subject to x ≥ 1. The set is the
+                height g(λ). Two problems are compared in figure 1. In the first, <M x="x^2"/> is minimized over [0, 2] subject to x ≥ 1. The set is the
                 boundary of a convex region, <M x="g(\lambda) = \lambda - \lambda^2/4"/>, and the line for λ = 2 meets the axis at p* = 1. In the second,{" "}
-                <M x="-x^2"/> is minimised over [0, 1] subject to x ≤ ½. The optimal value is −¼. The Lagrangian <M x="-x^2 + \lambda(x - \tfrac12)"/> is concave in x
+                <M x="-x^2"/> is minimized over [0, 1] subject to x ≤ ½. The optimal value is −¼. The Lagrangian <M x="-x^2 + \lambda(x - \tfrac12)"/> is concave in x
                 and smallest at an endpoint, so <M x="g(\lambda) = \min(-\lambda/2, \; \lambda/2 - 1)"/>. Its maximum is d* = −½ at λ = 1, and the gap ¼ remains.
                 No line can touch the set at the optimum, because the set bends away from below.
             </p>} ko={<p>
@@ -178,7 +181,7 @@ const Duality = () => {
             </p>}/>
             <DualGeometry/>
             <T en={<p>
-                Slater's condition can fail for a convex problem. Minimising x subject to <M x="x^2 \le 0"/> has the single feasible point 0 and p* = 0. The
+                Slater's condition can fail for a convex problem. Minimizing x subject to <M x="x^2 \le 0"/> has the single feasible point 0 and p* = 0. The
                 Lagrangian <M x="x + \lambda x^2"/> gives <M x="g(\lambda) = -1/(4\lambda)"/>, whose supremum is 0 but is not attained by any λ. No multiplier
                 exists, and the KKT conditions below have no solution, since their first equation reads 1 + 2λ · 0 = 0.
             </p>} ko={<p>
@@ -211,9 +214,9 @@ const Duality = () => {
                 ]}/>
                 <T en={<><p>
                     Both ends agree, so both inequalities are equalities. The second one gives <M x="\sum_i \lambda_i f_i(x) = 0"/>. All terms are
-                    nonpositive, hence each is zero. The first one states that x minimises <M x="L(\cdot, \lambda, \nu)"/>, so its gradient vanishes at x.
+                    nonpositive, hence each is zero. The first one states that x minimizes <M x="L(\cdot, \lambda, \nu)"/>, so its gradient vanishes at x.
                 </p><p>
-                    <b>Sufficiency.</b> With λ ≥ 0 the Lagrangian is convex in x, and a point with zero gradient minimises it. Therefore{" "}
+                    <b>Sufficiency.</b> With λ ≥ 0 the Lagrangian is convex in x, and a point with zero gradient minimizes it. Therefore{" "}
                     <M x="g(\lambda, \nu) = L(x, \lambda, \nu) = f_0(x)"/>, where the last step uses complementary slackness and Ax = b. A feasible x whose value
                     equals a lower bound is optimal. ∎
                 </p></>} ko={<><p>
@@ -235,7 +238,7 @@ const Duality = () => {
             </p>}/>
             <Example title={t("a QP solved by hand", "손으로 푸는 QP")}>
                 <T en={<><p>
-                    Minimise <M x="\tfrac12 (x_1 - 2)^2 + \tfrac12 (x_2 - 1)^2"/> subject to <M x="x_1 + x_2 \le 1.5"/> and <M x="x_1 \le 1"/>. The first KKT condition reads{" "}
+                    Minimize <M x="\tfrac12 (x_1 - 2)^2 + \tfrac12 (x_2 - 1)^2"/> subject to <M x="x_1 + x_2 \le 1.5"/> and <M x="x_1 \le 1"/>. The first KKT condition reads{" "}
                     <M x="x_1 = 2 - \lambda_1 - \lambda_2"/> and <M x="x_2 = 1 - \lambda_1"/>. Complementary slackness leaves four cases.
                 </p><ol>
                     <li>No constraint active: λ = 0 and x = (2, 1). Both constraints are violated.</li>
@@ -346,10 +349,10 @@ const Duality = () => {
 
             <h2>Dual ascent</h2>
             <T en={<p>
-                The dual problem can be solved instead of the primal one. Let x(λ) minimise <M x="L(\cdot, \lambda)"/>. For every other μ,{" "}
+                The dual problem can be solved instead of the primal one. Let x(λ) minimize <M x="L(\cdot, \lambda)"/>. For every other μ,{" "}
                 <M x="g(\mu) \le L(x(\lambda), \mu) = g(\lambda) + \sum_i (\mu_i - \lambda_i) f_i(x(\lambda))"/>. The constraint values at x(λ) are thus the slope of a plane that lies above
                 the concave function g and touches it at λ. Where g is differentiable, this slope is its gradient. The gradient of the dual function is the constraint violation at
-                the minimiser of the Lagrangian. Projected gradient ascent therefore
+                the minimizer of the Lagrangian. Projected gradient ascent therefore
                 raises the force of a penetrated wall and lowers the force of a wall that is not reached:
             </p>} ko={<p>
                 Primal problem 대신 dual problem을 풀 수도 있다. x(λ)가 <M x="L(\cdot, \lambda)"/>를 최소화한다고 하자. 다른 모든 μ에 대해{" "}
@@ -358,7 +361,7 @@ const Duality = () => {
                 gradient ascent는 penetration이 있는 벽의 multiplier를 키우고 접촉하지 않은 벽의 multiplier를 줄인다.
             </p>}/>
             <Equation x="x(\lambda) = c - \tfrac1k \sum_i \lambda_i n_i, \qquad \lambda_i \leftarrow \max\!\big(0, \; \lambda_i + \eta \, (n_i^\top x(\lambda) - h_i)\big)" terms={[
-                ["x(\\lambda)", t("minimiser of the Lagrangian for fixed λ", "λ를 고정했을 때 Lagrangian을 최소화하는 점")],
+                ["x(\\lambda)", t("minimizer of the Lagrangian for fixed λ", "λ를 고정했을 때 Lagrangian을 최소화하는 점")],
                 ["\\eta", t("new term: step size in N/m", "새로 추가된 항. step size(N/m)")], ["n_i^\\top x - h_i", t("penetration depth of wall i", "i번째 벽의 penetration depth")],
                 ["c, k", t("commanded position and stiffness", "명령 위치와 stiffness")],
             ]}/>
@@ -400,7 +403,7 @@ const Duality = () => {
                 감소 비율이 가장 작은 값 0.479가 되는 것은 <M x="\eta = 2k/(\sigma_{\min} + \sigma_{\max}) = 200"/> N/m일 때이다. 표 1의 결과가 두 값과 일치한다.
             </p>}/>
             <table>
-                <caption>{t("Table 1. Iterations of dual ascent from λ = 0 until p* − g < 1e-3 J and the penetration is below 1 mm, c = (1.1, 0.9, −0.3), at most 2000 iterations", "표 1. λ = 0에서 시작한 dual ascent가 p* − g < 1e-3 J, penetration 1 mm 미만에 이를 때까지의 반복 수. c = (1.1, 0.9, −0.3), 최대 2000회")}</caption>
+                <caption>{t("Table 1. Iterations of dual ascent from λ = 0 until p* − g < 10⁻³ J and the penetration is below 1 mm, c = (1.1, 0.9, −0.3), at most 2000 iterations", "표 1. λ = 0에서 시작한 dual ascent가 p* − g < 10⁻³ J, penetration 1 mm 미만에 이를 때까지의 반복 수. c = (1.1, 0.9, −0.3), 최대 2000회")}</caption>
                 <thead><tr><th>η (N/m)</th><th>10</th><th>60</th><th>135</th><th>200</th><th>260</th><th>280</th></tr></thead>
                 <tbody><tr><th>{t("iterations", "반복 수")}</th><td>192</td><td>30</td><td>12</td><td>9</td><td>37</td><td>{t("no convergence", "수렴하지 않음")}</td></tr></tbody>
             </table>
@@ -413,7 +416,7 @@ const Duality = () => {
             λᵢ ← max(0, λᵢ + η (nᵢᵀx − hᵢ))     # 2
     return x, λ`} steps={[
                 {
-                    en: "The Lagrangian is minimised over x for the current multipliers. For this quadratic objective the minimiser has a closed form.",
+                    en: "The Lagrangian is minimized over x for the current multipliers. For this quadratic objective the minimizer has a closed form.",
                     ko: "현재 multiplier에 대해 Lagrangian을 x로 최소화한다. 이 quadratic objective에서는 minimizer가 closed form으로 주어진다.",
                 },
                 {
@@ -425,7 +428,7 @@ const Duality = () => {
             <h2>Demo</h2>
             <DemoBoundary><DualLab/></DemoBoundary>
             <T en={<p>
-                The iterates approach the optimum from inside the walls. They are infeasible until convergence, while g(λ) increases towards p* from
+                The iterates approach the optimum from inside the walls. They are infeasible until convergence, while g(λ) increases toward p* from
                 below. A target in free space leaves all multipliers at zero.
             </p>} ko={<p>
                 Iterate는 벽 안쪽에서 optimum으로 다가간다. 수렴하기 전에는 infeasible이며, 그동안 g(λ)는 아래에서 p*로 증가한다. 목표가 벽에
@@ -456,16 +459,18 @@ const Duality = () => {
 
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>
-                Dual ascent converges only linearly and recovers a feasible x only in the limit. It also requires that the inner minimisation is easy and that a
-                minimiser exists. For an LP the Lagrangian is linear and has none.
+                Dual ascent converges only linearly and recovers a feasible x only in the limit. Its step size is limited, which the <Link to={to("/algo/augmented-lagrangian")}>augmented Lagrangian method</Link> avoids. It also requires that the inner minimization is easy and that a
+                minimizer exists. For an LP the Lagrangian is linear and has none.
                 The interior-point method solves the KKT conditions for x and λ together and needs far fewer iterations. If the gradients of the active constraints
                 are linearly dependent, as for a box with redundant faces, the multipliers are not unique, and the individual values must not be interpreted as sensitivities. For
-                problems that are not convex the gap may stay positive, and the KKT conditions are then not sufficient. The dual value remains a valid lower bound.
+                problems that are not convex the gap may stay positive, and the KKT conditions are then not sufficient. The dual value remains a valid lower bound. For constraints on
+                matrices a gap can remain even in a convex problem, as the page on <Link to={to("/algo/semidefinite-programming")}>semidefinite programming</Link> shows.
             </p>} ko={<p>
-                Dual ascent는 선형으로만 수렴하고, feasible한 x는 극한에서야 얻는다. 안쪽 최소화가 쉬워야 하고 minimiser가 존재해야 한다는 조건도 있다. LP에서는
-                Lagrangian이 선형이므로 minimiser가 없다. Interior-point method는 KKT 조건을 x와 λ에 대해 함께 풀며 반복 수가 훨씬 적다. 중복된 면이 있는 box처럼 active
+                Dual ascent는 선형으로만 수렴하고, feasible한 x는 극한에서야 얻는다. 안정한 step size에 한계가 있으며, <Link to={to("/algo/augmented-lagrangian")}>augmented Lagrangian method</Link>에는 이 제한이 없다. 안쪽 최소화가 쉬워야 하고 minimizer가 존재해야 한다는 조건도 있다. LP에서는
+                Lagrangian이 선형이므로 minimizer가 없다. Interior-point method는 KKT 조건을 x와 λ에 대해 함께 풀며 반복 수가 훨씬 적다. 중복된 면이 있는 box처럼 active
                 constraint의 gradient가 일차 종속이면 multiplier가 유일하지 않으므로, 각 값을 sensitivity로 해석해서는 안 된다. Convex가 아닌 문제에서는 gap이 양수로
-                남을 수 있고, 이때 KKT 조건은 충분조건이 아니다. 그래도 dual function의 값은 여전히 올바른 하한이다.
+                남을 수 있고, 이때 KKT 조건은 충분조건이 아니다. 그래도 dual function의 값은 여전히 올바른 하한이다. 행렬에 대한 제약이 있으면
+                convex problem에서도 gap이 남을 수 있으며, <Link to={to("/algo/semidefinite-programming")}>semidefinite programming</Link> 페이지에서 그 예를 다룬다.
             </p>}/>
 
             <h2>Implementation</h2>

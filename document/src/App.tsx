@@ -23,7 +23,7 @@ const Home = () => {
     const lang = useLang()
     const to = useTo()
     const intro = t(
-        "Study notes on convex optimisation and control. Each page gives the formulation and analysis of one method, together with a 3D robot demo whose solver runs in the browser.",
+        "Study notes on convex optimization and control. Each page gives the formulation and analysis of one method, together with a 3D robot demo whose solver runs in the browser.",
         "Convex optimization과 제어에 대한 학습 노트. 각 페이지는 방법 하나의 정식화와 분석을 다루며, 브라우저에서 solver를 직접 실행하는 3D 로봇 데모를 포함한다.")
     usePageMeta(SITE, intro, "")
     return (
@@ -47,7 +47,7 @@ const Home = () => {
                 {SECTIONS.map(({id, title, desc}, i) => (
                     <section key={id}>
                         <div className="part">
-                            <h2><i>{["I", "II", "III", "IV"][i]}</i>{title[lang]}<Link to={to(`/section/${id}`)}>Introduction →</Link></h2>
+                            <h2><i>{["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"][i]}</i>{title[lang]}<Link to={to(`/section/${id}`)}>Introduction →</Link></h2>
                             <p>{desc[lang]}</p>
                         </div>
                         <div className="cards">

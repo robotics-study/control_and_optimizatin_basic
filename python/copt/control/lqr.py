@@ -4,6 +4,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
+from copt.control.linear import discretise
 from copt.control.plants import Dynamics, jacobians
 from copt.types import Array
 
@@ -13,20 +14,6 @@ class Regulator:
     K: Array  # u = -K x
     P: Array  # x'Px is the optimal cost from x
     iterations: int
-
-
-def discretise(a: Array, b: Array, dt: float) -> tuple[Array, Array]:
-    """Exact discretisation for an input held over dt: exp([[A, B], [0, 0]] dt)."""
-    n, m = b.shape
-    block = np.zeros((n + m, n + m))
-    block[:n, :n], block[:n, n:] = a * dt / 1024, b * dt / 1024
-    power, term = np.eye(n + m), np.eye(n + m)
-    for k in range(1, 9):
-        term = term @ block / k
-        power = power + term
-    for _ in range(10):  # exp(M) = exp(M / 1024)^1024
-        power = power @ power
-    return power[:n, :n], power[:n, n:]
 
 
 def linearise(f: Dynamics, x: Array, u: Array, dt: float) -> tuple[Array, Array]:

@@ -27,7 +27,7 @@ const Feedback = () => {
                 ["\\pi", t("controller", "제어기")],
             ]}/>
             <T en={<p>
-                Inserting π into f gives a new dynamical system, the closed loop. Its behaviour differs from that of the plant, and it is the object that is analysed in this section. The simplest question is whether
+                Inserting π into f gives a new dynamical system, the closed loop. Its behavior differs from that of the plant, and it is the object that is analyzed in this section. The simplest question is whether
                 the closed loop has an equilibrium point at the reference and whether the state converges to it.
             </p>} ko={<p>
                 π를 f에 대입하면 closed loop라는 새로운 dynamical system이 된다. Closed loop는 plant와 다르게 움직이며, 이 대분류에서 분석하는 대상은 이 시스템이다. 먼저 확인할 것은
@@ -80,21 +80,25 @@ const Feedback = () => {
             <T en={<p>
                 Lyapunov functions apply to nonlinear systems and also describe the set of initial states from which the state converges, but a suitable function must be found. For linear time-invariant systems the poles decide
                 stability exactly. The frequency response shows in addition how much model error and time delay the loop tolerates, and it can be measured without a model. The linear methods
-                apply to a nonlinear robot after linearisation, near one operating point and as long as no actuator saturates. Controllability and observability are properties of the plant and hold
-                before any controller is designed.
+                apply to a nonlinear robot after linearization, near one operating point and as long as no actuator saturates. The time response of a linear system, on which these methods rest, is derived on the
+                first page of the section. PID control follows stability, because its gains are chosen with the characteristic polynomial. The pages on poles and on the frequency
+                response analyze the same PID loop and are meant to be read in this order.
             </p>} ko={<p>
                 Lyapunov function은 비선형 시스템에도 적용되고 어떤 초기 상태에서 수렴하는지도 알려 주지만, 알맞은 함수를 찾아야 한다. Linear time-invariant system의 안정성은 pole로 정확히
                 판정할 수 있다. Frequency response를 쓰면 loop가 견디는 model error와 time delay의 크기까지 구할 수 있으며, 모델 없이 측정할 수도 있다. 비선형인 로봇에 선형 방법을 쓰려면 먼저
-                linearization을 해야 하고, 그 결과는 한 동작점 근처에서 actuator saturation이 없을 때만 유효하다. Controllability와 observability는 plant의 성질이며 제어기를 설계하기 전에
-                정해진다.
+                linearization을 해야 하고, 그 결과는 한 동작점 근처에서 actuator saturation이 없을 때만 유효하다. 이 방법들의 바탕이 되는 선형 시스템의 시간 응답은 첫 페이지에서 유도한다. PID의 gain은 characteristic polynomial로 정하므로 PID는 stability 다음에
+                다룬다. Pole과 frequency response 페이지는 같은 PID loop를 분석하며, 이 순서대로 읽는 것을 전제로 한다.
             </p>}/>
 
             <PageTable section="feedback" questions={{
+                "linear-systems": {en: "How does a linear system move, and which difference equation describes it exactly between samples?", ko: "선형 시스템은 어떻게 움직이며, sampling한 시스템은 어떤 difference equation을 정확히 따르는가?"},
                 "stability": {en: "Does the state return to the equilibrium, and from which initial states?", ko: "상태가 equilibrium point로 돌아오는가, 어떤 initial state에서 돌아오는가?"},
                 "pid": {en: "What do the proportional, integral and derivative terms contribute?", ko: "Proportional, integral, derivative 항은 각각 어떤 역할을 하는가?"},
                 "poles": {en: "For which gains and sampling periods is a linear loop stable?", ko: "어떤 gain과 sampling period에서 선형 loop가 안정한가?"},
                 "margins": {en: "How much gain change and time delay does the loop tolerate?", ko: "Loop는 gain의 변화와 time delay를 얼마나 견디는가?"},
-                "controllability": {en: "Can the input reach every state, and can the state be determined from the output?", ko: "입력으로 모든 상태에 도달할 수 있는가, 출력으로 상태를 결정할 수 있는가?"},
+                "loop-shaping": {en: "Which compensator gives the loop a wanted frequency response?", ko: "Loop의 frequency response를 원하는 모양으로 만드는 compensator는 무엇인가?"},
+                "cascade-control": {en: "What can be computed from the reference in advance, and how are a fast and a slow loop combined?", ko: "Reference로 미리 계산할 수 있는 입력은 무엇이며, 빠른 loop와 느린 loop를 어떻게 결합하는가?"},
+                "digital-control": {en: "What do sampling, finite resolution and time delay change in the closed loop?", ko: "Sampling, 유한한 resolution, time delay는 closed loop를 어떻게 바꾸는가?"},
             }}/>
             <References works={["murray", "franklin", "khalil"]}/>
         </>

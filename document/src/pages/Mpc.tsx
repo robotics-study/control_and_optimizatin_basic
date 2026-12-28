@@ -1,8 +1,10 @@
+import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
 import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
+import {useTo} from "../ui/Shell"
 import Source from "../ui/Source"
 import {Definition, Example, Proof, Theorem} from "../ui/Statement"
 import MpcLab from "../views/MpcLab"
@@ -11,6 +13,7 @@ import typescript from "../engine/mpc.ts?raw"
 
 const Mpc = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
@@ -26,7 +29,7 @@ const Mpc = () => {
             <T en={<p>
                 LQR ignores these limits. Clipping its output keeps the input admissible but gives up optimality and stability, and a limit on a
                 state, such as the end of a track, cannot be imposed by clipping at all, because the state at the limit is the result of
-                inputs applied earlier. MPC therefore includes the limits in the optimisation and accepts that a problem has to be solved while the system is running.
+                inputs applied earlier. MPC therefore includes the limits in the optimization and accepts that a problem has to be solved while the system is running.
             </p>} ko={<p>
                 LQR은 이러한 제한을 고려하지 않는다. LQR의 출력을 잘라 내면 입력 제한은 지킬 수 있지만 optimality와 안정성을 잃는다. 트랙의 끝과 같은 상태의 제한은
                 입력을 자르는 방법으로는 지킬 수 없다. 제한에 도달한 상태는 그 전에 준 입력의 결과이기 때문이다. 그래서 MPC는 제한을 optimization에 포함하고, 그 대신
@@ -69,7 +72,7 @@ const Mpc = () => {
                 <T en={<p>
                     For the Riccati solution P the completed square of the LQR page reads{" "}
                     <M x="x_k^\top Q x_k + u_k^\top R u_k + x_{k+1}^\top P x_{k+1} = x_k^\top P x_k + v_k^\top S v_k"/>. Hence each stage costs{" "}
-                    <M x="x_k^\top P x_k - x_{k+1}^\top P x_{k+1} + v_k^\top S v_k"/>. In the sum over k all terms with P cancel except the first and the last, and the last is cancelled by the
+                    <M x="x_k^\top P x_k - x_{k+1}^\top P x_{k+1} + v_k^\top S v_k"/>. In the sum over k all terms with P cancel except the first and the last, and the last is canceled by the
                     terminal cost. ∎
                 </p>} ko={<p>
                     P가 Riccati equation의 해이면 LQR 페이지의 완전제곱 식은{" "}
@@ -90,7 +93,7 @@ const Mpc = () => {
             <T en={<p>Substituting the dynamics repeatedly expresses all predicted states by the current state and the inputs:</p>}
                ko={<p>Dynamics를 거듭 대입하면 예측한 모든 상태를 현재 상태와 입력으로 나타낼 수 있다.</p>}/>
             <Equation x="X = F x_0 + H U, \qquad \min_U \; \tfrac12 U^\top (H^\top \bar Q H + \bar R) U + (H^\top \bar Q F x_0)^\top U" terms={[
-                ["X, U", t("stacked states x₁ … x_N and inputs u₀ … u_{N−1}", "상태 x₁ … x_N과 입력 u₀ … u_{N−1}을 쌓은 벡터")],
+                ["X, U", <T en={<>stacked states x₁ … x<sub>N</sub> and inputs u₀ … u<sub>N−1</sub></>} ko={<>상태 x₁ … x<sub>N</sub>과 입력 u₀ … u<sub>N−1</sub>을 쌓은 벡터</>}/>],
                 ["F, H", t("new term: free and forced response of the dynamics", "새로 추가된 항. dynamics의 free response와 forced response")],
                 ["\\bar Q, \\bar R", t("block diagonal costs, with P in the last block", "블록 대각 비용. 마지막 블록은 P")], ["x_0", t("measured state", "측정한 상태")],
             ]}/>
@@ -126,15 +129,15 @@ const Mpc = () => {
                 ["w", t("new term: inputs and states in the order of time", "새로 추가된 항. 시간 순서로 쌓은 입력과 상태")], ["A, B", t("discrete dynamics", "이산 dynamics")], ["Q, R, P", t("state cost, input cost and terminal cost", "상태 비용, 입력 비용, terminal cost")], ["x_0", t("measured state", "측정한 상태")], ["I", t("identity matrix", "단위행렬")],
             ]}/>
             <T en={<p>
-                This sparse form is larger, but its nonzero blocks lie near the diagonal. For n states and m inputs, factorising the condensed Hessian costs O(N³m³) operations per interior-point iteration. A solver that uses the banded
-                structure needs O(N(n + m)³), which is linear in the horizon (Wang and Boyd, 2010). The condensed form suits short horizons and few inputs, the sparse form long horizons.
+                This sparse form is larger, but its nonzero blocks lie near the diagonal. For n states and m inputs, factorizing the condensed Hessian costs O(N³m³) operations per interior-point iteration. A solver that uses the banded
+                structure needs O(N(n + m)³), which is linear in the horizon (Wang and Boyd, 2010). The page on <Link to={to("/algo/kkt-systems")}>KKT systems</Link> derives this elimination and counts its operations. The condensed form suits short horizons and few inputs, the sparse form long horizons.
             </p>} ko={<p>
                 이 sparse form은 변수가 더 많지만 0이 아닌 block이 대각선 근처에만 있다. 상태가 n개, 입력이 m개이면 interior-point iteration마다 condensed form의 Hessian을 분해하는 데 O(N³m³)이
-                든다. Band 구조를 이용하는 solver에서는 O(N(n + m)³)으로 horizon에 비례한다(Wang and Boyd, 2010). Condensed form은 horizon이 짧고 입력이 적을 때, sparse form은 horizon이 길 때 알맞다.
+                든다. Band 구조를 이용하는 solver에서는 O(N(n + m)³)으로 horizon에 비례한다(Wang and Boyd, 2010). 이 소거의 유도와 계산량은 <Link to={to("/algo/kkt-systems")}>KKT system 페이지</Link>에 있다. Condensed form은 horizon이 짧고 입력이 적을 때, sparse form은 horizon이 길 때 알맞다.
             </p>}/>
             <T en={<p>
                 Condensing has a numerical drawback for unstable systems. The entries of H contain powers of A, and the open-loop pole of the cart-pole, 1.248 per step, makes the condition number of the Hessian grow
-                roughly like <M x="1.248^{2N}"/>. Table 1 shows it. Optimising over <M x="v_k = u_k + Kx_k"/> instead of <M x="u_k"/> removes the problem, because by the
+                roughly like <M x="1.248^{2N}"/>. Table 1 shows it. Optimizing over <M x="v_k = u_k + Kx_k"/> instead of <M x="u_k"/> removes the problem, because by the
                 identity above the Hessian in v is block diagonal with the blocks S. The input limits then depend on the predicted states as well.
             </p>} ko={<p>
                 불안정한 시스템에서는 condensed form에 수치적인 단점이 있다. H의 성분에는 A의 거듭제곱이 들어 있고, cart-pole의 open-loop pole은 step당 1.248이므로 Hessian의 condition number가 대략{" "}
@@ -244,7 +247,7 @@ const Mpc = () => {
                 ρ = 300이어도 0.005가 남는다.
             </p>}/>
             <T en={<p>
-                The multipliers depend on the state, so ρ must exceed the largest one that occurs in operation. Too large a value makes the QP badly scaled. One slack per step is needed. A single slack for the whole horizon penalises only the largest violation, and a cart outside the limit then stays there, because it would have to move outwards
+                The multipliers depend on the state, so ρ must exceed the largest one that occurs in operation. Too large a value makes the QP badly scaled. One slack per step is needed. A single slack for the whole horizon penalizes only the largest violation, and a cart outside the limit then stays there, because it would have to move outwards
                 briefly before it can return. Input limits stay hard, since the actuator enforces them in any case.
             </p>} ko={<p>
                 Multiplier는 상태에 따라 달라지므로 ρ는 운용 중에 나타나는 가장 큰 multiplier보다 커야 한다. 그러나 너무 크면 QP의 scaling이 나빠진다. Slack은 step마다 하나씩 필요하다. Horizon 전체에 slack을 하나만 두면 가장 큰 constraint violation에만 penalty가 붙는다.
@@ -287,75 +290,34 @@ const Mpc = () => {
             ]}/>
             <Theorem title={t("stability with terminal cost and terminal set", "terminal cost와 terminal set이 있을 때의 안정성")}>
                 <T en={<p>
-                    Let Q and R be positive definite, let <M x="\mathcal{X}_f"/> contain a neighbourhood of the origin, and let the conditions above hold. Then the MPC is recursively feasible, and the
+                    Let Q and R be positive definite, let <M x="\mathcal{X}_f"/> contain a neighborhood of the origin, and let the conditions above hold. Then the MPC is recursively feasible, and the
                     origin of the closed loop is asymptotically stable for every initial state in the feasible set <M x="\mathcal{X}_N"/>.
                 </p>} ko={<p>
                     Q와 R이 positive definite이고, <M x="\mathcal{X}_f"/>가 원점의 근방을 포함하며, 위의 조건이 성립한다고 하자. 그러면 MPC는 recursively feasible이고, feasible set{" "}
                     <M x="\mathcal{X}_N"/>의 모든 초기 상태에서 closed loop의 원점은 asymptotically stable이다.
                 </p>}/>
             </Theorem>
-            <Proof>
-                <T en={<>
-                    <p>
-                        <b>Feasibility and decrease.</b> Shift the optimal input sequence of step k by one and append <M x="-K x_N"/>. The first N − 1 inputs lead through states that were
-                        admissible in the old plan. The appended input is admissible and keeps the last state in <M x="\mathcal{X}_f"/>, because <M x="x_N \in \mathcal{X}_f"/>. The shifted sequence therefore satisfies
-                        all constraints at step k + 1. Its cost is{" "}
-                        <M x="V_N^\star(x_k) - \ell(x_k, u_k) + [V_f(A_K x_N) - V_f(x_N) + \ell(x_N, -K x_N)]"/>, and the bracket is not positive.
-                        The optimal cost at step k + 1 cannot be larger.
-                    </p>
-                    <p>
-                        <b>Convergence.</b> Summing the decrease over all steps shows that <M x="\sum_k \ell(x_k, u_k) \le V_N^\star(x_0)"/>. The sum is finite and{" "}
-                        <M x="\ell(x, u) \ge \tfrac12 \lambda_{\min}(Q) \lVert x \rVert^2"/>, where <M x="\lambda_{\min}"/> is the smallest eigenvalue. Hence <M x="x_k \to 0"/>.
-                    </p>
-                    <p>
-                        <b>Stability.</b> For <M x="x \in \mathcal{X}_f"/> the inputs −Kx are feasible for all N steps, and summing the condition on <M x="V_f"/> shows that they cost at most{" "}
-                        <M x="V_f(x)"/>. Hence <M x="V_N^\star(x) \le \tfrac12 \lambda_{\max}(P) \lVert x \rVert^2"/> near the origin. As <M x="V_N^\star"/> does not increase,{" "}
-                        <M x="\lVert x_k \rVert^2 \le \lVert x_0 \rVert^2 \lambda_{\max}(P)/\lambda_{\min}(Q)"/> for all k, so trajectories that start close to the origin stay close to it. ∎
-                    </p>
-                </>} ko={<>
-                    <p>
-                        <b>Feasibility와 감소.</b> Step k의 optimal input sequence를 한 step 당기고 끝에 <M x="-K x_N"/>을 붙인다. 처음 N − 1개의 입력이 지나는 상태는 이전 계획에서 이미 제약을 만족했다.{" "}
-                        <M x="x_N \in \mathcal{X}_f"/>이므로 끝에 붙인 입력도 제약을 만족하고 마지막 상태는 <M x="\mathcal{X}_f"/>에 남는다. 따라서 이 sequence는 step k + 1에서 모든 제약을
-                        만족한다. 그 비용은 <M x="V_N^\star(x_k) - \ell(x_k, u_k) + [V_f(A_K x_N) - V_f(x_N) + \ell(x_N, -K x_N)]"/>이고 대괄호 안은 0 이하이다. Step k + 1의 optimal cost는 이보다 클 수 없다.
-                    </p>
-                    <p>
-                        <b>수렴.</b> 모든 step의 감소량을 더하면 <M x="\sum_k \ell(x_k, u_k) \le V_N^\star(x_0)"/>이다. 합이 유한하고, 가장 작은 eigenvalue를 <M x="\lambda_{\min}"/>이라고 하면{" "}
-                        <M x="\ell(x, u) \ge \tfrac12 \lambda_{\min}(Q) \lVert x \rVert^2"/>이므로 <M x="x_k \to 0"/>이다.
-                    </p>
-                    <p>
-                        <b>안정성.</b> <M x="x \in \mathcal{X}_f"/>이면 입력 −Kx는 N step 동안 feasible이고, <M x="V_f"/>의 조건을 더하면 그 비용은 <M x="V_f(x)"/> 이하이다. 따라서 원점 근처에서{" "}
-                        <M x="V_N^\star(x) \le \tfrac12 \lambda_{\max}(P) \lVert x \rVert^2"/>이다. <M x="V_N^\star"/>는 증가하지 않으므로 모든 k에서{" "}
-                        <M x="\lVert x_k \rVert^2 \le \lVert x_0 \rVert^2 \lambda_{\max}(P)/\lambda_{\min}(Q)"/>이고, 원점 가까이에서 출발한 trajectory는 원점 가까이에 머문다. ∎
-                    </p>
-                </>}/>
-            </Proof>
             <T en={<p>
-                With P from the Riccati equation the condition on <M x="V_f"/> holds with equality. A terminal set is then given by a sublevel set <M x="x^\top P x \le c"/>, which is invariant because{" "}
-                <M x="x^\top P x"/> decreases under −Kx. It remains to choose c such that −Kx respects the limits. By the Cauchy–Schwarz inequality the largest value of |a x| on this set is{" "}
-                <M x="\sqrt{c\, a P^{-1} a^\top}"/> for a row vector a, which gives
+                The page on <Link to={to("/algo/mpc-invariant-sets")}>invariant sets</Link> contains the proof. It shifts the previous plan by one step and appends the input <M x="-K x_N"/>, which gives a feasible plan for the next problem and an upper bound on its cost. With P from the Riccati equation the condition
+                on <M x="V_f"/> holds with equality. The same page computes the largest terminal set and the feasible sets <M x="\mathcal{X}_N"/> as polytopes. A simpler choice is a sublevel set <M x="x^\top P x \le c"/>, with c small enough that −Kx respects the limits in it.
             </p>} ko={<p>
-                P가 Riccati equation의 해이면 <M x="V_f"/>의 조건은 등호로 성립한다. 이때 sublevel set <M x="x^\top P x \le c"/>를 terminal set으로 쓸 수 있다. −Kx를 적용하면{" "}
-                <M x="x^\top P x"/>가 감소하므로 이 집합은 invariant이다. 남은 일은 −Kx가 제한을 지키도록 c를 정하는 것이다. Row vector a에 대해 이 집합에서 |a x|의 최댓값은 Cauchy–Schwarz 부등식에 의해{" "}
-                <M x="\sqrt{c\, a P^{-1} a^\top}"/>이므로 다음을 얻는다.
+                증명은 <Link to={to("/algo/mpc-invariant-sets")}>invariant set</Link> 페이지에 있다. 이전 계획을 한 step 당기고 끝에 입력 <M x="-K x_N"/>을 붙이면, 다음 문제의 feasible 계획과 그 비용의 상한을 얻는다. P가 Riccati equation의 해이면 <M x="V_f"/>의 조건은 등호로 성립한다. 같은 페이지에서 가장 큰 terminal set과
+                feasible set <M x="\mathcal{X}_N"/>을 polytope로 계산한다. 더 간단한 선택은 sublevel set <M x="x^\top P x \le c"/>이며, 이 집합에서 −Kx가 제한을 지키도록 c를 충분히 작게 잡는다.
             </p>}/>
-            <Equation x="\mathcal{X}_f = \{ x : x^\top P x \le c \}, \qquad c = \min\!\left( \frac{u_{\max}^2}{K P^{-1} K^\top},\; \frac{p_{\max}^2}{(P^{-1})_{11}} \right)" terms={[
-                ["\\mathcal{X}_f", t("terminal set", "terminal set")], ["c", t("new term: level of the terminal set", "새로 추가된 항. terminal set의 level")], ["K, P", t("LQR gain and Riccati matrix", "LQR의 gain과 Riccati 행렬")], ["u_{\\max}, p_{\\max}", t("limits of force and track", "힘과 트랙의 제한")],
-                ["(P^{-1})_{11}", t("first diagonal entry of the inverse of P, which belongs to the position", "P의 역행렬에서 위치에 해당하는 첫째 대각 성분")],
-            ]}/>
             <T en={<p>
-                In the example of the integrator with |u| ≤ 1 this is |x| ≤ 2. Every step can move the state by 1 towards this set, so <M x="\mathcal{X}_N"/> is |x| ≤ 2 + N. A longer
+                In the example of the integrator with |u| ≤ 1 the terminal set is |x| ≤ 2. Every step can move the state by 1 toward this set, so <M x="\mathcal{X}_N"/> is |x| ≤ 2 + N. A longer
                 horizon enlarges the region in which the guarantee holds, at the price of a larger QP. The decrease can also be read off: from x₀ = 2.4 the optimal cost is 5.84 and the stage cost is
-                (2.4² + 2 · 1²)/2 = 3.88. At <M x="x_1 = 1.4"/> the optimal cost is 1.96, which is exactly the difference. For the linearised cart-pole with 6 N and 0.6 m the terminal set is xᵀPx ≤ 3.94, which contains poles at rest up to 6.7° at p = 0. The demo does
+                (2.4² + 2 · 1²)/2 = 3.88. At <M x="x_1 = 1.4"/> the optimal cost is 1.96, which is exactly the difference. For the linearized cart-pole with 6 N and 0.6 m the terminal set is xᵀPx ≤ 3.94, which contains poles at rest up to 6.7° at p = 0. The demo does
                 not impose this terminal constraint.
             </p>} ko={<p>
-                |u| ≤ 1인 integrator 예제에서 이 집합은 |x| ≤ 2이다. Step마다 상태를 이 집합 쪽으로 1만큼 옮길 수 있으므로 <M x="\mathcal{X}_N"/>은 |x| ≤ 2 + N이다. Horizon을 늘리면 안정성이 보장되는 영역이 넓어지지만 QP도
+                |u| ≤ 1인 integrator 예제에서 terminal set은 |x| ≤ 2이다. Step마다 상태를 이 집합 쪽으로 1만큼 옮길 수 있으므로 <M x="\mathcal{X}_N"/>은 |x| ≤ 2 + N이다. Horizon을 늘리면 안정성이 보장되는 영역이 넓어지지만 QP도
                 커진다. 비용의 감소도 확인할 수 있다. x₀ = 2.4에서 optimal cost는 5.84이고 stage cost는 (2.4² + 2 · 1²)/2 = 3.88이다. <M x="x_1 = 1.4"/>에서의 optimal cost는 1.96으로 정확히 그 차이와 같다. 6 N, 0.6 m 제한이 있는
                 cart-pole의 선형화 모델에서는 terminal set이 xᵀPx ≤ 3.94이며, p = 0에서 정지한 막대라면 6.7°까지 포함한다. Demo에서는 이
                 terminal constraint를 쓰지 않는다.
             </p>}/>
             <T en={<p>
                 The terminal cost matters even without constraints. For <M x="x_{k+1} = 2x_k + u_k"/> with Q = R = 1, the horizon N = 1 without terminal cost gives u = 0, and with the terminal weight Q it gives
-                the gain 1 and the closed-loop pole 1. Neither is asymptotically stable. The table on the LQR page lists the gains for longer horizons, and with the Riccati matrix as terminal cost every horizon gives the stabilising gain 1.618.
+                the gain 1 and the closed-loop pole 1. Neither is asymptotically stable. The table on the LQR page lists the gains for longer horizons, and with the Riccati matrix as terminal cost every horizon gives the stabilizing gain 1.618.
             </p>} ko={<p>
                 Terminal cost는 제약이 없을 때에도 중요하다. Q = R = 1인 <M x="x_{k+1} = 2x_k + u_k"/>에서 N = 1이고 terminal cost가 없으면 u = 0이 되고, terminal weight가 Q이면 gain은 1, closed-loop pole도 1이다. 둘 다
                 asymptotically stable이 아니다. 더 긴 horizon의 gain은 LQR 페이지의 표에 있다. Terminal cost로 Riccati 행렬을 쓰면 모든 horizon에서 안정화하는 gain 1.618을 얻는다.
@@ -432,12 +394,12 @@ const Mpc = () => {
                 input delay로 작용한다. 계산 시간이 sampling period에 비해 짧지 않으면, 이미 보낸 입력으로 한 step 뒤의 상태를 예측하고 그 상태에서 문제를 풀어 다음 sampling instant에 적용하는 방법을 흔히 쓴다.
             </p>}/>
             <T en={<p>
-                Consecutive problems differ little. The shifted sequence of the stability proof is a feasible point close to the new optimum and can be used as initial guess, which is called a warm start. Active-set methods and operator splitting methods such as OSQP benefit
-                directly from it. An interior-point method benefits less, because it needs a start in the interior, whereas the old solution lies on the boundary at every active constraint. The proof also covers early termination. It needs only a
+                Consecutive problems differ little. The shifted plan used in the stability proof is a feasible point close to the new optimum and can be used as initial guess, which is called a warm start. Active-set methods and <Link to={to("/algo/admm")}>operator splitting methods</Link> such as OSQP benefit
+                directly from it. An interior-point method benefits less, because it needs a start in the interior, whereas the old solution lies on the boundary at every active constraint. The stability proof also covers early termination. It needs only a
                 feasible sequence whose cost does not exceed that of the shifted one, not the optimum (Rawlings, Mayne and Diehl, 2017, section 2.7).
             </p>} ko={<p>
-                연속한 두 문제는 거의 같다. 안정성 증명에서 쓴, 한 step 당긴 sequence는 새로운 optimum에 가까운 feasible point이므로 initial guess로 쓸 수 있다. 이를 warm start라고 한다. Active-set method나 OSQP와 같은 operator splitting method에서는
-                효과가 바로 나타난다. Interior-point method에서는 효과가 작다. 내부의 점에서 시작해야 하는데, 이전 해는 등호가 된 제약의 경계에 있기 때문이다. 위의 증명은 iteration을 일찍 끝낸 경우에도 적용된다. 필요한 것은 optimum이
+                연속한 두 문제는 거의 같다. 안정성 증명에서 쓴, 한 step 당긴 sequence는 새로운 optimum에 가까운 feasible point이므로 initial guess로 쓸 수 있다. 이를 warm start라고 한다. Active-set method나 OSQP와 같은 <Link to={to("/algo/admm")}>operator splitting method</Link>에서는
+                효과가 바로 나타난다. Interior-point method에서는 효과가 작다. 내부의 점에서 시작해야 하는데, 이전 해는 등호가 된 제약의 경계에 있기 때문이다. 안정성 증명은 iteration을 일찍 끝낸 경우에도 적용된다. 필요한 것은 optimum이
                 아니라, 한 step 당긴 sequence보다 비용이 크지 않은 feasible sequence이기 때문이다(Rawlings, Mayne and Diehl, 2017, 2.7절).
             </p>}/>
 
@@ -467,7 +429,7 @@ const Mpc = () => {
 
             <h2>{t("Choice of the Parameters", "파라미터의 선택")}</h2>
             <T en={<p>
-                Q and R are chosen as for LQR, and P is the Riccati matrix that belongs to them. The horizon should cover the time in which constraints are active, since the terminal cost assumes that none is active afterwards. In Table 2 a horizon of 0.25 s is too short for the
+                Q and R are chosen as for LQR, and P is the Riccati matrix that belongs to them. The horizon should cover the time in which constraints are active, since the terminal cost assumes that none is active afterward. In Table 2 a horizon of 0.25 s is too short for the
                 pole and 0.75 s is sufficient. The sampling period is bounded from above by the dynamics and from below by the computing time. A shorter period also needs a larger N for the same time span. Constraints are checked only at the
                 sampling instants, so a state may exceed its limit in between, and a small margin compensates for this. ρ has to exceed the multipliers of the hard problem, which can be read from the solver at
                 typical states.
@@ -480,14 +442,15 @@ const Mpc = () => {
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>
                 Stability is guaranteed only with a suitable terminal cost and terminal set (Mayne et al., 2000). This implementation has the cost but
-                no terminal set, and the plant is nonlinear, so the guarantee does not apply. A QP must also be solved within each sampling
+                no terminal set, and the plant is nonlinear, so the guarantee does not apply. The page on <Link to={to("/algo/nonlinear-mpc")}>nonlinear MPC</Link> uses the nonlinear dynamics in the prediction. A QP must also be solved within each sampling
                 period. For small problems the solution can be tabulated offline as a piecewise affine function of the state (Bemporad et al., 2002).
                 In the example of the integrator with |u| ≤ 1 this function is −x/2 for |x| ≤ 2 and ±1 outside. The number of its regions grows quickly with the number of constraints.
+                The page on <Link to={to("/algo/legged-mpc")}>convex MPC for legged robots</Link> applies the condensed form to a trotting robot, whose model changes from step to step.
             </p>} ko={<p>
                 안정성은 적절한 terminal cost와 terminal set이 있을 때만 보장된다(Mayne et al., 2000). 이 구현에는 terminal cost만 있고 terminal
-                set이 없으며 plant도 비선형이므로 이 보장이 적용되지 않는다. 또한 sampling period 안에 QP를 풀어야 한다. 문제가 작으면 해를 상태에 대한
+                set이 없으며 plant도 비선형이므로 이 보장이 적용되지 않는다. 예측에 비선형 dynamics를 쓰는 방법은 <Link to={to("/algo/nonlinear-mpc")}>nonlinear MPC</Link> 페이지에서 다룬다. 또한 sampling period 안에 QP를 풀어야 한다. 문제가 작으면 해를 상태에 대한
                 piecewise affine function으로 미리 계산해 둘 수 있다(Bemporad et al., 2002). |u| ≤ 1인 integrator 예제에서 이 함수는 |x| ≤ 2이면 −x/2이고 그 밖에서는
-                ±1이다. 영역의 수는 제약의 수에 따라 빠르게 늘어난다.
+                ±1이다. 영역의 수는 제약의 수에 따라 빠르게 늘어난다. Step마다 모델이 달라지는 보행 로봇에 condensed form을 적용하는 방법은 <Link to={to("/algo/legged-mpc")}>다리 로봇의 convex MPC 페이지</Link>에서 다룬다.
             </p>}/>
 
             <h2>Implementation</h2>

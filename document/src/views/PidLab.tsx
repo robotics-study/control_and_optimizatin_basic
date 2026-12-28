@@ -60,7 +60,7 @@ const PidLab = () => {
             <div className="sliders">
                 <Slider name="Kₚ" value={gains.kp} range={[0, 20, 0.5]} onChange={(kp) => setGains({...gains, kp})}/>
                 <Slider name="Kᵢ" value={gains.ki} range={[0, 12, 0.5]} onChange={(ki) => setGains({...gains, ki})}/>
-                <Slider name="K_d" value={gains.kd} range={[0, 12, 0.5]} onChange={(kd) => setGains({...gains, kd})}/>
+                <Slider name={<>K<sub>d</sub></>} value={gains.kd} range={[0, 12, 0.5]} onChange={(kd) => setGains({...gains, kd})}/>
                 <Slider name={t("payload at 5 s", "5초에 추가하는 payload")} unit="kg" value={payload} range={[0, 0.8, 0.1]} onChange={setPayload}/>
             </div>
             <Toggle name="anti-windup" value={gains.antiWindup} onChange={(antiWindup) => setGains({...gains, antiWindup})}/>

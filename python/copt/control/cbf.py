@@ -7,8 +7,8 @@ import numpy as np
 from copt.convex.qp import Problem, Solution, solve
 from copt.types import Array
 
-AHEAD = 0.15  # the controlled point lies this far in front of the axle, in metres
-ROBOT = 0.25  # radius of the robot in metres
+AHEAD = 0.15  # the controlled point lies this far in front of the axle, in meters
+ROBOT = 0.25  # radius of the robot in meters
 SPEED = 1.0  # limit on each velocity component of the point, in m/s
 
 
@@ -33,7 +33,7 @@ def barrier(p: Array, o: Obstacle) -> float:
 
 
 def nominal(p: Array, goal: Array) -> Array:
-    """Proportional controller towards the goal, which ignores the obstacles."""
+    """Proportional controller toward the goal, which ignores the obstacles."""
     u = 1.2 * (goal - p)
     return u * min(1.0, SPEED / max(float(np.linalg.norm(u)), 1e-9))
 

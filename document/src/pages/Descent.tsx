@@ -1,8 +1,10 @@
+import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
 import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
+import {useTo} from "../ui/Shell"
 import Source from "../ui/Source"
 import {Example, Proof, Theorem} from "../ui/Statement"
 import DescentLab from "../views/DescentLab"
@@ -11,18 +13,19 @@ import typescript from "../engine/descent.ts?raw"
 
 const Descent = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
-                Without constraints, minimising a smooth convex function means solving ∇f(x) = 0. For a quadratic this is one linear system. For other functions it is a
+                Without constraints, minimizing a smooth convex function means solving ∇f(x) = 0. For a quadratic this is one linear system. For other functions it is a
                 system of nonlinear equations that is solved by iteration. This page derives gradient descent and Newton's method, proves how fast they converge, and
-                measures both on the functions of the earlier page (Boyd and Vandenberghe, 2004, chapter 9). The interior-point method of the next page reduces
-                problems with inequalities to the Newton steps derived here.
+                measures both on the functions of the earlier page (Boyd and Vandenberghe, 2004, chapter 9). The next page adds
+                equality constraints to the Newton step, and <Link to={to("/algo/interior-point")}>interior-point methods</Link> reduce problems with inequalities to it.
             </p>} ko={<p>
                 제약이 없을 때 매끄러운 convex function을 최소화하는 것은 ∇f(x) = 0을 푸는 것과 같다. Quadratic function에서는 선형 방정식 하나이지만, 그 밖의 함수에서는
                 반복으로 풀어야 하는 비선형 연립 방정식이다. 이 페이지에서는 gradient descent와 Newton's method를 유도하고, 수렴 속도를 증명하고, 앞에서 다룬 함수로 두 방법을
-                측정한다(Boyd와 Vandenberghe, 2004, 9장). 다음 페이지의 interior-point method는 부등식 제약이 있는 문제를 여기에서 유도하는 Newton step으로
-                바꾼다.
+                측정한다(Boyd와 Vandenberghe, 2004, 9장). 다음 페이지에서는 Newton step에 등식 제약을 더하고,{" "}
+                <Link to={to("/algo/interior-point")}>interior-point method</Link>는 부등식 제약이 있는 문제를 이 Newton step으로 바꾼다.
             </p>}/>
 
             <h2>{t("Assumptions", "가정")}</h2>
@@ -58,7 +61,7 @@ const Descent = () => {
             ]}/>
             <T en={<p>
                 The inequality is necessary: by the first-order condition, <M x="f(x + t \Delta x) \ge f(x) + t \nabla f(x)^\top \Delta x"/>, so a direction with a
-                nonnegative product never decreases f. An exact line search minimises f along the ray. It is used when this one-dimensional problem has a cheap
+                nonnegative product never decreases f. An exact line search minimizes f along the ray. It is used when this one-dimensional problem has a cheap
                 solution. In general the step size comes from backtracking (Armijo, 1966). Starting at t = 1, t is multiplied by β until the decrease reaches the
                 fraction α of the linear prediction:
             </p>} ko={<p>
@@ -156,13 +159,13 @@ const Descent = () => {
                 </p>}/>
             </Example>
             <T en={<p>
-                If m = 0, the linear rate is lost, but the method still converges when a minimiser exists.
-            </p>} ko={<p>m = 0이면 선형 수렴은 보장되지 않지만, minimiser가 있으면 여전히 수렴한다.</p>}/>
+                If m = 0, the linear rate is lost, but the method still converges when a minimizer exists.
+            </p>} ko={<p>m = 0이면 선형 수렴은 보장되지 않지만, minimizer가 있으면 여전히 수렴한다.</p>}/>
             <Theorem title={t("rate without strong convexity", "strong convexity가 없을 때의 수렴")}>
-                <T en={<p>Let f be convex and M-smooth on the whole space with a minimiser x*. For t = 1/M</p>}
-                   ko={<p>f가 전체 공간에서 convex이고 M-smooth이며 minimiser x*가 있다고 하자. t = 1/M이면 다음이 성립한다.</p>}/>
+                <T en={<p>Let f be convex and M-smooth on the whole space with a minimizer x*. For t = 1/M</p>}
+                   ko={<p>f가 전체 공간에서 convex이고 M-smooth이며 minimizer x*가 있다고 하자. t = 1/M이면 다음이 성립한다.</p>}/>
                 <Equation x="f(x^{(k)}) - p^\star \le \frac{M \lVert x^{(0)} - x^\star \rVert^2}{2k}" terms={[
-                    ["M", t("smoothness constant", "smoothness의 상수")], ["x^\\star", t("minimiser", "minimiser")], ["k", t("number of iterations", "반복 횟수")],
+                    ["M", t("smoothness constant", "smoothness의 상수")], ["x^\\star", t("minimizer", "minimizer")], ["k", t("number of iterations", "반복 횟수")],
                 ]}/>
             </Theorem>
             <Proof>
@@ -172,7 +175,7 @@ const Descent = () => {
                     한 step의 감소량과 1차 조건 <M x="f(x) \le p^\star + \nabla f(x)^\top (x - x^\star)"/>를 결합하고 완전제곱식으로 정리한다.
                 </p>}/>
                 <Equation x="f(x^+) - p^\star \le \nabla f(x)^\top (x - x^\star) - \tfrac{1}{2M} \lVert \nabla f(x) \rVert^2 = \tfrac{M}{2} \big( \lVert x - x^\star \rVert^2 - \lVert x^+ - x^\star \rVert^2 \big)" terms={[
-                    ["x^+", t("next iterate, x − ∇f(x)/M", "다음 iterate. x − ∇f(x)/M")], ["x^\\star, p^\\star", t("minimiser and minimum", "minimiser와 최솟값")], ["M", t("smoothness constant", "smoothness의 상수")],
+                    ["x^+", t("next iterate, x − ∇f(x)/M", "다음 iterate. x − ∇f(x)/M")], ["x^\\star, p^\\star", t("minimizer and minimum", "minimizer와 최솟값")], ["M", t("smoothness constant", "smoothness의 상수")],
                 ]}/>
                 <T en={<p>
                     Summed over k iterations the right side telescopes to at most <M x="\tfrac{M}{2} \lVert x^{(0)} - x^\star \rVert^2"/>. As f decreases in every step, the
@@ -192,7 +195,7 @@ const Descent = () => {
 
             <h2>Newton's method</h2>
             <T en={<p>
-                Gradient descent uses the slope only. Newton's method also uses the curvature: it minimises the second-order model of f around x,{" "}
+                Gradient descent uses the slope only. Newton's method also uses the curvature: it minimizes the second-order model of f around x,{" "}
                 <M x="\hat f(x + v) = f(x) + \nabla f(x)^\top v + \tfrac12 v^\top \nabla^2 f(x) v"/>. Setting the gradient with respect to v to zero gives
             </p>} ko={<p>
                 Gradient descent는 기울기만 쓴다. Newton's method는 curvature도 써서 x 주변에서 f의 2차 모델{" "}
@@ -316,18 +319,18 @@ const Descent = () => {
             <T en={<p>
                 The damped phase takes at most <M x="(f(x^{(0)}) - p^\star) M^2 / (\alpha \beta \eta^2 m)"/> iterations. In the second phase the scaled gradient is at most{" "}
                 <M x="(1/2)^{2^l}"/> after l iterations, so the number of correct digits doubles each time and{" "}
-                <M x="\log_2 \log_2 (\varepsilon_0/\varepsilon)"/> iterations with <M x="\varepsilon_0 = 2m^3/L^2"/> suffice. For ε/ε₀ = 1e-19 that is six. The constants m, M and
+                <M x="\log_2 \log_2 (\varepsilon_0/\varepsilon)"/> iterations with <M x="\varepsilon_0 = 2m^3/L^2"/> suffice. For ε/ε₀ = 10⁻¹⁹ that is six. The constants m, M and
                 L change with the coordinates, although the method does not. This defect of the analysis is removed for <b>self-concordant</b>{" "}
                 functions, which satisfy <M x="|g'''(s)| \le 2 g''(s)^{3/2}"/> along every line. For them Boyd and Vandenberghe (2004, section 9.6) derive a bound{" "}
-                <M x="(f(x^{(0)}) - p^\star)/\gamma_{\text{ls}} + \log_2 \log_2(1/\varepsilon)"/> in which <M x="\gamma_{\text{ls}}"/> depends on α and β only. The logarithmic barrier of the next page is
+                <M x="(f(x^{(0)}) - p^\star)/\gamma_{\text{ls}} + \log_2 \log_2(1/\varepsilon)"/> in which <M x="\gamma_{\text{ls}}"/> depends on α and β only. The logarithmic barrier of the <Link to={to("/algo/interior-point")}>interior-point methods</Link> is
                 self-concordant.
             </p>} ko={<p>
                 Damped phase는 최대 <M x="(f(x^{(0)}) - p^\star) M^2 / (\alpha \beta \eta^2 m)"/>회이다. 둘째 단계에서는 l번 반복한 뒤 위에서 정의한 a가{" "}
                 <M x="(1/2)^{2^l}"/> 이하이므로 정확한 자릿수가 매번 두 배가 되고, <M x="\varepsilon_0 = 2m^3/L^2"/>일 때{" "}
-                <M x="\log_2 \log_2 (\varepsilon_0/\varepsilon)"/>회면 충분하다. ε/ε₀ = 1e-19이면 6회이다. 방법 자체는 좌표에 따라 변하지 않지만 상수 m, M, L은 좌표에 따라
+                <M x="\log_2 \log_2 (\varepsilon_0/\varepsilon)"/>회면 충분하다. ε/ε₀ = 10⁻¹⁹이면 6회이다. 방법 자체는 좌표에 따라 변하지 않지만 상수 m, M, L은 좌표에 따라
                 달라진다. 모든 직선 위에서 <M x="|g'''(s)| \le 2 g''(s)^{3/2}"/>을 만족하는 <b>self-concordant</b> function에서는 분석의 이 결함이 없어진다. Boyd와
                 Vandenberghe(2004, 9.6절)는 이 경우에 <M x="(f(x^{(0)}) - p^\star)/\gamma_{\text{ls}} + \log_2 \log_2(1/\varepsilon)"/>이라는 상한을 유도하며,{" "}
-                <M x="\gamma_{\text{ls}}"/>는 α와 β에만 의존한다. 다음 페이지의 logarithmic barrier가 self-concordant이다.
+                <M x="\gamma_{\text{ls}}"/>는 α와 β에만 의존한다. <Link to={to("/algo/interior-point")}>Interior-point method</Link>의 logarithmic barrier가 self-concordant이다.
             </p>}/>
             <Example title={t("both phases in one dimension", "1차원에서 보는 두 단계")}>
                 <T en={<><p>
@@ -351,7 +354,7 @@ const Descent = () => {
                     <tbody>
                         <tr><th>x</th><td>3</td><td>1.5</td><td>0.75</td><td>0.9375</td><td>0.99609</td><td>0.9999847</td></tr>
                         <tr><th>t</th><td>0.25</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
-                        <tr><th>f(x) − p*</th><td>0.901</td><td>0.0945</td><td>0.0377</td><td>2.0e-3</td><td>7.6e-6</td><td>1.2e-10</td></tr>
+                        <tr><th>f(x) − p*</th><td>0.901</td><td>0.0945</td><td>0.0377</td><td>2.0·10⁻³</td><td>7.6·10⁻⁶</td><td>1.2·10⁻¹⁰</td></tr>
                     </tbody>
                 </table>
             </Example>
@@ -387,7 +390,7 @@ const Descent = () => {
 
             <h2>{t("Comparison", "비교")}</h2>
             <table>
-                <caption>{t("Table 1. Iterations from (2, 1) until the predicted decrease is below 1e-10, with α = 0.1 and β = 0.5", "표 1. (2, 1)에서 시작하여 예측 감소량이 1e-10보다 작아질 때까지의 반복 수(α = 0.1, β = 0.5)")}</caption>
+                <caption>{t("Table 1. Iterations from (2, 1) until the predicted decrease is below 10⁻¹⁰, with α = 0.1 and β = 0.5", "표 1. (2, 1)에서 시작하여 예측 감소량이 10⁻¹⁰보다 작아질 때까지의 반복 수(α = 0.1, β = 0.5)")}</caption>
                 <thead><tr><th>f</th><th>gradient descent</th><th>Newton</th></tr></thead>
                 <tbody>
                     <tr><th>quadratic, γ = 1</th><td>1</td><td>1</td></tr><tr><th>quadratic, γ = 10</th><td>43</td><td>1</td></tr>
@@ -397,12 +400,12 @@ const Descent = () => {
             </table>
             <T en={<p>
                 For the quadratic <M x="\tfrac12(x_1^2 + \gamma x_2^2)"/> the condition number is γ, and the count of gradient descent follows it.
-                The bound of the theorem is far from tight: for γ = 100 it is c = 1 − 2 · 0.5 · 0.1/100 = 0.999, and reducing the initial error of 52 to 1e-10 would take
+                The bound of the theorem is far from tight: for γ = 100 it is c = 1 − 2 · 0.5 · 0.1/100 = 0.999, and reducing the initial error of 52 to 10⁻¹⁰ would take
                 about 27,000 iterations instead of the 546 measured. The theorem describes the dependence on κ, not the actual count.
                 Newton's method solves any quadratic in one step, because the model is exact.
             </p>} ko={<p>
                 Quadratic <M x="\tfrac12(x_1^2 + \gamma x_2^2)"/>의 condition number는 γ이며 gradient descent의 반복 수가 이를 따라 늘어난다. 정리의 상한은 실제보다 훨씬
-                크다. γ = 100에서 c = 1 − 2 · 0.5 · 0.1/100 = 0.999이므로, 초기 오차 52를 1e-10까지 줄이려면 약 27,000회가 필요하다는 뜻이지만 측정값은 546회이다. 정리는
+                크다. γ = 100에서 c = 1 − 2 · 0.5 · 0.1/100 = 0.999이므로, 초기 오차 52를 10⁻¹⁰까지 줄이려면 약 27,000회가 필요하다는 뜻이지만 측정값은 546회이다. 정리는
                 실제 반복 수가 아니라 κ에 대한 의존성을 나타낸다. Newton's method는 2차 모델이 정확하므로 어떤 quadratic도 한 번에 푼다.
             </p>}/>
             <T en={<p>
@@ -421,10 +424,10 @@ const Descent = () => {
             <T en={<ul>
                 <li><b>Parameters.</b> α between 0.01 and 0.3 and β between 0.1 and 0.8 are usual (Boyd and Vandenberghe, 2004, section 9.2). Newton's method is insensitive to both, because the last
                     iterations take t = 1.</li>
-                <li><b>Linear system.</b> The Hessian is symmetric and positive definite, so a Cholesky factorisation with about n³/3 operations is used and never an explicit
+                <li><b>Linear system.</b> The Hessian is symmetric and positive definite, so a Cholesky factorization with about n³/3 operations is used and never an explicit
                     inverse. Banded or sparse Hessians reduce the cost.</li>
                 <li><b>Rounding.</b> Near the minimum the decrease λ²/2 falls below the rounding error of f, and the comparison in the line search becomes random. The
-                    implementation stops on the predicted decrease, which is computed from the gradient and stays accurate, and limits t from below at 1e-12.</li>
+                    implementation stops on the predicted decrease, which is computed from the gradient and stays accurate, and limits t from below at 10⁻¹².</li>
                 <li><b>Meaning of the tolerance.</b> The test ½‖∇f‖² ≤ ε of gradient descent guarantees only an error of ε/m. For a small m the iterate can be far from optimal
                     although the test is passed. The Newton decrement does not have this defect near the optimum, since it includes the curvature.</li>
             </ul>} ko={<ul>
@@ -433,7 +436,7 @@ const Descent = () => {
                 <li><b>선형 방정식.</b> Hessian은 대칭이고 positive definite이므로 약 n³/3번의 연산이 드는 Cholesky factorization을 쓰며 역행렬을 직접 구하지 않는다.
                     Hessian이 banded나 sparse이면 비용이 줄어든다.</li>
                 <li><b>반올림 오차.</b> 최솟값 근처에서는 감소량 λ²/2가 f의 반올림 오차보다 작아져 line search의 비교가 의미를 잃는다. 구현에서는 gradient로 계산하여
-                    정확도가 유지되는 예측 감소량으로 종료를 판정하고, t의 하한을 1e-12로 둔다.</li>
+                    정확도가 유지되는 예측 감소량으로 종료를 판정하고, t의 하한을 10⁻¹²로 둔다.</li>
                 <li><b>Tolerance의 의미.</b> Gradient descent의 조건 ½‖∇f‖² ≤ ε이 보장하는 오차는 ε/m이다. m이 작으면 조건을 만족해도 optimum에서 멀 수 있다. Newton
                     decrement는 curvature를 포함하므로 optimum 근처에서 이러한 문제가 없다.</li>
             </ul>}/>
@@ -445,13 +448,13 @@ const Descent = () => {
                 point uphill. The implementation then falls back to the negative gradient. Adding a multiple of the identity to the Hessian until it is positive definite is
                 another common remedy (Nocedal and Wright, 2006). In both cases only a stationary point is found, and the bounds of this page do not apply. Functions such as{" "}
                 <M x="|x|"/>, whose gradient jumps at the minimum, violate the smoothness assumption. A constant step size then does not converge, and such terms are usually moved into
-                constraints as on the previous pages.
+                constraints as on the page about <Link to={to("/algo/convex-problems")}>problem classes</Link>. Linear equality constraints are treated on the <Link to={to("/algo/kkt-systems")}>next page</Link>.
             </p>} ko={<p>
                 Newton step에는 Hessian과 선형 방정식의 풀이가 필요하며, dense한 문제에서 비용은 O(n³)이다. 신경망처럼 n이 큰 문제에서는 1차 방법을
                 주로 쓴다. f가 convex가 아니면 Hessian이 indefinite일 수 있고 Newton 방향이 오르막을 향할 수도 있다. 구현에서는 이 경우 음의
                 gradient를 쓴다. Hessian이 positive definite가 될 때까지 단위 행렬의 배수를 더하는 방법도 흔히 쓴다(Nocedal과 Wright, 2006). 어느 경우에나 stationary
                 point를 찾을 뿐이며 이 페이지의 상한은 적용되지 않는다. <M x="|x|"/>처럼 최솟값에서 gradient가 불연속인 함수는 smoothness 가정을 어긴다. 이때 step size가
-                일정하면 수렴하지 않으므로, 이러한 항은 앞 페이지의 방법으로 제약으로 옮겨 다루는 것이 보통이다.
+                일정하면 수렴하지 않으므로, 이러한 항은 <Link to={to("/algo/convex-problems")}>problem class 페이지</Link>의 방법으로 제약으로 옮겨 다루는 것이 보통이다. 선형 등식 제약은 <Link to={to("/algo/kkt-systems")}>다음 페이지</Link>에서 다룬다.
             </p>}/>
 
             <h2>Implementation</h2>

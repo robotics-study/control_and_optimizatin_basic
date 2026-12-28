@@ -1,3 +1,4 @@
+import {Link} from "react-router-dom"
 import {response} from "../engine/margins"
 import {Loop} from "../engine/poles"
 import {T, useTr} from "../i18n"
@@ -7,6 +8,7 @@ import Chart from "../ui/Chart"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import {Example, Proof, Theorem} from "../ui/Statement"
+import {useTo} from "../ui/Shell"
 import Source from "../ui/Source"
 import MarginLab from "../views/MarginLab"
 import python from "../../../python/copt/control/margins.py?raw"
@@ -21,6 +23,7 @@ const logSensitivity = (k: Loop) => BAND.map((w) => {
 
 const Margins = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
@@ -116,7 +119,7 @@ const Margins = () => {
             <T en={<p>
                 On the large semicircle L is close to zero if it decays at high frequency, also with a delay, since <M x="|e^{-sT}| \le 1"/> there. The curve is therefore given by L(jω) for ω &gt; 0
                 and its mirror image for ω &lt; 0. N is counted at the ray from −1 to −∞: each clockwise crossing adds 1 and each counterclockwise crossing subtracts 1. No unstable factor may
-                have been cancelled in L. Unlike the Routh–Hurwitz criterion, the result remains valid with a time delay, and it can be applied to a measured frequency response without a model.
+                have been canceled in L. Unlike the Routh–Hurwitz criterion, the result remains valid with a time delay, and it can be applied to a measured frequency response without a model.
             </p>} ko={<p>
                 높은 주파수에서 L이 줄어들면 큰 반원 위에서 L은 0에 가깝다. 그곳에서는 <M x="|e^{-sT}| \le 1"/>이므로 delay가 있어도 마찬가지이다. 따라서 곡선은 ω &gt; 0에서의 L(jω)와, ω
                 &lt; 0에 해당하는 그 대칭상으로 이루어진다. N은 −1에서 −∞로 뻗은 반직선을 지나는 횟수로 센다. 시계 방향으로 지나면 1을 더하고 반시계 방향으로 지나면 1을 뺀다. L을 만들 때 약분된 불안정한
@@ -233,11 +236,11 @@ const Margins = () => {
             <T en={<p>
                 A delay T corresponds to Δ = e<sup>−jωT</sup> − 1 with |Δ| ≤ ωT. For the PD loop above the largest value of ω|𝒯| is 4.53 rad/s, so the theorem guarantees stability up to T = 1/4.53 = 0.22 s. The
                 exact limit is 0.245 s. The theorem uses only the magnitude of the error and is therefore conservative, but it covers every error of that size. It also states the design rule: |𝒯| must be
-                small where the relative error of the model exceeds one.
+                small where the relative error of the model exceeds one. The page on <Link to={to("/algo/model-uncertainty")}>model uncertainty</Link> extends the theorem to sets of plants and to performance.
             </p>} ko={<p>
                 Delay T는 Δ = e<sup>−jωT</sup> − 1에 해당하고 |Δ| ≤ ωT이다. 위의 PD loop에서 ω|𝒯|의 최댓값은 4.53 rad/s이므로 이 정리로 T = 1/4.53 = 0.22 s까지 안정함을 보장할 수 있다. 정확한
                 한계는 0.245 s이다. 정리는 오차의 크기만 사용하므로 보수적이지만, 그 크기 이하의 모든 오차에 대해 성립한다. 설계 규칙도 여기에서 나온다. 모델의 상대 오차가 1을 넘는 주파수에서는 |𝒯|가
-                작아야 한다.
+                작아야 한다. 이 정리를 plant의 집합과 성능에 대한 조건으로 확장하는 내용은 <Link to={to("/algo/model-uncertainty")}>model uncertainty 페이지</Link>에서 다룬다.
             </p>}/>
 
             <Algorithm code={`def stability_margins(L):
@@ -293,7 +296,7 @@ const Margins = () => {
             </table>
             <T en={<p>
                 The tests of the repository simulate the loop with a delay 0.02 s below and above the delay margin. The oscillation decays in the
-                first case and grows in the second. For Kᵢ = 20 the poles are in the left half-plane, but the phase margin of 11.9° and
+                first case and grows in the second. For Kᵢ = 20 the poles are in the left half-plane, but the phase margin of 11.9° and{" "}
                 <M x="M_S"/> = 10.5 show that the loop is not robust. Åström and Murray (2021) recommend a phase margin of 30° to 60° and a stability margin <M x="1/M_S"/> of 0.5 to 0.8.
             </p>} ko={<p>
                 저장소의 테스트에서는 delay margin보다 0.02 s 작은 delay와 0.02 s 큰 delay로 loop를 시뮬레이션한다. 앞의 경우에는 진동이
@@ -367,7 +370,7 @@ const Margins = () => {
                 "그림 2. Delay가 없을 때의 ln|S|. 주파수축은 선형이고 −4 아래는 잘라 냈다. 전체 주파수에서 보면 각 곡선의 0 위쪽 넓이와 아래쪽 넓이가 같다.")}</p>
             <T en={<p>
                 The assumption of two excess poles matters. For L = 1/s, |S| = ω/√(1 + ω²) &lt; 1 at every frequency. Every real loop eventually has the additional poles of its
-                actuator and sensor. If the plant is unstable, the right side is positive and more amplification than reduction is needed only to stabilise it. The available bandwidth makes this
+                actuator and sensor. If the plant is unstable, the right side is positive and more amplification than reduction is needed only to stabilize it. The available bandwidth makes this
                 quantitative. If |S| ≈ 1 above a frequency Ω, because actuator and sensors do not respond there, the area must fit below Ω, which requires
             </p>} ko={<p>
                 Pole이 두 개 이상 많다는 가정은 꼭 필요하다. L = 1/s이면 모든 주파수에서 |S| = ω/√(1 + ω²) &lt; 1이다. 그러나 실제 loop에는 actuator와 sensor의 pole이 더 있다. Plant가

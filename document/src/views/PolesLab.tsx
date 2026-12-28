@@ -86,7 +86,7 @@ const PolesLab = () => {
             <div className="sliders">
                 <Slider name="Kₚ" value={k.kp} range={[0.5, 20, 0.5]} onChange={(kp) => setK({...k, kp})}/>
                 <Slider name="Kᵢ" value={k.ki} range={[0, 30, 1]} onChange={(ki) => setK({...k, ki})}/>
-                <Slider name="K_d" value={k.kd} range={[0, 12, 0.25]} onChange={(kd) => setK({...k, kd})}/>
+                <Slider name={<>K<sub>d</sub></>} value={k.kd} range={[0, 12, 0.25]} onChange={(kd) => setK({...k, kd})}/>
                 <Slider name={t("sampling period", "sampling period")} unit="s" value={period} range={[0.005, 0.8, 0.005]} onChange={setPeriod}/>
             </div>
             <Readout items={[

@@ -3,10 +3,13 @@ from functools import partial
 import numpy as np
 import pytest
 
-from copt import measure
+from copt import certificates, legged, measure, trajectories
 
 
-@pytest.mark.parametrize("table", [t for t in measure.TABLES if t is not measure.balancing])
+@pytest.mark.parametrize("table", [
+    t for t in measure.TABLES
+    if t not in (measure.balancing, certificates.lost_starts, *legged.SLOW, *trajectories.SLOW)
+])
 def test_tables_print(
     table: measure.Callable[[], None], capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -33,7 +36,7 @@ def test_partial_fractions_match_the_closed_form() -> None:
 
 
 def test_sensitivity_integral_equals_the_unstable_poles() -> None:
-    # A stabilising PD loop around the inverted pendulum with motor lag: one pole at sqrt(g).
+    # A stabilizing PD loop around the inverted pendulum with motor lag: one pole at sqrt(g).
     top, bottom = np.array([4, 14.81]), np.array([0.05, 1, -0.4905, -9.81])
     _, area = measure.sensitivity(partial(measure.ratio, top, bottom))
     assert area == pytest.approx(np.pi * np.sqrt(9.81), abs=1e-3)

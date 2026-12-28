@@ -2,7 +2,7 @@ import {apply, applyTransposed, dot, Matrix, multiply, plus, solve, times, trans
 
 export interface Centre {
     t: number
-    x: Vector           // minimiser of t c.x - sum log(h - Gx)
+    x: Vector           // minimizer of t c.x - sum log(h - Gx)
     newton: number      // Newton steps used
     gap: number         // m / t, a bound on c.x - p*
 }

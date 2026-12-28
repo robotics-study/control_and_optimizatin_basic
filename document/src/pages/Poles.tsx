@@ -1,9 +1,11 @@
+import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
 import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import Chart from "../ui/Chart"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
+import {useTo} from "../ui/Shell"
 import {Example, Proof, Theorem} from "../ui/Statement"
 import Source from "../ui/Source"
 import PolesLab from "../views/PolesLab"
@@ -20,6 +22,7 @@ const stepResponse = (zeta: number) => TIMES.map((x) => {
 
 const Poles = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
@@ -47,7 +50,7 @@ const Poles = () => {
                 ["U, Y", t("Laplace transforms of input and output", "입력과 출력의 Laplace transform")], ["\\operatorname{adj}", t("adjugate matrix, whose entries are polynomials in s", "adjugate matrix. 원소는 s의 다항식이다")],
             ]}/>
             <T en={<p>
-                After common factors are cancelled, the roots of the denominator are the <b>poles</b> of G and the roots of the numerator are its <b>zeros</b>. Every pole is an eigenvalue
+                After common factors are canceled, the roots of the denominator are the <b>poles</b> of G and the roots of the numerator are its <b>zeros</b>. Every pole is an eigenvalue
                 of A. The converse fails if a factor cancels. For the system with states x₁, x₂, <M x="\dot x_1 = x_1"/>, <M x="\dot x_2 = -2x_2 + u"/> and y = x₂, the
                 transfer function is 1/(s + 2), and the eigenvalue +1 does not appear in it. The state x₁ grows although the response from u to y looks harmless. Stability is therefore decided
                 by the eigenvalues of A, and the poles of a transfer function may replace them only if nothing unstable cancels. The page on controllability explains when this happens.
@@ -310,7 +313,7 @@ const Poles = () => {
                 </ol>}/>
             </Example>
             <T en={<p>
-                For small k two of the three poles that start at the origin move into the right half-plane. A reduction of the loop gain can therefore destabilise this loop, for
+                For small k two of the three poles that start at the origin move into the right half-plane. A reduction of the loop gain can therefore destabilize this loop, for
                 example when saturation lowers the effective gain. This property is called conditional stability.
             </p>} ko={<p>
                 k가 작으면 원점에서 출발한 pole 세 개 가운데 두 개가 right half-plane으로 들어간다. 따라서 이 loop는 loop gain이 줄어도 불안정해질 수 있으며, saturation으로 실질적인
@@ -320,25 +323,25 @@ const Poles = () => {
             <h2>{t("Discrete-Time Systems", "Discrete-time system")}</h2>
             <T en={<p>
                 A digital controller reads the state every <M x="T_s"/> seconds and holds its output in between (zero-order hold). With a constant input the solution over one period is known exactly,
-                which gives a difference equation. The powers of a matrix replace the exponential, so the unit circle replaces the imaginary axis:
+                which gives a difference equation (<Link to={to("/algo/linear-systems")}>derivation</Link>). The powers of a matrix replace the exponential, so the unit circle replaces the imaginary axis:
             </p>} ko={<p>
                 디지털 제어기는 <M x="T_s"/>초마다 상태를 읽고 그 사이에는 출력을 유지한다(zero-order hold). 입력이 일정하면 한 주기 동안의 해를 정확히 알 수 있으므로 difference equation을
-                얻는다. 지수 함수 대신 행렬의 거듭제곱이 나타나므로 허수축의 역할을 unit circle이 한다.
+                얻는다(<Link to={to("/algo/linear-systems")}>유도</Link>). 지수 함수 대신 행렬의 거듭제곱이 나타나므로 허수축의 역할을 unit circle이 한다.
             </p>}/>
             <Equation x="\begin{gathered} x_{k+1} = (A_d - B_d K) x_k, \quad A_d = e^{A T_s}, \quad B_d = \int_0^{T_s} e^{A\tau} d\tau \, B, \\[6pt] x_k \to 0 \iff \rho(A_d - B_d K) < 1 \end{gathered}" terms={[
-                ["T_s", t("new term: sampling period", "새로 추가된 항. sampling period")], ["A_d, B_d", t("discretised plant", "이산화한 plant")], ["K", t("feedback gain", "feedback gain")],
+                ["T_s", t("new term: sampling period", "새로 추가된 항. sampling period")], ["A_d, B_d", t("discretized plant", "이산화한 plant")], ["K", t("feedback gain", "feedback gain")],
                 ["\\rho", t("spectral radius, the largest eigenvalue magnitude", "spectral radius. eigenvalue 절댓값의 최댓값")], ["A, B", t("continuous-time plant", "continuous-time plant")],
             ]}/>
             <T en={<p>
                 An eigenvalue s of A becomes the eigenvalue <M x="z = e^{sT_s}"/> of A<sub>d</sub>. The pole <M x="s = -\sigma \pm j\omega_d"/> is mapped to magnitude{" "}
                 <M x="e^{-\sigma T_s}"/> and angle <M x="\omega_d T_s"/>, so the left half-plane is mapped into the unit disk. Frequencies that differ by 2π/T<sub>s</sub> are mapped to the same z, and
-                an oscillation faster than π/T<sub>s</sub> cannot be recognised from the samples. The mapping holds exactly for the plant. For the closed loop it holds only as <M x="T_s"/> tends to
+                an oscillation faster than π/T<sub>s</sub> cannot be recognized from the samples (<Link to={to("/algo/digital-control")}>aliasing</Link>). The mapping holds exactly for the plant. For the closed loop it holds only as <M x="T_s"/> tends to
                 zero, because the input is held between samples. For the gains (6, 4, 4) and T<sub>s</sub> = 0.1 s the dominant continuous-time poles predict <M x="e^{-1.04 \cdot 0.1} = 0.901"/>, and
                 the actual spectral radius is 0.891.
             </p>} ko={<p>
                 A의 eigenvalue s는 A<sub>d</sub>의 eigenvalue <M x="z = e^{sT_s}"/>가 된다. Pole <M x="s = -\sigma \pm j\omega_d"/>는 크기가 <M x="e^{-\sigma T_s}"/>이고 각도가{" "}
                 <M x="\omega_d T_s"/>인 점으로 옮겨지므로, left half-plane은 unit disk 안으로 옮겨진다. 2π/T<sub>s</sub>만큼 차이 나는 주파수들은 같은 z가 되며, π/T<sub>s</sub>보다 빠른 진동은 sample로
-                구별할 수 없다. 이 관계는 plant에 대해서는 정확히 성립한다. Closed loop에서는 sample 사이에 입력을 유지하므로 <M x="T_s"/>가 0에 가까워질 때만 성립한다. Gain (6, 4, 4), T<sub>s</sub> =
+                구별할 수 없다(<Link to={to("/algo/digital-control")}>aliasing</Link>). 이 관계는 plant에 대해서는 정확히 성립한다. Closed loop에서는 sample 사이에 입력을 유지하므로 <M x="T_s"/>가 0에 가까워질 때만 성립한다. Gain (6, 4, 4), T<sub>s</sub> =
                 0.1 s에서 continuous-time의 dominant pole로 예상한 값은 <M x="e^{-1.04 \cdot 0.1} = 0.901"/>이고 실제 spectral radius는 0.891이다.
             </p>}/>
             <Example title={t("an integrator with proportional control", "proportional 제어를 쓴 integrator")}>
@@ -403,21 +406,10 @@ const Poles = () => {
             </table>
 
             <T en={<p>
-                The largest stable period is a limit and not a design value. Table 3 shows how the response degrades before the limit is reached. Up to 0.2 s the sampled loop behaves like
-                the continuous one. At 0.4 s the overshoot has grown to 51%, although the spectral radius is at its smallest among the tested periods.
+                The largest stable period is a limit and not a design value. The page on <Link to={to("/algo/digital-control")}>digital control</Link> shows how the response degrades before the limit is reached and estimates the limit from the delay of the hold.
             </p>} ko={<p>
-                안정한 최대 주기는 한계값이며 설계값이 아니다. 표 3은 한계에 이르기 전에 응답이 나빠지는 과정을 보인다. 0.2 s까지는 sampling한 loop가 continuous-time loop와 거의 같다. 0.4 s에서는
-                spectral radius가 표에서 가장 작은데도 overshoot가 51%로 커진다.
+                안정한 최대 주기는 한계값이며 설계값이 아니다. 한계에 이르기 전에 응답이 나빠지는 과정과, hold의 delay로 이 한계를 추정하는 방법은 <Link to={to("/algo/digital-control")}>digital control 페이지</Link>에서 다룬다.
             </p>}/>
-            <table>
-                <caption>{t("Table 3. Unit step of the sampled loop with gains (6, 4, 4), simulated for 30 s", "표 3. Gain (6, 4, 4)인 sampled loop의 단위 step 응답. 30 s 동안 시뮬레이션")}</caption>
-                <thead><tr><th><M x="T_s"/> (s)</th><th>0.005</th><th>0.1</th><th>0.2</th><th>0.3</th><th>0.4</th><th>0.6</th></tr></thead>
-                <tbody>
-                    <tr><th>spectral radius</th><td>0.995</td><td>0.891</td><td>0.788</td><td>0.698</td><td>0.694</td><td>0.882</td></tr>
-                    <tr><th>overshoot</th><td>33.3%</td><td>32.5%</td><td>31.9%</td><td>37.7%</td><td>51.0%</td><td>117.8%</td></tr>
-                    <tr><th>{t("2% settling time (s)", "2% settling time (s)")}</th><td>4.04</td><td>4.06</td><td>4.15</td><td>4.26</td><td>4.44</td><td>18.00</td></tr>
-                </tbody>
-            </table>
 
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from copt.control.lqr import discretise
+from copt.control.linear import discretise
 from copt.control.pid import LAG, MASS
 from copt.types import Array
 

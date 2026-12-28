@@ -1,9 +1,11 @@
+import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
 import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
 import {Example, Proof, Theorem} from "../ui/Statement"
+import {useTo} from "../ui/Shell"
 import Source from "../ui/Source"
 import PidLab from "../views/PidLab"
 import python from "../../../python/copt/control/pid.py?raw"
@@ -11,10 +13,11 @@ import typescript from "../engine/pid.ts?raw"
 
 const Pid = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
-                The page on Lyapunov stability analysed a given feedback law. This page designs one. The height z of a multirotor is measured, a target height is
+                The page on Lyapunov stability analyzed a given feedback law. This page designs one. The height z of a multirotor is measured, a target height is
                 given, and the thrust is to be chosen such that z reaches the target although the mass is known only approximately. The PID controller computes the
                 input from the present error, its integral and its derivative. It needs no model of the plant beyond a few gains. The page derives the role of each
                 term, the steady-state error and a choice of gains, and treats actuator saturation, which the textbook form ignores.
@@ -134,11 +137,11 @@ const Pid = () => {
                 <T en={<p>
                     A payload of 0.4 kg gives d = −0.4 · 9.81 = −3.92 N. With Kₚ = 6 the PD loop rests at e = 3.92/6 = 0.654 m below the target. While the target rises at 1 m/s, the
                     PD loop trails by 4 · 1/6 = 0.67 m. This second error is caused by the derivative on the measurement, which brakes the intended motion as well. Applying the
-                    derivative to the error, or adding <M x="K_d \dot z_{\text{ref}}"/> as feedforward, removes it.
+                    derivative to the error, or adding <M x="K_d \dot z_{\text{ref}}"/> as feedforward, removes it. The page on <Link to={to("/algo/cascade-control")}>feedforward</Link> treats this path in general.
                 </p>} ko={<p>
                     0.4 kg의 payload는 d = −0.4 · 9.81 = −3.92 N이다. Kₚ = 6이면 PD 제어는 목표보다 e = 3.92/6 = 0.654 m 아래에서 멈춘다. 목표가 1 m/s로 올라가면
                     PD 제어는 4 · 1/6 = 0.67 m 뒤처져 따라간다. 이 오차는 측정값의 미분이 목표를 따라가는 운동까지 감속시키기 때문에 생긴다. 미분을 오차에 적용하거나{" "}
-                    <M x="K_d \dot z_{\text{ref}}"/>를 feedforward로 더하면 없어진다.
+                    <M x="K_d \dot z_{\text{ref}}"/>를 feedforward로 더하면 없어진다. 일반적인 설계 방법은 <Link to={to("/algo/cascade-control")}>feedforward 페이지</Link>에서 다룬다.
                 </p>}/>
             </Example>
             <T en={<p>
@@ -233,11 +236,11 @@ const Pid = () => {
             </p>}/>
             <Equation x="D(s) = -\frac{K_d s}{T_f s + 1} Z(s), \qquad d_k = d_{k-1} + \frac{h}{T_f + h} \Big( -\frac{z_k - z_{k-1}}{h} - d_{k-1} \Big)" terms={[
                 ["D(s)", t("derivative term of the thrust, here not the disturbance", "추력의 derivative 항. 여기서는 disturbance가 아니다")], ["T_f", t("new term: time constant of the derivative filter, 0.02 s", "새로 추가된 항. derivative filter의 time constant. 0.02 s")],
-                ["d_k", t("new term: filtered rate at sample k, multiplied by the derivative gain afterwards", "새로 추가된 항. sample k에서 filter를 거친 속도의 음수. 뒤에 derivative gain을 곱한다")], ["h", t("sampling period", "sampling period")], ["z_k, Z(s)", t("measured height and its transform", "측정한 높이와 그 transform")],
+                ["d_k", t("new term: filtered rate at sample k, multiplied by the derivative gain afterward", "새로 추가된 항. sample k에서 filter를 거친 속도의 음수. 뒤에 derivative gain을 곱한다")], ["h", t("sampling period", "sampling period")], ["z_k, Z(s)", t("measured height and its transform", "측정한 높이와 그 transform")],
             ]}/>
             <T en={<p>
                 The recursion follows from <M x="T_f \dot d + d = v"/> with the raw rate v, when the derivative is replaced by the backward difference:{" "}
-                <M x="T_f (d_k - d_{k-1})/h + d_k = v_k"/>, solved for d<sub>k</sub>. At high frequency the magnitude stays below K<sub>d</sub>/T<sub>f</sub> = 4/0.02 = 200 N per metre. A filtered
+                <M x="T_f (d_k - d_{k-1})/h + d_k = v_k"/>, solved for d<sub>k</sub>. At high frequency the magnitude stays below K<sub>d</sub>/T<sub>f</sub> = 4/0.02 = 200 N per meter. A filtered
                 derivative of the error would still react to a step of 3 m with 600 N, while the motors supply at most 20 N. The filter also delays the useful signal. Its phase lag
                 arctan(ωT<sub>f</sub>) is 4.8° at 4.2 rad/s, where the loop gain of the PD controller crosses one. A larger T<sub>f</sub> rejects more noise and reduces the phase margin.
             </p>} ko={<p>
@@ -383,10 +386,12 @@ const Pid = () => {
                 Three gains cannot express coupled dynamics with several inputs, and three gains place at most three poles. A plant with a flexible mode or a long time delay needs a
                 controller of higher order. The limits of the system enter only through heuristics such as anti-windup, and nothing in the design prevents the height from passing a
                 ceiling. Tuning rules (Ang et al., 2005, give a survey) provide starting values and no optimality. LQR replaces the gains by a cost function, and MPC adds the constraints.
+                The integral term removes the effect of a constant disturbance only. <Link to={to("/algo/sliding-mode")}>Sliding mode control</Link> treats a varying disturbance with a known bound.
             </p>} ko={<p>
                 Gain 세 개로는 입력이 여러 개인 결합된 dynamics를 표현할 수 없고, 원하는 자리에 놓을 수 있는 pole도 세 개까지이다. Flexible mode나 긴 time delay가 있는 plant에는
                 차수가 더 높은 제어기가 필요하다. 시스템의 제한은 anti-windup과 같은 경험적 방법으로만 반영되며, 높이가 천장을 넘지 않게 하는 조건은 설계에 들어 있지 않다. Tuning
                 rule(Ang et al., 2005에 정리되어 있다)은 시작값을 줄 뿐 optimality를 보장하지 않는다. LQR은 gain 대신 비용 함수를 정하게 하고, MPC는 여기에 제약을 더한다.
+                Integral term은 상수 disturbance의 영향만 없앤다. 변하지만 bound를 아는 disturbance는 <Link to={to("/algo/sliding-mode")}>sliding mode control</Link>로 다룬다.
             </p>}/>
 
             <h2>Implementation</h2>

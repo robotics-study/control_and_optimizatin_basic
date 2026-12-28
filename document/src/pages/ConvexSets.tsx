@@ -13,9 +13,9 @@ const ConvexSets = () => {
     return (
         <>
             <T en={<p>
-                An optimisation problem asks for the best point of a set <M x="C \subseteq \mathbb{R}^n"/>. Whether the problem is tractable depends
+                An optimization problem asks for the best point of a set <M x="C \subseteq \mathbb{R}^n"/>. Whether the problem is tractable depends
                 largely on the shape of that set. This page defines convex sets, following chapter 2 of Boyd and Vandenberghe (2004), gives the rules
-                by which they are recognised, and derives the property used by every later page: a point outside a closed convex set can be separated
+                by which they are recognized, and derives the property used by every later page: a point outside a closed convex set can be separated
                 from it by a hyperplane. The main example is the friction cone, the set of contact forces that a foot or a finger can apply without
                 slipping.
             </p>} ko={<p>
@@ -105,7 +105,7 @@ const ConvexSets = () => {
 
             <h2>{t("Operations That Preserve Convexity", "Convexity를 보존하는 연산")}</h2>
             <T en={<p>
-                In practice a set is recognised as convex by building it out of the sets in table 1 with operations that preserve convexity, rather
+                In practice a set is recognized as convex by building it out of the sets in table 1 with operations that preserve convexity, rather
                 than by checking the definition.
             </p>} ko={<p>
                 실제로는 정의를 직접 확인하기보다, 표 1의 집합에서 출발하여 convexity를 보존하는 연산으로 만들 수 있는지를 보고 convex set을 판별한다.
@@ -192,7 +192,7 @@ const ConvexSets = () => {
                     <b>Existence.</b> Take any <M x="z_0 \in C"/>. Only points with <M x="\lVert z - x \rVert \le \lVert z_0 - x \rVert"/> compete, and
                     these form a closed and bounded set. The distance is continuous and attains its minimum there.
                 </p><p>
-                    <b>Characterisation.</b> Let p be nearest and z in C. By convexity <M x="p + s(z - p)"/> lies in C for 0 ≤ s ≤ 1, and
+                    <b>Characterization.</b> Let p be nearest and z in C. By convexity <M x="p + s(z - p)"/> lies in C for 0 ≤ s ≤ 1, and
                 </p></>} ko={<><p>
                     <b>존재성.</b> 임의의 <M x="z_0 \in C"/>를 잡는다. <M x="\lVert z - x \rVert \le \lVert z_0 - x \rVert"/>인 점만 후보가 되며, 이 점들은 유계인
                     닫힌 집합을 이룬다. 거리는 연속 함수이므로 이 집합에서 최솟값을 갖는다.
@@ -273,7 +273,7 @@ const ConvexSets = () => {
             </Proof>
             <T en={<p>
                 The hyperplane is a certificate. To prove that x is not in C it suffices to present a and b, without searching the set. The duality
-                page turns the same argument into a lower bound for optimisation problems. It also follows that a closed convex set is the
+                page turns the same argument into a lower bound for optimization problems. It also follows that a closed convex set is the
                 intersection of all halfspaces that contain it, because every point outside is excluded by one of them.
             </p>} ko={<p>
                 이 hyperplane은 x ∉ C의 certificate이다. x가 C에 속하지 않음을 보이려면 집합을 탐색할 필요 없이 a와 b를 제시하면 된다. Duality
@@ -421,7 +421,7 @@ const ConvexSets = () => {
                 그 밖의 힘은 cone의 경계로 보낸다.
             </p>}/>
             <Equation x="\Pi(f) = \begin{cases} f & \tau \le \mu f_z \\ 0 & \mu \tau \le -f_z \\ \big( \mu n \, f_t / \tau, \; n \big), \;\; n = \dfrac{\mu \tau + f_z}{1 + \mu^2} & \text{otherwise} \end{cases}" terms={[
-                ["f_t, f_z", t("tangential and normal part of the force", "힘의 접선 성분과 수직 성분")], ["\\tau", t("length of the tangential force, ‖f_t‖", "접선 방향 힘의 크기 ‖f_t‖")],
+                ["f_t, f_z", t("tangential and normal part of the force", "힘의 접선 성분과 수직 성분")], ["\\tau", <T en={<>length of the tangential force, ‖f<sub>t</sub>‖</>} ko={<>접선 방향 힘의 크기 ‖f<sub>t</sub>‖</>}/>],
                 ["n", t("new term: normal component of the projection", "새로 추가된 항. projection의 수직 성분")], ["\\mu", t("friction coefficient", "마찰 계수")],
             ]}/>
             <Proof>
@@ -439,14 +439,14 @@ const ConvexSets = () => {
             </Proof>
             <Example>
                 <T en={<p>
-                    Let f = (3, 4, 2) N and μ = 0.5. The tangential force is τ = 5 N, and the cone allows only μf_z = 1 N, so f would slip. Since μτ = 2.5
-                    exceeds −f_z = −2, the third case applies: n = (2.5 + 2)/1.25 = 3.6 N, the tangential length is 0.5 · 3.6 = 1.8 N, and
+                    Let f = (3, 4, 2) N and μ = 0.5. The tangential force is τ = 5 N, and the cone allows only μf<sub>z</sub> = 1 N, so f would slip. Since μτ = 2.5
+                    exceeds −f<sub>z</sub> = −2, the third case applies: n = (2.5 + 2)/1.25 = 3.6 N, the tangential length is 0.5 · 3.6 = 1.8 N, and
                     p = (1.8 · 3/5, 1.8 · 4/5, 3.6) = (1.08, 1.44, 3.6). The residual is f − p = (1.92, 2.56, −1.6). Its product with p is
                     2.0736 + 3.6864 − 5.76 = 0, and its length <M x="\sqrt{12.8} \approx 3.578"/> is the distance to the cone. The separating hyperplane has the
                     normal a = (0.537, 0.716, −0.447) and the offset b = 0. It touches the cone along the ray through p.
                 </p>} ko={<p>
-                    f = (3, 4, 2) N, μ = 0.5라고 하자. 접선 방향의 힘은 τ = 5 N이고 cone이 허용하는 크기는 μf_z = 1 N이므로 f는 미끄러진다. μτ = 2.5가
-                    −f_z = −2보다 크므로 셋째 경우이다. n = (2.5 + 2)/1.25 = 3.6 N, 접선 성분의 크기는 0.5 · 3.6 = 1.8 N이고, p = (1.8 · 3/5, 1.8 · 4/5, 3.6) =
+                    f = (3, 4, 2) N, μ = 0.5라고 하자. 접선 방향의 힘은 τ = 5 N이고 cone이 허용하는 크기는 μf<sub>z</sub> = 1 N이므로 f는 미끄러진다. μτ = 2.5가
+                    −f<sub>z</sub> = −2보다 크므로 셋째 경우이다. n = (2.5 + 2)/1.25 = 3.6 N, 접선 성분의 크기는 0.5 · 3.6 = 1.8 N이고, p = (1.8 · 3/5, 1.8 · 4/5, 3.6) =
                     (1.08, 1.44, 3.6)이다. 잔차는 f − p = (1.92, 2.56, −1.6)이다. p와의 내적은 2.0736 + 3.6864 − 5.76 = 0이고, 크기{" "}
                     <M x="\sqrt{12.8} \approx 3.578"/>이 cone까지의 거리이다. Separating hyperplane의 normal은 a = (0.537, 0.716, −0.447)이고 b = 0이다. 이
                     hyperplane은 p를 지나는 반직선을 따라 cone에 접한다.
@@ -457,7 +457,7 @@ const ConvexSets = () => {
             <DemoBoundary><SetLab/></DemoBoundary>
             <T en={<p>
                 For the shell the violet plane still touches the nearest point, but parts of the set lie beyond it and part of the chord leaves the
-                set. Without convexity neither the definition nor the separation theorem holds. At the centre of the shell the nearest point is not even
+                set. Without convexity neither the definition nor the separation theorem holds. At the center of the shell the nearest point is not even
                 unique, since every point of the inner sphere has the same distance.
             </p>} ko={<p>
                 Shell에서도 보라색 평면은 가장 가까운 점에 닿지만, 집합의 일부가 평면 너머에 있고 선분의 일부는 집합을 벗어난다. Convexity가 없으므로 정의와 separation
@@ -466,11 +466,11 @@ const ConvexSets = () => {
 
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<ul>
-                <li>Closed-form projections exist only for simple sets. The projection onto an intersection is itself an optimisation problem, for a
+                <li>Closed-form projections exist only for simple sets. The projection onto an intersection is itself an optimization problem, for a
                     polyhedron a quadratic program.</li>
                 <li>The theorems require a closed set. The open interval (0, 1) is convex, but the point 2 has no nearest point in it.</li>
                 <li>In floating-point arithmetic a projected point can violate the constraint by rounding. Membership is therefore tested with a tolerance,
-                    here 1e-9 on the distance between a point and its projection. When x is closer to the set than this, the direction x − p consists
+                    here 10⁻⁹ on the distance between a point and its projection. When x is closer to the set than this, the direction x − p consists
                     of rounding errors and no normal should be computed from it.</li>
                 <li>The friction cone assumes a point contact with known μ and says nothing about torsional friction. A robot uses a value of μ below the
                     estimate, because a force on the boundary of the cone has no margin.</li>
@@ -481,7 +481,7 @@ const ConvexSets = () => {
                 <li>Closed-form projection은 단순한 집합에만 있다. 교집합으로의 projection은 그 자체가 최적화 문제이며, polyhedron이라면 quadratic program이다.</li>
                 <li>위의 정리에는 닫힌 집합이라는 조건이 필요하다. 열린 구간 (0, 1)은 convex이지만 점 2에서 가장 가까운 점이 없다.</li>
                 <li>부동소수점 연산에서는 projection한 점이 반올림 오차만큼 제약을 어길 수 있다. 따라서 집합에 속하는지는 tolerance를 두고 판정하며, 여기서는 점과 그
-                    projection 사이의 거리에 1e-9를 쓴다. x가 이보다 집합에 가까우면 x − p가 반올림 오차로 이루어지므로 여기서 normal을 구해서는 안 된다.</li>
+                    projection 사이의 거리에 10⁻⁹를 쓴다. x가 이보다 집합에 가까우면 x − p가 반올림 오차로 이루어지므로 여기서 normal을 구해서는 안 된다.</li>
                 <li>Friction cone은 μ를 아는 점 접촉을 가정하며 torsional friction은 다루지 않는다. Cone의 경계에 있는 힘에는 여유가 없으므로 로봇에서는 추정한 값보다 작은
                     μ를 쓴다.</li>
                 <li>Friction cone은 second-order cone이므로 polyhedron만 다루는 solver에 그대로 넣을 수 없다. 이후 페이지에서는 cone을 pyramid로 바꾼다. Lobo et

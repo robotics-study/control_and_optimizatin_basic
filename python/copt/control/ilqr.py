@@ -1,4 +1,4 @@
-"""Iterative LQR: trajectory optimisation for nonlinear dynamics."""
+"""Iterative LQR: trajectory optimization for nonlinear dynamics."""
 
 from dataclasses import dataclass
 

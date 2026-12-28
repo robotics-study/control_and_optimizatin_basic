@@ -1,25 +1,11 @@
-import {add, eye, largest, Matrix, multiply, solveMany, transpose, Vector, zeros} from "./linalg"
+import {add, largest, Matrix, multiply, solveMany, transpose, Vector} from "./linalg"
+import {discretise} from "./linear"
 import {Dynamics, jacobians} from "./plants"
 
 export interface Regulator {
     K: Matrix           // u = -K x
     P: Matrix           // x'Px is the optimal cost from x
     iterations: number
-}
-
-// Exact discretisation for an input held over dt: exp([[A, B], [0, 0]] dt).
-export const discretise = (a: Matrix, b: Matrix, dt: number): [Matrix, Matrix] => {
-    const n = a.length
-    const size = n + b[0].length
-    const block = zeros(size, size).map((row, i) => (i < n ? [...a[i], ...b[i]].map((v) => v * dt / 1024) : row))
-    let power = eye(size)
-    let term = eye(size)
-    for (let k = 1; k < 9; k++) {
-        term = multiply(term, block).map((row) => row.map((v) => v / k))
-        power = add(power, term)
-    }
-    for (let k = 0; k < 10; k++) power = multiply(power, power)      // exp(M) = exp(M / 1024)^1024
-    return [power.slice(0, n).map((row) => row.slice(0, n)), power.slice(0, n).map((row) => row.slice(n))]
 }
 
 export const linearise = (f: Dynamics, x: Vector, u: Vector, dt: number): [Matrix, Matrix] => {

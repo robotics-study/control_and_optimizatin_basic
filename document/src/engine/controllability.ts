@@ -1,5 +1,6 @@
 import {add, apply, diag, dot, largest, Matrix, multiply, solve, transpose, Vector, zeros} from "./linalg"
-import {discretise, lqr} from "./lqr"
+import {discretise} from "./linear"
+import {lqr} from "./lqr"
 import {Dynamics, GRAVITY, rk4} from "./plants"
 
 export const PERIOD = 0.02
@@ -25,7 +26,7 @@ export const rank = (a: Matrix, tol = 1e-9): number => {
     }
 }
 
-// Linearised angles (theta1, omega1, theta2, omega2). The input is the cart acceleration.
+// Linearized angles (theta1, omega1, theta2, omega2). The input is the cart acceleration.
 export const twoPoles = ([l1, l2]: Pair): [Matrix, Matrix] => [
     [[0, 1, 0, 0], [GRAVITY / l1, 0, 0, 0], [0, 0, 0, 1], [0, 0, GRAVITY / l2, 0]], [[0], [-1 / l1], [0], [-1 / l2]],
 ]

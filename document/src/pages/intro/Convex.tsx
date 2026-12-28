@@ -7,7 +7,7 @@ const Convex = () => {
     return (
         <>
             <T en={<p>
-                An optimization problem asks for the point that minimises an objective among all points that satisfy the constraints. Such problems are
+                An optimization problem asks for the point that minimizes an objective among all points that satisfy the constraints. Such problems are
                 hard in general. If the objective and the feasible set are convex, every local minimum is a global minimum, and efficient algorithms
                 with a guarantee on the accuracy exist. Many problems in robotics have this form or are solved as a sequence of problems that do.
             </p>} ko={<p>
@@ -26,7 +26,7 @@ const Convex = () => {
             ]}/>
             <T en={<p>
                 A small example shows all the parts. A foot pushes with the normal force x₁ and the tangential force x₂. A controller requests (10, 8) N, but the friction
-                coefficient is 0.5, so that <M x="|x_2| \le 0.5 \, x_1"/> must hold. The closest admissible force minimises{" "}
+                coefficient is 0.5, so that <M x="|x_2| \le 0.5 \, x_1"/> must hold. The closest admissible force minimizes{" "}
                 <M x="f_0(x) = \tfrac12 (x_1 - 10)^2 + \tfrac12 (x_2 - 8)^2"/>. The objective is a convex quadratic, and the constraint consists of the two linear inequalities{" "}
                 <M x="\pm x_2 - 0.5 x_1 \le 0"/>. At the solution (11.2, 5.6) only the inequality with the plus sign is active. The gradient of the objective, (1.2, −2.4), is −2.4 times
                 the gradient (−0.5, 1) of this constraint. The factor 2.4 is the Lagrange multiplier. Its sign and the active constraint prove that no better point exists, without a comparison with other
@@ -69,13 +69,14 @@ const Convex = () => {
                 </tbody>
             </table>
             <T en={<p>
-                The section first defines convex sets and convex functions, then combines them into problem classes such as LP, QP and SOCP. Duality
-                provides lower bounds on the optimal value and the KKT conditions, which the solvers of the next section use to test optimality. The pages build on each other and are
+                The section first defines convex sets and convex functions, then combines them into problem classes such as LP, QP and SOCP. Least squares, the most common
+                unconstrained QP, is used to estimate parameters from measurements. Duality
+                provides lower bounds on the optimal value and the KKT conditions, which the solvers of the next section use to test optimality. Semidefinite programming extends these results to constraints on symmetric matrices. The pages build on each other and are
                 meant to be read in order. Linear algebra (eigenvalues, positive definite matrices, projections) and multivariable calculus are assumed. The proofs are collapsed and
                 can be skipped on a first reading.
             </p>} ko={<p>
-                이 대분류에서는 convex set과 convex function을 정의하고, 이를 결합하여 LP, QP, SOCP 등의 problem class를 다룬다. Duality에서는 optimal
-                value의 lower bound와 KKT 조건을 얻는다. 다음 대분류의 solver는 이 조건으로 optimality를 판정한다. 각 페이지는 앞 페이지의 결과를 이용하므로 순서대로 읽는 것을
+                이 대분류에서는 convex set과 convex function을 정의하고, 이를 결합하여 LP, QP, SOCP 등의 problem class를 다룬다. 제약이 없는 QP 가운데 가장 자주 쓰는 least squares로는 측정값에서 parameter를 추정한다. Duality에서는 optimal
+                value의 lower bound와 KKT 조건을 얻는다. 다음 대분류의 solver는 이 조건으로 optimality를 판정한다. Semidefinite programming은 이 결과를 대칭행렬에 대한 제약으로 확장한다. 각 페이지는 앞 페이지의 결과를 이용하므로 순서대로 읽는 것을
                 전제로 한다. 선형대수(eigenvalue, positive definite 행렬, projection)와 다변수 미적분은 안다고 가정한다. 증명은 접혀 있으며 처음 읽을 때는 건너뛰어도 된다.
             </p>}/>
 
@@ -83,7 +84,9 @@ const Convex = () => {
                 "convex-sets": {en: "Which constraint sets are convex, and how is a point projected onto them?", ko: "어떤 constraint set이 convex이고, 점을 그 집합에 어떻게 projection하는가?"},
                 "convex-functions": {en: "How is the convexity of a function verified?", ko: "함수의 convexity를 어떻게 판정하는가?"},
                 "convex-problems": {en: "Which problem classes exist, and how are contact forces computed as a QP?", ko: "Problem class에는 무엇이 있으며, contact force를 QP로 어떻게 구하는가?"},
+                "least-squares": {en: "How are parameters estimated from noisy data, and what helps against poor data and outliers?", ko: "Noise가 있는 데이터에서 parameter를 어떻게 추정하며, 데이터가 부족하거나 outlier가 있으면 어떻게 하는가?"},
                 "duality": {en: "How is a lower bound on the optimal value obtained, and when is a point optimal?", ko: "Optimal value의 lower bound를 어떻게 구하며, 어떤 점이 optimal인가?"},
+                "semidefinite-programming": {en: "How is a matrix found that satisfies matrix inequalities, for example a Lyapunov function for an uncertain system?", ko: "불확실한 시스템의 Lyapunov function처럼 행렬 부등식을 만족하는 행렬을 어떻게 구하는가?"},
             }}/>
         </>
     )
