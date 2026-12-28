@@ -77,7 +77,7 @@ document/src/
 ```bash
 cd python
 python -m copt.measure                      # 모든 표
-python -m copt.measure balancing avoidance  # 표를 골라서 측정: iterations interior feet regions altitude balancing avoidance swinging roots tolerances lengths sensors robustness
+python -m copt.measure balancing avoidance  # 표를 골라서 측정: iterations interior feet regions altitude balancing avoidance swinging roots tolerances lengths sensors robustness angles programs restarts perturbed
 python -m copt.export_golden && (cd ../document && yarn check:parity)
 ```
 

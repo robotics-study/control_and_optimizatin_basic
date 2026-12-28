@@ -16,6 +16,7 @@ interface ChartProps {
     cursor?: number             // 재생 위치
     log?: boolean
     range?: [number, number]
+    start?: number              // 가로축의 왼쪽 끝
     compact?: boolean           // 두 그래프를 나란히 놓을 때
 }
 
@@ -29,7 +30,7 @@ const nice = (span: number): number => {
 const show = (v: number): string => (v === 0 ? "0" : Math.abs(v) < 1e-3 || Math.abs(v) >= 1e4 ? v.toExponential(1) : String(Number(v.toPrecision(3))))
 
 // 여러 값을 같은 축에 그린 꺾은선. 포인터를 올리면 그 위치의 값을 읽는다.
-const Chart = ({x, series, xLabel, yLabel, limits = [], cursor, log = false, range, compact = false}: ChartProps) => {
+const Chart = ({x, series, xLabel, yLabel, limits = [], cursor, log = false, range, start = 0, compact = false}: ChartProps) => {
     const W = compact ? 420 : 620
     const t = useTr()
     const [hover, setHover] = useState<number | null>(null)
@@ -40,14 +41,15 @@ const Chart = ({x, series, xLabel, yLabel, limits = [], cursor, log = false, ran
     const [bottom, top] = [Math.floor(low / step) * step, Math.max(Math.ceil(high / step) * step, Math.floor(low / step) * step + step)]
     const ticks = Array.from({length: Math.round((top - bottom) / step) + 1}, (_, i) => bottom + i * step)
     const end = x[x.length - 1] || 1
-    const px = (v: number) => L + v / end * (W - L - R)
+    const px = (v: number) => L + (v - start) / (end - start) * (W - L - R)
     const py = (v: number) => T + (1 - (Math.min(Math.max(scale(v), bottom), top) - bottom) / (top - bottom)) * (H - T - B)
-    const xStep = nice(end / (compact ? 4 : 5))
-    const xTicks = Array.from({length: Math.floor(end / xStep + 1e-9) + 1}, (_, i) => i * xStep)
+    const xStep = nice((end - start) / (compact ? 4 : 5))
+    const first = Math.ceil(start / xStep - 1e-9)
+    const xTicks = Array.from({length: Math.floor(end / xStep + 1e-9) - first + 1}, (_, i) => (first + i) * xStep)
     const nearest = (v: number) => x.reduce((best, e, i) => (Math.abs(e - v) < Math.abs(x[best] - v) ? i : best), 0)
     const read = (e: PointerEvent<SVGSVGElement>) => {
         const box = e.currentTarget.getBoundingClientRect()
-        setHover(nearest(((e.clientX - box.left) / box.width * W - L) / (W - L - R) * end))
+        setHover(nearest(((e.clientX - box.left) / box.width * W - L) / (W - L - R) * (end - start) + start))
     }
     const spot = hover ?? (cursor === undefined ? null : Math.min(cursor, x.length - 1))
     const rows = Array.from({length: Math.min(9, x.length)}, (_, i) => Math.round(i * (x.length - 1) / Math.max(Math.min(9, x.length) - 1, 1)))

@@ -119,32 +119,32 @@ export const PAGES: PageInfo[] = [
         slug: "pid", section: "feedback", title: {en: "PID Control", ko: "PID"}, body: lazy(() => import("./pages/Pid")),
         topics: ["PID"], source: source("control/pid", "pid"),
         blurb: {
-            en: "The role of the three terms, steady-state error and integral windup for the altitude of a multirotor.",
-            ko: "Multirotor의 고도 제어에서 보는 세 항의 역할, steady-state error, integral windup.",
+            en: "The role of the three terms, steady-state error, gain selection and integral windup for the altitude of a multirotor.",
+            ko: "Multirotor의 고도 제어에서 보는 세 항의 역할, steady-state error, gain을 정하는 방법, integral windup.",
         },
     },
     {
         slug: "poles", section: "feedback", title: {en: "Poles and the Routh–Hurwitz Criterion", ko: "Pole과 Routh–Hurwitz Criterion"}, body: lazy(() => import("./pages/Poles")),
         topics: ["Root locus"], source: source("control/poles", "poles"),
         blurb: {
-            en: "Stability of continuous-time and discrete-time linear systems: poles, the Routh–Hurwitz criterion, the root locus and the sampling period.",
-            ko: "Continuous-time과 discrete-time 선형 시스템의 안정성. Pole, Routh–Hurwitz criterion, root locus, sampling period를 다룬다.",
+            en: "Stability and step response of continuous-time and discrete-time linear systems: poles and zeros, the Routh–Hurwitz criterion, the root locus and the sampling period.",
+            ko: "Continuous-time과 discrete-time 선형 시스템의 안정성과 step 응답. Pole과 zero, Routh–Hurwitz criterion, root locus, sampling period를 다룬다.",
         },
     },
     {
         slug: "margins", section: "feedback", title: same("Nyquist Criterion and Stability Margins"), body: lazy(() => import("./pages/Margins")),
         topics: ["Nyquist", "Stability margins"], source: source("control/margins", "margins"),
         blurb: {
-            en: "Closed-loop stability from the frequency response: gain, phase and delay margins and the maximum sensitivity.",
-            ko: "Frequency response로 closed-loop 안정성을 판별한다. Gain margin, phase margin, delay margin, maximum sensitivity를 다룬다.",
+            en: "Closed-loop stability from the frequency response: gain, phase and delay margins, the maximum sensitivity and Bode's sensitivity integral.",
+            ko: "Frequency response로 closed-loop 안정성을 판별한다. Gain margin, phase margin, delay margin, maximum sensitivity, Bode's sensitivity integral을 다룬다.",
         },
     },
     {
         slug: "controllability", section: "feedback", title: {en: "Controllability and Observability", ko: "Controllability와 Observability"}, body: lazy(() => import("./pages/Controllability")),
         topics: ["Controllability"], source: source("control/controllability", "controllability"),
         blurb: {
-            en: "Rank conditions, the PBH test and the Gramian for two inverted pendulums on one cart.",
-            ko: "Rank condition, PBH test, Gramian을 카트 하나에 세운 inverted pendulum 두 개로 다룬다.",
+            en: "Rank conditions, the PBH test and the Gramian for two inverted pendulums on one cart, followed by pole placement and observers.",
+            ko: "Rank condition, PBH test, Gramian을 카트 하나에 세운 inverted pendulum 두 개로 다루고, pole placement와 observer를 설명한다.",
         },
     },
     {
