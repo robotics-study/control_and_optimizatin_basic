@@ -40,7 +40,8 @@ const Chart = ({x, series, xLabel, yLabel, limits = [], cursor, log = false, ran
     const step = log ? Math.max(1, Math.ceil((high - low) / 5)) : nice(Math.max(high - low, 1e-9) / 4)
     const [bottom, top] = [Math.floor(low / step) * step, Math.max(Math.ceil(high / step) * step, Math.floor(low / step) * step + step)]
     const ticks = Array.from({length: Math.round((top - bottom) / step) + 1}, (_, i) => bottom + i * step)
-    const end = x[x.length - 1] || 1
+    const last = x[x.length - 1]
+    const end = last > start ? last : start + 1        // 점이 하나뿐이면 축의 길이가 0이 된다
     const px = (v: number) => L + (v - start) / (end - start) * (W - L - R)
     const py = (v: number) => T + (1 - (Math.min(Math.max(scale(v), bottom), top) - bottom) / (top - bottom)) * (H - T - B)
     const xStep = nice((end - start) / (compact ? 4 : 5))

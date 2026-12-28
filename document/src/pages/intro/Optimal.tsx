@@ -8,11 +8,11 @@ const Optimal = () => {
     return (
         <>
             <T en={<p>
-                The controllers in this section are defined by an optimization problem. The designer specifies a cost, a model and constraints, and the
-                input follows from the solution. The methods differ in when the problem is solved and in which models and constraints they allow.
+                The controllers in this section are defined by an optimization problem over time. The designer specifies a cost and a model, and the
+                input follows from the solution. The methods differ in whether they compute a policy for all states or one trajectory, and in which models they allow.
             </p>} ko={<p>
-                이 대분류의 제어기는 optimization problem으로 정의된다. 설계자가 비용, 모델, 제약을 정하면 그 해에서 입력을 얻는다. 방법에 따라 문제를 푸는
-                시점과 다룰 수 있는 모델, 제약이 다르다.
+                이 대분류의 제어기는 시간에 걸친 optimization problem으로 정의된다. 설계자가 비용과 모델을 정하면 그 해에서 입력을 얻는다. 모든 상태에 대한 policy를
+                구하는 방법과 trajectory 하나를 구하는 방법이 있으며, 다룰 수 있는 모델도 방법에 따라 다르다.
             </p>}/>
 
             <h2>{t("Optimal Control Problem", "Optimal control problem")}</h2>
@@ -67,46 +67,33 @@ const Optimal = () => {
                 </p>}/>
             </Example>
             <T en={<p>
-                For continuous states the function <M x="V_k"/> has to be represented in some way. A grid with 100 points per coordinate needs 10⁸ values for the four states of the cart-pole, and the number is multiplied by 100 with every further state. The four methods of this section avoid the grid in different ways.
+                For continuous states the function <M x="V_k"/> has to be represented in some way. A grid with 100 points per coordinate needs 10⁸ values for the four states of the cart-pole, and the number is multiplied by 100 with every further state. A grid is therefore practical for two or three states only. LQR and iLQR do not need one.
             </p>} ko={<p>
-                상태가 연속이면 함수 <M x="V_k"/>를 어떤 방식으로든 나타내야 한다. 좌표마다 점이 100개인 격자를 쓰면 상태가 네 개인 cart-pole에서 값이 10⁸개 필요하고, 상태가 하나 늘 때마다 100배가 된다. 이 대분류의 네 방법은 서로 다른
-                방식으로 격자를 피한다.
+                상태가 연속이면 함수 <M x="V_k"/>를 어떤 방식으로든 나타내야 한다. 좌표마다 점이 100개인 격자를 쓰면 상태가 네 개인 cart-pole에서 값이 10⁸개 필요하고, 상태가 하나 늘 때마다 100배가 된다. 따라서 격자는 상태가
+                두세 개일 때만 쓸 수 있다. LQR과 iLQR에는 격자가 필요 없다.
             </p>}/>
             <T en={<ul>
                 <li><b>LQR.</b> For linear dynamics, quadratic costs and no constraints, <M x="V_k"/> is exactly a quadratic function. The recursion acts on a matrix, and the policy is a gain.</li>
-                <li><b>MPC.</b> With constraints <M x="V_k"/> is no longer quadratic. MPC computes the input sequence for the current state only and obtains feedback by repeating this at every step. The cost-to-go after the horizon is approximated by the LQR solution.</li>
-                <li><b>CBF-QP.</b> No cost over time is minimised. The QP keeps the present input as close as possible to that of another controller, and the constraint guarantees that the safe set is not left. The function h takes the place of a prediction.</li>
                 <li><b>iLQR.</b> For nonlinear dynamics <M x="V_k"/> is approximated by a quadratic function near one trajectory. The trajectory and the approximation are improved in turns.</li>
             </ul>} ko={<ul>
                 <li><b>LQR.</b> Dynamics가 선형이고 비용이 2차이며 제약이 없으면 <M x="V_k"/>는 정확히 2차 함수이다. 재귀식은 행렬에 대한 식이 되고 policy는 gain 하나가 된다.</li>
-                <li><b>MPC.</b> 제약이 있으면 <M x="V_k"/>는 2차 함수가 아니다. MPC는 현재 상태에 대한 input sequence만 계산하고, 이를 step마다 반복하여 feedback을 얻는다. Horizon 이후의 cost-to-go는 LQR의 해로 근사한다.</li>
-                <li><b>CBF-QP.</b> 시간에 걸친 비용을 최소화하지 않는다. QP는 현재 입력을 다른 제어기의 입력에 되도록 가깝게 유지하고, 제약은 safe set를 벗어나지 않도록 보장한다. 함수 h가 예측을 대신한다.</li>
                 <li><b>iLQR.</b> Dynamics가 비선형이면 trajectory 하나의 근처에서 <M x="V_k"/>를 2차 함수로 근사한다. Trajectory와 근사를 번갈아 개선한다.</li>
             </ul>}/>
 
-            <h2>{t("Comparison", "비교")}</h2>
-            <table>
-                <thead><tr><th>{t("Method", "방법")}</th><th>{t("Dynamics", "Dynamics")}</th><th>{t("Constraints", "제약")}</th><th>{t("Computation", "계산 시점")}</th></tr></thead>
-                <tbody>
-                    <tr><th>LQR</th><td>{t("linear", "선형")}</td><td>{t("none", "없음")}</td><td>{t("offline, one gain", "offline, gain 하나")}</td></tr>
-                    <tr><th>{t("MPC (linear)", "MPC(선형)")}</th><td>{t("linear", "선형")}</td><td>{t("inputs and states", "입력과 상태")}</td><td>{t("a QP at every step", "step마다 QP 하나")}</td></tr>
-                    <tr><th>CBF-QP</th><td>control-affine</td><td>{t("safe set and inputs", "safe set과 입력")}</td><td>{t("a small QP at every step", "step마다 작은 QP 하나")}</td></tr>
-                    <tr><th>iLQR</th><td>{t("nonlinear", "비선형")}</td><td>{t("none in the basic form", "기본형에는 없음")}</td><td>{t("a trajectory and gains, offline", "offline에서 trajectory와 gain")}</td></tr>
-                </tbody>
-            </table>
-
+            <h2>{t("Order of the Pages", "페이지의 순서")}</h2>
             <T en={<p>
-                The guarantees differ as well. LQR stabilises the linear model from every state. MPC does so from every feasible state if the terminal cost and the terminal set are chosen suitably. A CBF-QP guarantees that the safe set is not left but not that the goal is reached. iLQR gives a
-                locally optimal trajectory at best, and its gains are valid near that trajectory. All four rely on the model, so each page also examines what happens when its assumptions fail.
+                Dynamic programming and its continuous-time form, the Hamilton–Jacobi–Bellman equation, characterise the optimal policy for all states. LQR is the case in which this characterisation can be solved exactly. The minimum principle gives necessary
+                conditions for one trajectory instead of a policy. If a trajectory of a nonlinear system is given, linearisation along it leads to an LQR problem with time-varying matrices, whose gains track the trajectory. iLQR uses the same recursion to improve the trajectory itself. Constraints that must
+                hold at every step are the subject of the following section on model predictive control.
             </p>} ko={<p>
-                보장하는 내용도 다르다. LQR은 모든 상태에서 선형 모델을 안정화한다. MPC는 terminal cost와 terminal set을 적절히 정하면 모든 feasible state에서 안정화한다. CBF-QP는 safe set를 벗어나지 않음을 보장하지만 목표에 도달함을 보장하지는
-                않는다. iLQR로 얻는 것은 기껏해야 locally optimal trajectory이며, 그 gain은 이 trajectory 근처에서만 유효하다. 네 방법 모두 모델에 의존하므로, 각 페이지에서는 가정이 성립하지 않을 때 어떤 일이 일어나는지도 다룬다.
+                Dynamic programming과 이를 continuous time으로 쓴 Hamilton–Jacobi–Bellman equation은 모든 상태에서의 최적 policy를 나타낸다. LQR은 이 식을 정확히 풀 수 있는 경우이다. Minimum principle은 policy가 아니라 trajectory 하나에 대한 필요조건이다. 비선형 시스템의 trajectory가
+                주어지면 이를 따라 linearization하여 행렬이 시간에 따라 변하는 LQR 문제를 얻고, 그 gain으로 trajectory를 추종한다. iLQR은 같은 재귀식으로 trajectory 자체를 개선한다. Step마다 지켜야 하는 제약은 다음 대분류인 model predictive control에서 다룬다.
             </p>}/>
 
             <PageTable section="optimal" questions={{
                 "lqr": {en: "Which linear feedback minimises a quadratic cost?", ko: "Quadratic cost를 최소로 하는 linear feedback은 무엇인가?"},
-                "mpc": {en: "How are limits on inputs and states taken into account?", ko: "입력과 상태의 제한을 어떻게 반영하는가?"},
-                "cbf": {en: "How is an existing controller modified so that the state stays in a safe set?", ko: "기존 제어기를 어떻게 수정하면 상태가 safe set에 머무는가?"},
+                "lqg": {en: "What remains of LQR when the state is estimated from noisy measurements?", ko: "Noise가 있는 측정값으로 상태를 추정하면 LQR의 성질 가운데 무엇이 유지되는가?"},
+                "tvlqr": {en: "How does a nonlinear system stay near a planned trajectory?", ko: "비선형 시스템이 계획한 trajectory를 벗어나지 않게 하려면 어떻게 하는가?"},
                 "ilqr": {en: "How is a trajectory of a nonlinear system optimised?", ko: "비선형 시스템의 trajectory를 어떻게 최적화하는가?"},
             }}/>
         </>

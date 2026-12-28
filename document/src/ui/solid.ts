@@ -155,7 +155,9 @@ export const label = (text: string, p: Point, height: number): THREE.Sprite => {
 
 // 값이 바뀔 때마다 통째로 다시 만드는 부분을 담는다.
 export const refill = (group: THREE.Group, ...objects: THREE.Object3D[]) => {
-    dispose(group)
-    group.clear()
-    group.add(...objects)
+    const old = new THREE.Group()
+    if (group.children.length) old.add(...group.children)
+    if (objects.length) group.add(...objects)
+    // 새 물체를 그린 뒤에 지운다. 먼저 지우면 함께 쓰던 shader까지 사라져 화면마다 다시 compile한다.
+    requestAnimationFrame(() => requestAnimationFrame(() => dispose(old)))
 }

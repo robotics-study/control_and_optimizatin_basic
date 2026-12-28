@@ -1,8 +1,10 @@
+import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
 import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
+import {useTo} from "../ui/Shell"
 import Source from "../ui/Source"
 import {Definition, Example, Proof, Theorem} from "../ui/Statement"
 import MpcLab from "../views/MpcLab"
@@ -11,6 +13,7 @@ import typescript from "../engine/mpc.ts?raw"
 
 const Mpc = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
@@ -127,10 +130,10 @@ const Mpc = () => {
             ]}/>
             <T en={<p>
                 This sparse form is larger, but its nonzero blocks lie near the diagonal. For n states and m inputs, factorising the condensed Hessian costs O(N³m³) operations per interior-point iteration. A solver that uses the banded
-                structure needs O(N(n + m)³), which is linear in the horizon (Wang and Boyd, 2010). The condensed form suits short horizons and few inputs, the sparse form long horizons.
+                structure needs O(N(n + m)³), which is linear in the horizon (Wang and Boyd, 2010). The page on <Link to={to("/algo/kkt-systems")}>KKT systems</Link> derives this elimination and counts its operations. The condensed form suits short horizons and few inputs, the sparse form long horizons.
             </p>} ko={<p>
                 이 sparse form은 변수가 더 많지만 0이 아닌 block이 대각선 근처에만 있다. 상태가 n개, 입력이 m개이면 interior-point iteration마다 condensed form의 Hessian을 분해하는 데 O(N³m³)이
-                든다. Band 구조를 이용하는 solver에서는 O(N(n + m)³)으로 horizon에 비례한다(Wang and Boyd, 2010). Condensed form은 horizon이 짧고 입력이 적을 때, sparse form은 horizon이 길 때 알맞다.
+                든다. Band 구조를 이용하는 solver에서는 O(N(n + m)³)으로 horizon에 비례한다(Wang and Boyd, 2010). 이 소거의 유도와 계산량은 <Link to={to("/algo/kkt-systems")}>KKT system 페이지</Link>에 있다. Condensed form은 horizon이 짧고 입력이 적을 때, sparse form은 horizon이 길 때 알맞다.
             </p>}/>
             <T en={<p>
                 Condensing has a numerical drawback for unstable systems. The entries of H contain powers of A, and the open-loop pole of the cart-pole, 1.248 per step, makes the condition number of the Hessian grow
@@ -432,11 +435,11 @@ const Mpc = () => {
                 input delay로 작용한다. 계산 시간이 sampling period에 비해 짧지 않으면, 이미 보낸 입력으로 한 step 뒤의 상태를 예측하고 그 상태에서 문제를 풀어 다음 sampling instant에 적용하는 방법을 흔히 쓴다.
             </p>}/>
             <T en={<p>
-                Consecutive problems differ little. The shifted sequence of the stability proof is a feasible point close to the new optimum and can be used as initial guess, which is called a warm start. Active-set methods and operator splitting methods such as OSQP benefit
+                Consecutive problems differ little. The shifted sequence of the stability proof is a feasible point close to the new optimum and can be used as initial guess, which is called a warm start. Active-set methods and <Link to={to("/algo/admm")}>operator splitting methods</Link> such as OSQP benefit
                 directly from it. An interior-point method benefits less, because it needs a start in the interior, whereas the old solution lies on the boundary at every active constraint. The proof also covers early termination. It needs only a
                 feasible sequence whose cost does not exceed that of the shifted one, not the optimum (Rawlings, Mayne and Diehl, 2017, section 2.7).
             </p>} ko={<p>
-                연속한 두 문제는 거의 같다. 안정성 증명에서 쓴, 한 step 당긴 sequence는 새로운 optimum에 가까운 feasible point이므로 initial guess로 쓸 수 있다. 이를 warm start라고 한다. Active-set method나 OSQP와 같은 operator splitting method에서는
+                연속한 두 문제는 거의 같다. 안정성 증명에서 쓴, 한 step 당긴 sequence는 새로운 optimum에 가까운 feasible point이므로 initial guess로 쓸 수 있다. 이를 warm start라고 한다. Active-set method나 OSQP와 같은 <Link to={to("/algo/admm")}>operator splitting method</Link>에서는
                 효과가 바로 나타난다. Interior-point method에서는 효과가 작다. 내부의 점에서 시작해야 하는데, 이전 해는 등호가 된 제약의 경계에 있기 때문이다. 위의 증명은 iteration을 일찍 끝낸 경우에도 적용된다. 필요한 것은 optimum이
                 아니라, 한 step 당긴 sequence보다 비용이 크지 않은 feasible sequence이기 때문이다(Rawlings, Mayne and Diehl, 2017, 2.7절).
             </p>}/>
@@ -483,11 +486,12 @@ const Mpc = () => {
                 no terminal set, and the plant is nonlinear, so the guarantee does not apply. A QP must also be solved within each sampling
                 period. For small problems the solution can be tabulated offline as a piecewise affine function of the state (Bemporad et al., 2002).
                 In the example of the integrator with |u| ≤ 1 this function is −x/2 for |x| ≤ 2 and ±1 outside. The number of its regions grows quickly with the number of constraints.
+                The page on <Link to={to("/algo/legged-mpc")}>convex MPC for legged robots</Link> applies the condensed form to a trotting robot, whose model changes from step to step.
             </p>} ko={<p>
                 안정성은 적절한 terminal cost와 terminal set이 있을 때만 보장된다(Mayne et al., 2000). 이 구현에는 terminal cost만 있고 terminal
                 set이 없으며 plant도 비선형이므로 이 보장이 적용되지 않는다. 또한 sampling period 안에 QP를 풀어야 한다. 문제가 작으면 해를 상태에 대한
                 piecewise affine function으로 미리 계산해 둘 수 있다(Bemporad et al., 2002). |u| ≤ 1인 integrator 예제에서 이 함수는 |x| ≤ 2이면 −x/2이고 그 밖에서는
-                ±1이다. 영역의 수는 제약의 수에 따라 빠르게 늘어난다.
+                ±1이다. 영역의 수는 제약의 수에 따라 빠르게 늘어난다. Step마다 모델이 달라지는 보행 로봇에 condensed form을 적용하는 방법은 <Link to={to("/algo/legged-mpc")}>다리 로봇의 convex MPC 페이지</Link>에서 다룬다.
             </p>}/>
 
             <h2>Implementation</h2>

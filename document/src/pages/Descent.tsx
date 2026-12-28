@@ -1,8 +1,10 @@
+import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
 import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
+import {useTo} from "../ui/Shell"
 import Source from "../ui/Source"
 import {Example, Proof, Theorem} from "../ui/Statement"
 import DescentLab from "../views/DescentLab"
@@ -11,18 +13,19 @@ import typescript from "../engine/descent.ts?raw"
 
 const Descent = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
                 Without constraints, minimising a smooth convex function means solving ∇f(x) = 0. For a quadratic this is one linear system. For other functions it is a
                 system of nonlinear equations that is solved by iteration. This page derives gradient descent and Newton's method, proves how fast they converge, and
-                measures both on the functions of the earlier page (Boyd and Vandenberghe, 2004, chapter 9). The interior-point method of the next page reduces
-                problems with inequalities to the Newton steps derived here.
+                measures both on the functions of the earlier page (Boyd and Vandenberghe, 2004, chapter 9). The next page adds
+                equality constraints to the Newton step, and <Link to={to("/algo/interior-point")}>interior-point methods</Link> reduce problems with inequalities to it.
             </p>} ko={<p>
                 제약이 없을 때 매끄러운 convex function을 최소화하는 것은 ∇f(x) = 0을 푸는 것과 같다. Quadratic function에서는 선형 방정식 하나이지만, 그 밖의 함수에서는
                 반복으로 풀어야 하는 비선형 연립 방정식이다. 이 페이지에서는 gradient descent와 Newton's method를 유도하고, 수렴 속도를 증명하고, 앞에서 다룬 함수로 두 방법을
-                측정한다(Boyd와 Vandenberghe, 2004, 9장). 다음 페이지의 interior-point method는 부등식 제약이 있는 문제를 여기에서 유도하는 Newton step으로
-                바꾼다.
+                측정한다(Boyd와 Vandenberghe, 2004, 9장). 다음 페이지에서는 Newton step에 등식 제약을 더하고,{" "}
+                <Link to={to("/algo/interior-point")}>interior-point method</Link>는 부등식 제약이 있는 문제를 이 Newton step으로 바꾼다.
             </p>}/>
 
             <h2>{t("Assumptions", "가정")}</h2>
@@ -319,7 +322,7 @@ const Descent = () => {
                 <M x="\log_2 \log_2 (\varepsilon_0/\varepsilon)"/> iterations with <M x="\varepsilon_0 = 2m^3/L^2"/> suffice. For ε/ε₀ = 1e-19 that is six. The constants m, M and
                 L change with the coordinates, although the method does not. This defect of the analysis is removed for <b>self-concordant</b>{" "}
                 functions, which satisfy <M x="|g'''(s)| \le 2 g''(s)^{3/2}"/> along every line. For them Boyd and Vandenberghe (2004, section 9.6) derive a bound{" "}
-                <M x="(f(x^{(0)}) - p^\star)/\gamma_{\text{ls}} + \log_2 \log_2(1/\varepsilon)"/> in which <M x="\gamma_{\text{ls}}"/> depends on α and β only. The logarithmic barrier of the next page is
+                <M x="(f(x^{(0)}) - p^\star)/\gamma_{\text{ls}} + \log_2 \log_2(1/\varepsilon)"/> in which <M x="\gamma_{\text{ls}}"/> depends on α and β only. The logarithmic barrier of the <Link to={to("/algo/interior-point")}>interior-point methods</Link> is
                 self-concordant.
             </p>} ko={<p>
                 Damped phase는 최대 <M x="(f(x^{(0)}) - p^\star) M^2 / (\alpha \beta \eta^2 m)"/>회이다. 둘째 단계에서는 l번 반복한 뒤 위에서 정의한 a가{" "}
@@ -327,7 +330,7 @@ const Descent = () => {
                 <M x="\log_2 \log_2 (\varepsilon_0/\varepsilon)"/>회면 충분하다. ε/ε₀ = 1e-19이면 6회이다. 방법 자체는 좌표에 따라 변하지 않지만 상수 m, M, L은 좌표에 따라
                 달라진다. 모든 직선 위에서 <M x="|g'''(s)| \le 2 g''(s)^{3/2}"/>을 만족하는 <b>self-concordant</b> function에서는 분석의 이 결함이 없어진다. Boyd와
                 Vandenberghe(2004, 9.6절)는 이 경우에 <M x="(f(x^{(0)}) - p^\star)/\gamma_{\text{ls}} + \log_2 \log_2(1/\varepsilon)"/>이라는 상한을 유도하며,{" "}
-                <M x="\gamma_{\text{ls}}"/>는 α와 β에만 의존한다. 다음 페이지의 logarithmic barrier가 self-concordant이다.
+                <M x="\gamma_{\text{ls}}"/>는 α와 β에만 의존한다. <Link to={to("/algo/interior-point")}>Interior-point method</Link>의 logarithmic barrier가 self-concordant이다.
             </p>}/>
             <Example title={t("both phases in one dimension", "1차원에서 보는 두 단계")}>
                 <T en={<><p>
@@ -445,13 +448,13 @@ const Descent = () => {
                 point uphill. The implementation then falls back to the negative gradient. Adding a multiple of the identity to the Hessian until it is positive definite is
                 another common remedy (Nocedal and Wright, 2006). In both cases only a stationary point is found, and the bounds of this page do not apply. Functions such as{" "}
                 <M x="|x|"/>, whose gradient jumps at the minimum, violate the smoothness assumption. A constant step size then does not converge, and such terms are usually moved into
-                constraints as on the previous pages.
+                constraints as on the page about <Link to={to("/algo/convex-problems")}>problem classes</Link>. Linear equality constraints are treated on the <Link to={to("/algo/kkt-systems")}>next page</Link>.
             </p>} ko={<p>
                 Newton step에는 Hessian과 선형 방정식의 풀이가 필요하며, dense한 문제에서 비용은 O(n³)이다. 신경망처럼 n이 큰 문제에서는 1차 방법을
                 주로 쓴다. f가 convex가 아니면 Hessian이 indefinite일 수 있고 Newton 방향이 오르막을 향할 수도 있다. 구현에서는 이 경우 음의
                 gradient를 쓴다. Hessian이 positive definite가 될 때까지 단위 행렬의 배수를 더하는 방법도 흔히 쓴다(Nocedal과 Wright, 2006). 어느 경우에나 stationary
                 point를 찾을 뿐이며 이 페이지의 상한은 적용되지 않는다. <M x="|x|"/>처럼 최솟값에서 gradient가 불연속인 함수는 smoothness 가정을 어긴다. 이때 step size가
-                일정하면 수렴하지 않으므로, 이러한 항은 앞 페이지의 방법으로 제약으로 옮겨 다루는 것이 보통이다.
+                일정하면 수렴하지 않으므로, 이러한 항은 <Link to={to("/algo/convex-problems")}>problem class 페이지</Link>의 방법으로 제약으로 옮겨 다루는 것이 보통이다. 선형 등식 제약은 <Link to={to("/algo/kkt-systems")}>다음 페이지</Link>에서 다룬다.
             </p>}/>
 
             <h2>Implementation</h2>

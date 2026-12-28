@@ -1,8 +1,10 @@
+import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
 import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
+import {useTo} from "../ui/Shell"
 import Source from "../ui/Source"
 import {Example, Proof, Theorem} from "../ui/Statement"
 import SwingLab from "../views/SwingLab"
@@ -11,6 +13,7 @@ import typescript from "../engine/ilqr.ts?raw"
 
 const Ilqr = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
@@ -241,11 +244,11 @@ const Ilqr = () => {
             </p>}/>
             <T en={<p>
                 The omission has a precise meaning. The cost is a sum of squares, J(U) = ½‖ρ(U)‖², where the residual ρ stacks <M x="Q^{1/2}\tilde x_k"/>, <M x="R^{1/2}u_k"/> and <M x="Q_f^{1/2}\tilde x_N"/>. Its Hessian is <M x="G^\top G + \sum_i \rho_i \nabla^2 \rho_i"/> with the Jacobian G of ρ.
-                The Gauss-Newton method keeps only <M x="G^\top G"/>. This is the Hessian obtained when the states are replaced by their linearisation in U, which is exactly the model of iLQR. The backward pass thus solves the Gauss-Newton system without forming it, and only the
+                The <Link to={to("/algo/nonlinear-least-squares")}>Gauss-Newton method</Link> keeps only <M x="G^\top G"/>. This is the Hessian obtained when the states are replaced by their linearisation in U, which is exactly the model of iLQR. The backward pass thus solves the Gauss-Newton system without forming it, and only the
                 rollout with feedback on the nonlinear dynamics differs (Giftthaler et al., 2018).
             </p>} ko={<p>
                 이 생략에는 분명한 의미가 있다. 비용은 제곱의 합 J(U) = ½‖ρ(U)‖²이다. Residual ρ는 <M x="Q^{1/2}\tilde x_k"/>, <M x="R^{1/2}u_k"/>, <M x="Q_f^{1/2}\tilde x_N"/>을 쌓은 벡터이다. ρ의 Jacobian을 G라고 하면 J의 Hessian은{" "}
-                <M x="G^\top G + \sum_i \rho_i \nabla^2 \rho_i"/>이다. Gauss-Newton method는 <M x="G^\top G"/>만 남긴다. 이는 상태를 U에 대한 선형 근사로 바꾸었을 때의 Hessian이며, iLQR의 모델과 정확히 같다. 따라서 backward pass는 Gauss-Newton의
+                <M x="G^\top G + \sum_i \rho_i \nabla^2 \rho_i"/>이다. <Link to={to("/algo/nonlinear-least-squares")}>Gauss-Newton method</Link>는 <M x="G^\top G"/>만 남긴다. 이는 상태를 U에 대한 선형 근사로 바꾸었을 때의 Hessian이며, iLQR의 모델과 정확히 같다. 따라서 backward pass는 Gauss-Newton의
                 linear system을 직접 만들지 않고 푸는 것이며, 비선형 dynamics에서 feedback을 써서 rollout한다는 점만 다르다(Giftthaler et al., 2018).
             </p>}/>
             <T en={<p>
@@ -360,10 +363,12 @@ const Ilqr = () => {
             </table>
             <T en={<p>
                 The gains K are a by-product of the backward pass. Table 3 perturbs the start angle. The plan alone misses the goal even for an error of 0.01 rad, because the upright state is unstable and the error grows during the last part of the motion. With{" "}
-                <M x="u = u_k - K_k(x - x_k)"/> the state returns to the planned trajectory. This holds for the model used in the optimisation and without a force limit.
+                <M x="u = u_k - K_k(x - x_k)"/> the state returns to the planned trajectory. This holds for the model used in the optimisation and without a force limit. The page on{" "}
+                <Link to={to("/algo/tvlqr")}>time-varying LQR</Link> designs separate gains for this plan and tests them with pushes, friction and a force limit.
             </p>} ko={<p>
                 Gain K는 backward pass에서 함께 얻는다. 표 3에서는 시작 각도에 오차를 준다. 계획한 입력만 쓰면 오차가 0.01 rad여도 목표를 놓친다. Upright position이 불안정하여 운동의 마지막 부분에서 오차가 커지기 때문이다.{" "}
-                <M x="u = u_k - K_k(x - x_k)"/>를 쓰면 상태가 계획한 trajectory로 돌아온다. 이 결과는 최적화에 쓴 모델과 같은 모델에서, 힘의 제한 없이 얻은 것이다.
+                <M x="u = u_k - K_k(x - x_k)"/>를 쓰면 상태가 계획한 trajectory로 돌아온다. 이 결과는 최적화에 쓴 모델과 같은 모델에서, 힘의 제한 없이 얻은 것이다.{" "}
+                <Link to={to("/algo/tvlqr")}>Time-varying LQR</Link> 페이지에서는 이 계획을 추종하는 gain을 따로 설계하고, 카트를 밀거나 마찰이 있거나 힘이 제한된 경우에 시험한다.
             </p>}/>
             <table>
                 <caption>{t("Table 3. Final |θ| in rad after 3 s for an error of the start angle, plan of run 1 with the initial input 0.", "표 3. 시작 각도에 오차가 있을 때 3초 뒤의 |θ|(rad). 초기 입력이 0인 실행 1의 계획을 쓴다.")}</caption>
@@ -383,9 +388,9 @@ const Ilqr = () => {
                 box-constrained QP이다. 입력이 하나이면 그 해는 δx = 0에서 제약 없이 구한 δu를 허용 구간으로 자른 값이다. 잘린 경우에는 입력이 δx에 반응할 수 없으므로 K의 해당 행을 0으로 둔다.
             </p>}/>
             <T en={<p>
-                Constraints on the state can be added to the cost by a barrier or an augmented Lagrangian term. In the second case iLQR solves the inner problem for fixed multipliers, and an outer loop updates the multipliers and the penalty weight (Howell et al., 2019).
+                Constraints on the state can be added to the cost by a barrier or an <Link to={to("/algo/augmented-lagrangian")}>augmented Lagrangian</Link> term. In the second case iLQR solves the inner problem for fixed multipliers, and an outer loop updates the multipliers and the penalty weight (Howell et al., 2019).
             </p>} ko={<p>
-                상태에 대한 제약은 barrier나 augmented Lagrangian 항으로 비용에 넣을 수 있다. 후자에서는 multiplier를 고정한 안쪽 문제를 iLQR로 풀고, 바깥쪽 loop에서 multiplier와 penalty weight를 갱신한다(Howell et al., 2019).
+                상태에 대한 제약은 barrier나 <Link to={to("/algo/augmented-lagrangian")}>augmented Lagrangian</Link> 항으로 비용에 넣을 수 있다. 후자에서는 multiplier를 고정한 안쪽 문제를 iLQR로 풀고, 바깥쪽 loop에서 multiplier와 penalty weight를 갱신한다(Howell et al., 2019).
             </p>}/>
 
             <h2>{t("Limitations", "한계")}</h2>

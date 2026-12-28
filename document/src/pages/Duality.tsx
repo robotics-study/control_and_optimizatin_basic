@@ -1,8 +1,10 @@
+import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
 import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
+import {useTo} from "../ui/Shell"
 import Source from "../ui/Source"
 import {Definition, Example, Proof, Theorem} from "../ui/Statement"
 import DualGeometry from "../views/DualGeometry"
@@ -12,16 +14,17 @@ import typescript from "../engine/duality.ts?raw"
 
 const Duality = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
-                The optimality condition of the previous page compares a point with all feasible points and is not a finite computation when inequalities are present.
+                The optimality condition for <Link to={to("/algo/convex-problems")}>convex problems</Link> compares a point with all feasible points and is not a finite computation when inequalities are present.
                 Duality replaces it by a finite system of equations and inequalities. A Lagrange multiplier is introduced for every constraint. The multipliers give a
                 lower bound on the optimal value, a test for optimality, and the sensitivity of the optimum to the constraints (Boyd and
                 Vandenberghe, 2004, chapter 5). For a robot finger pressed against a wall
                 the multiplier is the contact force, which the demo shows.
             </p>} ko={<p>
-                앞 페이지의 optimality condition은 한 점을 모든 feasible point와 비교하는 조건이므로, 부등식 제약이 있으면 유한한 계산으로 확인할 수 없다. Duality는
+                <Link to={to("/algo/convex-problems")}>Convex problem</Link>의 optimality condition은 한 점을 모든 feasible point와 비교하는 조건이므로, 부등식 제약이 있으면 유한한 계산으로 확인할 수 없다. Duality는
                 이를 유한한 개수의 등식과 부등식으로 바꾼다. 제약마다 Lagrange multiplier를 두면 optimal value의 하한, optimality 판정, 제약에 대한 optimal
                 value의 sensitivity를 얻는다(Boyd와 Vandenberghe, 2004, 5장). 벽에 눌린 로봇 손끝에서 multiplier는 contact force이며, demo에서 이를 확인한다.
             </p>}/>
@@ -456,13 +459,13 @@ const Duality = () => {
 
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>
-                Dual ascent converges only linearly and recovers a feasible x only in the limit. It also requires that the inner minimisation is easy and that a
+                Dual ascent converges only linearly and recovers a feasible x only in the limit. Its step size is limited, which the <Link to={to("/algo/augmented-lagrangian")}>augmented Lagrangian method</Link> avoids. It also requires that the inner minimisation is easy and that a
                 minimiser exists. For an LP the Lagrangian is linear and has none.
                 The interior-point method solves the KKT conditions for x and λ together and needs far fewer iterations. If the gradients of the active constraints
                 are linearly dependent, as for a box with redundant faces, the multipliers are not unique, and the individual values must not be interpreted as sensitivities. For
                 problems that are not convex the gap may stay positive, and the KKT conditions are then not sufficient. The dual value remains a valid lower bound.
             </p>} ko={<p>
-                Dual ascent는 선형으로만 수렴하고, feasible한 x는 극한에서야 얻는다. 안쪽 최소화가 쉬워야 하고 minimiser가 존재해야 한다는 조건도 있다. LP에서는
+                Dual ascent는 선형으로만 수렴하고, feasible한 x는 극한에서야 얻는다. 안정한 step size에 한계가 있으며, <Link to={to("/algo/augmented-lagrangian")}>augmented Lagrangian method</Link>에는 이 제한이 없다. 안쪽 최소화가 쉬워야 하고 minimiser가 존재해야 한다는 조건도 있다. LP에서는
                 Lagrangian이 선형이므로 minimiser가 없다. Interior-point method는 KKT 조건을 x와 λ에 대해 함께 풀며 반복 수가 훨씬 적다. 중복된 면이 있는 box처럼 active
                 constraint의 gradient가 일차 종속이면 multiplier가 유일하지 않으므로, 각 값을 sensitivity로 해석해서는 안 된다. Convex가 아닌 문제에서는 gap이 양수로
                 남을 수 있고, 이때 KKT 조건은 충분조건이 아니다. 그래도 dual function의 값은 여전히 올바른 하한이다.

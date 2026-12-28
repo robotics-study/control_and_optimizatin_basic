@@ -3,10 +3,12 @@ from functools import partial
 import numpy as np
 import pytest
 
-from copt import measure
+from copt import legged, measure
 
 
-@pytest.mark.parametrize("table", [t for t in measure.TABLES if t is not measure.balancing])
+@pytest.mark.parametrize("table", [
+    t for t in measure.TABLES if t not in (measure.balancing, *legged.SLOW)
+])
 def test_tables_print(
     table: measure.Callable[[], None], capsys: pytest.CaptureFixture[str]
 ) -> None:

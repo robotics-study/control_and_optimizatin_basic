@@ -24,9 +24,9 @@ def phase(k: Loop, delay: float, w: float) -> float:
     return float(-1.5 * np.pi + zeros - np.arctan(LAG * w) - w * delay)
 
 
-def beyond(k: Loop, delay: float, turn: float, w: float) -> float:
+def beyond(phase_at: Callable[[float], float], turn: float, w: float) -> float:
     """Phase left before the curve crosses the negative real axis after some full turns."""
-    return phase(k, delay, w) + np.pi + turn
+    return phase_at(w) + np.pi + turn
 
 
 def crossings(f: Callable[[float], float]) -> list[float]:
@@ -56,20 +56,33 @@ class Margins:
     peak: float  # largest |1 / (1 + L)|, the inverse distance of L from -1
 
 
-def margins(k: Loop, delay: float) -> Margins:
+def margins_of(
+    size_at: Callable[[float], float], phase_at: Callable[[float], float], delay: float
+) -> Margins:
+    """Margins of any loop from |L| and the continuous phase of L without its delay."""
+
+    def late(w: float) -> float:
+        return phase_at(w) - w * delay
+
+    # Below -180 degrees, a further delay first has to turn the curve around to -180 - 360.
     spare = [
-        ((np.pi + phase(k, delay, w)) / w, w) for w in crossings(lambda w: size(k, w) - 1)
+        ((np.pi + phase_at(w)) % (2 * np.pi) / w - delay, w)
+        for w in crossings(lambda w: size_at(w) - 1)
     ]
     least, crossover = min(spare, default=(np.inf, np.nan))
     turns = (0.0, 2 * np.pi, 4 * np.pi)  # a delay can wind the curve past -180 degrees again
     gains = [
-        1 / size(k, w) for turn in turns
-        for w in crossings(partial(beyond, k, delay, turn))
+        1 / size_at(w) for turn in turns
+        for w in crossings(partial(beyond, late, turn))
     ]
-    response = [size(k, w) * np.exp(1j * phase(k, delay, w)) for w in GRID]
+    response = [size_at(w) * np.exp(1j * late(w)) for w in GRID]
     return Margins(
         crossover, least * crossover, least,
         min((g for g in gains if g > 1), default=np.inf),
         max((g for g in gains if g < 1), default=0.0),
         float(max(1 / abs(1 + v) for v in response)),
     )
+
+
+def margins(k: Loop, delay: float) -> Margins:
+    return margins_of(partial(size, k), partial(phase, k, 0.0), delay)

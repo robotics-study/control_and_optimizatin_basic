@@ -1,7 +1,9 @@
+import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
 import DemoBoundary from "../ui/DemoBoundary"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
+import {useTo} from "../ui/Shell"
 import Source from "../ui/Source"
 import {Definition, Example, Proof, Theorem} from "../ui/Statement"
 import ForceLab from "../views/ForceLab"
@@ -10,6 +12,7 @@ import typescript from "../engine/forces.ts?raw"
 
 const Problems = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
@@ -228,7 +231,7 @@ const Problems = () => {
                         s = 2.5.</li>
                 </ul><p>
                     If the third measurement is an outlier of 60 m, the three estimates become 21, 2 and 30.5. The LP estimate does not change. The choice of the
-                    objective is thus a statement about the errors one expects, and all three choices are convex.
+                    objective is thus a statement about the errors one expects, and all three choices are convex. The page on <Link to={to("/algo/least-squares")}>least squares</Link> continues this comparison.
                 </p></>} ko={<><p>
                     거리를 세 번 측정하여 1, 2, 6 m를 얻었다. 잔차의 norm을 최소화하는 추정값 x는 어떤 norm을 쓰는지에 따라 달라진다.
                 </p><ul>
@@ -239,7 +242,7 @@ const Problems = () => {
                     <li><b>절댓값의 최댓값.</b> <M x="-s \le x - b_i \le s"/>를 지키며 s를 최소화하면 양 끝 값의 중점 x = 3.5와 s = 2.5를 얻는다.</li>
                 </ul><p>
                     세 번째 측정값이 60 m인 outlier라면 세 추정값은 21, 2, 30.5가 되고, LP로 구한 추정값은 변하지 않는다. 따라서 objective function의 선택은 예상하는 오차에
-                    대한 가정이며, 세 선택이 모두 convex이다.
+                    대한 가정이며, 세 선택이 모두 convex이다. 이 비교는 <Link to={to("/algo/least-squares")}>least squares 페이지</Link>에서 이어진다.
                 </p></>}/>
             </Example>
 
@@ -329,7 +332,7 @@ const Problems = () => {
                 friction inequalities over the feet gives <M x="F \le \sum_i |f_{i,x}| \le \tfrac{\mu}{\sqrt2} \sum_i f_{i,z} = \tfrac{\mu}{\sqrt2} mg"/>. The QP
                 therefore needs <M x="\mu \ge \sqrt2 F / (mg)"/> instead of <M x="F / (mg)"/>. Horizontal forces proportional to the normal forces attain the
                 bound. Table 4 confirms this. The same formulation, extended
-                over a prediction horizon, was used for locomotion on the MIT Cheetah 3 (Di Carlo et al., 2018). For grasping, Boyd and Wegbreit (2007) keep
+                over a prediction horizon, was used for locomotion on the MIT Cheetah 3 (Di Carlo et al., 2018) and is derived on the page about <Link to={to("/algo/legged-mpc")}>convex MPC for legged robots</Link>. For grasping, Boyd and Wegbreit (2007) keep
                 the exact cones and exploit the structure of the problem in a custom interior-point method.
             </p>} ko={<p>
                 정확한 friction cone <M x="\lVert (f_{i,x}, f_{i,y}) \rVert \le \mu f_{i,z}"/>을 쓰면 이 문제는 SOCP이다. QP의 마지막 줄은 friction cone을 그 안에
@@ -337,7 +340,7 @@ const Problems = () => {
                 대각선 방향에서는 cone과 만나지만 x축이나 y축 방향에서는 실제 마찰의 1/√2만 허용한다. x 방향의 수평 힘 F로 밀 때 모든 발의 마찰 부등식을 더하면{" "}
                 <M x="F \le \sum_i |f_{i,x}| \le \tfrac{\mu}{\sqrt2} \sum_i f_{i,z} = \tfrac{\mu}{\sqrt2} mg"/>이다. 따라서 <M x="F / (mg)"/>가 아니라{" "}
                 <M x="\mu \ge \sqrt2 F / (mg)"/>이 필요하고, 수평 방향의 힘을 normal force에 비례하게 나누면 이 경계에 이른다. 표 4의 값이 이와 일치한다. 같은 문제를
-                prediction horizon으로 확장한 제어기가 MIT Cheetah 3의 보행에 쓰였다(Di Carlo et al., 2018). Boyd와 Wegbreit(2007)는 grasping에서 정확한 cone을
+                prediction horizon으로 확장한 제어기가 MIT Cheetah 3의 보행에 쓰였다(Di Carlo et al., 2018). 이 제어기는 <Link to={to("/algo/legged-mpc")}>다리 로봇의 convex MPC 페이지</Link>에서 유도한다. Boyd와 Wegbreit(2007)는 grasping에서 정확한 cone을
                 그대로 두고, 문제의 구조를 이용하는 전용 interior-point method로 푼다.
             </p>}/>
             <table>

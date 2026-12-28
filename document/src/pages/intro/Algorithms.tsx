@@ -106,19 +106,29 @@ const Algorithms = () => {
             </p>}/>
             <T en={<p>
                 Gradient descent uses first derivatives and depends on the condition number of the problem. Newton&apos;s method also uses second
-                derivatives and converges quadratically near the optimum, at the cost of a linear system in every iteration. Interior-point methods
+                derivatives and converges quadratically near the optimum, at the cost of a linear system in every iteration. With equality constraints this system becomes the
+                KKT system, whose sparsity decides the cost of a control problem over a horizon. If the cost is a sum of squares, the Gauss-Newton method
+                replaces the second derivatives by products of first derivatives, and a trust region limits the step. Interior-point methods
                 extend Newton&apos;s method to inequality constraints. The QP solver of this site is an interior-point method, and the MPC and CBF pages
-                call it at every sampling instant.
+                call it at every sampling instant. Augmented Lagrangian methods move the constraints into the cost together with estimates of the multipliers. ADMM, derived
+                from them, solves a QP with one matrix factorization and many inexpensive iterations. Sequential quadratic programming treats nonconvex problems by a sequence of QPs.
             </p>} ko={<p>
                 Gradient descent는 1차 미분만 쓰며 수렴 속도가 문제의 condition number에 좌우된다. Newton&apos;s method는 2차 미분도 쓰고 optimum 근처에서
-                quadratic convergence를 보이지만, iteration마다 linear system을 풀어야 한다. Interior-point method는 Newton&apos;s method를 inequality
+                quadratic convergence를 보이지만, iteration마다 linear system을 풀어야 한다. 등식 제약이 있으면 이 linear system은 KKT system이 되며, horizon이 있는 제어 문제의 계산량은 그
+                sparsity에 좌우된다. 비용이 제곱합이면 Gauss-Newton method에서 2차 미분 대신 1차 미분의 곱을 쓰고, trust region으로 step을 제한한다. Interior-point method는 Newton&apos;s method를 inequality
                 constraint가 있는 문제로 확장한다. 이 사이트의 QP solver는 interior-point method이며, MPC와 CBF 페이지는 sampling instant마다 이 solver를
-                실행한다.
+                실행한다. Augmented Lagrangian method는 multiplier의 추정값과 함께 제약을 비용에 넣는다. 여기서 유도한 ADMM은 행렬을 한 번만 분해하고 값싼 iteration을 여러 번 반복해 QP를 푼다. Sequential quadratic
+                programming은 convex가 아닌 문제를 QP의 수열로 바꾸어 푼다.
             </p>}/>
 
             <PageTable section="algorithms" questions={{
                 "descent": {en: "How are the direction and the step size chosen, and how fast is the convergence?", ko: "방향과 step size를 어떻게 정하며, 얼마나 빨리 수렴하는가?"},
+                "kkt-systems": {en: "How is a Newton step computed under equality constraints, and why does the order of elimination matter?", ko: "등식 제약이 있을 때 Newton step을 어떻게 계산하며, 소거 순서가 왜 중요한가?"},
+                "nonlinear-least-squares": {en: "How are least-squares problems with a nonlinear residual solved without second derivatives?", ko: "Residual이 nonlinear인 least squares를 2차 미분 없이 어떻게 푸는가?"},
                 "interior-point": {en: "How are inequality constraints handled with Newton's method?", ko: "Newton's method로 inequality constraint를 어떻게 다루는가?"},
+                "augmented-lagrangian": {en: "How can constraints be moved into the cost without an infinite weight?", ko: "가중치를 무한대로 보내지 않고 제약을 비용에 넣는 방법은 무엇인가?"},
+                "admm": {en: "How is a QP solved with a single matrix factorization, and when is this faster than an interior-point method?", ko: "행렬을 한 번만 분해해서 QP를 어떻게 풀며, 언제 interior-point method보다 유리한가?"},
+                "sqp": {en: "How are problems with nonconvex constraints solved by a sequence of QPs?", ko: "Convex가 아닌 제약이 있는 문제를 QP의 수열로 어떻게 푸는가?"},
             }}/>
         </>
     )

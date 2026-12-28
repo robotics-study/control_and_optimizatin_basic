@@ -69,12 +69,13 @@ const Convex = () => {
                 </tbody>
             </table>
             <T en={<p>
-                The section first defines convex sets and convex functions, then combines them into problem classes such as LP, QP and SOCP. Duality
+                The section first defines convex sets and convex functions, then combines them into problem classes such as LP, QP and SOCP. Least squares, the most common
+                unconstrained QP, is used to estimate parameters from measurements. Duality
                 provides lower bounds on the optimal value and the KKT conditions, which the solvers of the next section use to test optimality. The pages build on each other and are
                 meant to be read in order. Linear algebra (eigenvalues, positive definite matrices, projections) and multivariable calculus are assumed. The proofs are collapsed and
                 can be skipped on a first reading.
             </p>} ko={<p>
-                이 대분류에서는 convex set과 convex function을 정의하고, 이를 결합하여 LP, QP, SOCP 등의 problem class를 다룬다. Duality에서는 optimal
+                이 대분류에서는 convex set과 convex function을 정의하고, 이를 결합하여 LP, QP, SOCP 등의 problem class를 다룬다. 제약이 없는 QP 가운데 가장 자주 쓰는 least squares로는 측정값에서 parameter를 추정한다. Duality에서는 optimal
                 value의 lower bound와 KKT 조건을 얻는다. 다음 대분류의 solver는 이 조건으로 optimality를 판정한다. 각 페이지는 앞 페이지의 결과를 이용하므로 순서대로 읽는 것을
                 전제로 한다. 선형대수(eigenvalue, positive definite 행렬, projection)와 다변수 미적분은 안다고 가정한다. 증명은 접혀 있으며 처음 읽을 때는 건너뛰어도 된다.
             </p>}/>
@@ -83,6 +84,7 @@ const Convex = () => {
                 "convex-sets": {en: "Which constraint sets are convex, and how is a point projected onto them?", ko: "어떤 constraint set이 convex이고, 점을 그 집합에 어떻게 projection하는가?"},
                 "convex-functions": {en: "How is the convexity of a function verified?", ko: "함수의 convexity를 어떻게 판정하는가?"},
                 "convex-problems": {en: "Which problem classes exist, and how are contact forces computed as a QP?", ko: "Problem class에는 무엇이 있으며, contact force를 QP로 어떻게 구하는가?"},
+                "least-squares": {en: "How are parameters estimated from noisy data, and what helps against poor data and outliers?", ko: "Noise가 있는 데이터에서 parameter를 어떻게 추정하며, 데이터가 부족하거나 outlier가 있으면 어떻게 하는가?"},
                 "duality": {en: "How is a lower bound on the optimal value obtained, and when is a point optimal?", ko: "Optimal value의 lower bound를 어떻게 구하며, 어떤 점이 optimal인가?"},
             }}/>
         </>

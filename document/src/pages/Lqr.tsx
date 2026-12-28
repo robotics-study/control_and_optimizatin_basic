@@ -1,8 +1,10 @@
+import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
 import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
+import {useTo} from "../ui/Shell"
 import Source from "../ui/Source"
 import {Definition, Example, Proof, Theorem} from "../ui/Statement"
 import LqrLab from "../views/LqrLab"
@@ -11,6 +13,7 @@ import typescript from "../engine/lqr.ts?raw"
 
 const Lqr = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
@@ -484,23 +487,10 @@ const Lqr = () => {
 
             <h2>{t("Noise and State Estimation", "Noise와 상태 추정")}</h2>
             <T en={<p>
-                Suppose the state is disturbed by white noise w with covariance W, and the average cost per step is minimised. Taking the expectation in the Bellman recursion adds the constant tr(PW) to the
-                cost of a step, because w has zero mean and is independent of x and u. The minimiser does not change, so the same K remains optimal and only the achievable cost
-                increases.
+                White process noise does not change the optimal gain. It only adds a constant to the average cost. If the state is not measured, the same K is applied to the estimate of a Kalman filter. This controller minimises the expected cost, but the margins above are no longer guaranteed (Doyle, 1978). Both statements are proved on the page on{" "}
+                <Link to={to("/algo/lqg")}>LQG control</Link>.
             </p>} ko={<p>
-                상태에 covariance가 W인 white noise w가 더해지고, step당 평균 비용을 최소화한다고 하자. w는 평균이 0이고 x, u와 독립이므로 Bellman recursion에서 기댓값을 취하면 step마다 상수 tr(PW)가
-                더해질 뿐이다. Minimizer는 바뀌지 않으므로 같은 K가 최적이고, 도달할 수 있는 비용만 커진다.
-            </p>}/>
-            <T en={<p>
-                If only an output y = Hx + v is measured, K is applied to the estimate <M x="\hat x"/> of a Kalman filter. This combination is the LQG (linear quadratic Gaussian) controller. With the
-                estimation error e = x − <M x="\hat x"/> and the observer gain L<sub>o</sub>, the state obeys <M x="x_{k+1} = (A - BK)x_k + BK e_k + w_k"/>, while <M x="e_{k+1} = (A - L_o H) e_k + w_k - L_o v_k"/> does not depend on x. The joint system matrix is block triangular, so its eigenvalues are those of A − BK
-                together with those of <M x="A - L_o H"/>. The two gains can be designed separately, and the loop is stable if both parts are. Robustness, in contrast, is lost: the
-                margins above assume that the full state is measured, and Doyle (1978) showed that LQG has no guaranteed margins.
-            </p>} ko={<p>
-                출력 y = Hx + v만 측정할 수 있으면 Kalman filter로 구한 추정값 <M x="\hat x"/>에 K를 적용한다. 이 조합이 LQG(linear quadratic Gaussian) 제어기이다. 추정 오차를 e = x − <M x="\hat x"/>, observer gain을
-                L<sub>o</sub>라고 하면 상태는 <M x="x_{k+1} = (A - BK)x_k + BK e_k + w_k"/>를 따르고, <M x="e_{k+1} = (A - L_o H) e_k + w_k - L_o v_k"/>는 x에 의존하지 않는다. 전체 시스템의 행렬이 block triangular이므로
-                eigenvalue는 A − BK의 eigenvalue와 <M x="A - L_o H"/>의 eigenvalue를 합한 것이다. 따라서 두 gain을 따로 설계할 수 있고, 둘 다 안정하면 전체도 안정하다. 그러나 robustness는
-                유지되지 않는다. 위의 margin은 전체 상태를 측정한다고 가정한 것이며, Doyle(1978)은 LQG에 보장된 margin이 없음을 보였다.
+                Process noise가 white noise이면 최적 gain은 바뀌지 않고 평균 비용에 상수가 더해질 뿐이다. 상태를 측정할 수 없으면 Kalman filter의 추정값에 같은 K를 곱한다. 이 제어기는 비용의 기댓값을 최소로 하지만, 위의 margin은 더 이상 보장되지 않는다(Doyle, 1978). 두 가지 모두 <Link to={to("/algo/lqg")}>LQG control</Link> 페이지에서 증명한다.
             </p>}/>
 
             <h2>{t("Limitations", "한계")}</h2>

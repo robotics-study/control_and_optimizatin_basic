@@ -1,5 +1,6 @@
 import {add, apply, diag, dot, largest, Matrix, multiply, solve, transpose, Vector, zeros} from "./linalg"
-import {discretise, lqr} from "./lqr"
+import {discretise} from "./linear"
+import {lqr} from "./lqr"
 import {Dynamics, GRAVITY, rk4} from "./plants"
 
 export const PERIOD = 0.02

@@ -1,8 +1,10 @@
+import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
 import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
+import {useTo} from "../ui/Shell"
 import Source from "../ui/Source"
 import {Example, Proof, Theorem} from "../ui/Statement"
 import BarrierLab from "../views/BarrierLab"
@@ -12,6 +14,7 @@ import typescript from "../engine/qp.ts?raw"
 
 const InteriorPoint = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
@@ -396,7 +399,7 @@ const InteriorPoint = () => {
             <T en={<ul>
                 <li><b>Cost.</b> With n variables and m dense inequalities one iteration forms <M x="G^\top W G"/> in about mn² operations and factorises it in about n³/3. The number of iterations
                     depends little on the size. The two examples of this page need 5 and 7, and 36 contact force problems
-                    with 12 variables and 20 inequalities need between 7 and 20 (μ between 0.4 and 1, pushes up to 40 N). The structure of G and P, for instance the stages of an MPC problem, determines whether a solver is fast enough.</li>
+                    with 12 variables and 20 inequalities need between 7 and 20 (μ between 0.4 and 1, pushes up to 40 N). The structure of G and P, for instance the stages of an MPC problem, determines whether a solver is fast enough, as the page on <Link to={to("/algo/kkt-systems")}>KKT systems</Link> shows.</li>
                 <li><b>Conditioning.</b> On the central path <M x="d_i = t \lambda_i"/>. The weight of an active constraint in the barrier Hessian therefore grows as <M x="t^2"/>, whereas{" "}
                     <M x="t \nabla^2 f_0"/> grows as t. If fewer than n constraints are active, the condition number of the matrix grows in proportion to t. In the primal-dual system z/s tends to ∞ or 0
                     in the same way. Rounding errors in the computed step then limit the accuracy, so an arbitrarily small tolerance cannot be reached.</li>
@@ -407,7 +410,7 @@ const InteriorPoint = () => {
             </ul>} ko={<ul>
                 <li><b>계산량.</b> 변수가 n개이고 dense한 부등식이 m개이면, 한 번의 반복에서 <M x="G^\top W G"/>를 만드는 데 약 mn²번, 분해하는 데 약 n³/3번의 연산이 든다. 반복
                     수는 문제의 크기에 거의 의존하지 않는다. 이 페이지의 두 예에서는 5회와 7회이고, 변수 12개와 부등식 20개인 contact force
-                    문제 36개에서는 7회와 20회 사이이다(μ는 0.4 이상 1 이하, 미는 힘은 40 N 이하). MPC 문제의 stage처럼 G와 P에 있는 구조를 이용하는지에 따라 solver의 속도가 정해진다.</li>
+                    문제 36개에서는 7회와 20회 사이이다(μ는 0.4 이상 1 이하, 미는 힘은 40 N 이하). MPC 문제의 stage처럼 G와 P에 있는 구조를 이용하는지에 따라 solver의 속도가 정해진다. 자세한 내용은 <Link to={to("/algo/kkt-systems")}>KKT system 페이지</Link>에 있다.</li>
                 <li><b>Condition number.</b> Central path에서 <M x="d_i = t \lambda_i"/>이다. 따라서 barrier의 Hessian에서 active constraint의 가중치는{" "}
                     <M x="t^2"/>에 비례하여 커지지만 <M x="t \nabla^2 f_0"/>은 t에 비례한다. Active constraint가 n개보다 적으면 행렬의 condition number가 t에 비례하여 커진다.
                     Primal-dual method의 행렬에서도 z/s가 ∞나 0으로 간다. 이때 step의 반올림 오차가 정확도를 제한하므로 tolerance를 한없이 작게 둘 수는 없다.</li>
@@ -420,13 +423,13 @@ const InteriorPoint = () => {
             <h2>{t("Limitations", "한계")}</h2>
             <T en={<p>
                 The difficulty of warm starting matters for control, because consecutive MPC problems are nearly equal. Operator splitting methods such as
-                OSQP (Stellato et al., 2020) and active-set methods exploit this better. The solver shown here uses dense matrices and reports
-                infeasibility only indirectly, by the divergence of the multipliers or the failure to converge within 40 iterations. The theory requires convexity. For P with a negative eigenvalue the
+                <Link to={to("/algo/admm")}>ADMM</Link> (Stellato et al., 2020) and active-set methods exploit this better. The solver shown here uses dense matrices and reports
+                infeasibility only indirectly, by the divergence of the multipliers or the failure to converge within 40 iterations. The theory requires convexity, and <Link to={to("/algo/sqp")}>sequential quadratic programming</Link> solves nonconvex problems by a sequence of convex ones. For P with a negative eigenvalue the
                 matrix may be indefinite, and the iteration can approach a point that satisfies the KKT conditions without being a minimum.
             </p>} ko={<p>
-                연속한 MPC 문제는 서로 거의 같으므로 warm start가 어렵다는 점은 제어에서 중요한 한계이다. OSQP(Stellato et al., 2020)와 같은 operator splitting
+                연속한 MPC 문제는 서로 거의 같으므로 warm start가 어렵다는 점은 제어에서 중요한 한계이다. <Link to={to("/algo/admm")}>ADMM</Link>(Stellato et al., 2020)과 같은 operator splitting
                 방법이나 active-set 방법이 이 점을 더 잘 이용한다. 여기에 보인 solver는 dense matrix를 쓰며, infeasibility는 multiplier의 발산이나
-                40회 안에 수렴하지 못한 사실로 간접적으로만 알린다. 이론에는 convexity가 필요하다. P에 음의 eigenvalue가 있으면 행렬이 indefinite일 수 있고, 최솟값이 아니면서 KKT 조건을
+                40회 안에 수렴하지 못한 사실로 간접적으로만 알린다. 이론에는 convexity가 필요하다. Convex가 아닌 문제는 <Link to={to("/algo/sqp")}>sequential quadratic programming</Link>에서 convex QP를 차례로 풀어 다룬다. P에 음의 eigenvalue가 있으면 행렬이 indefinite일 수 있고, 최솟값이 아니면서 KKT 조건을
                 만족하는 점으로 수렴할 수 있다.
             </p>}/>
 

@@ -2,7 +2,8 @@
 
 import numpy as np
 
-from copt.control.lqr import discretise, lqr
+from copt.control.linear import discretise
+from copt.control.lqr import lqr
 from copt.control.plants import GRAVITY, rk4
 from copt.types import Array
 

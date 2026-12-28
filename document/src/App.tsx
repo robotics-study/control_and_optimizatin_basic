@@ -47,7 +47,7 @@ const Home = () => {
                 {SECTIONS.map(({id, title, desc}, i) => (
                     <section key={id}>
                         <div className="part">
-                            <h2><i>{["I", "II", "III", "IV"][i]}</i>{title[lang]}<Link to={to(`/section/${id}`)}>Introduction →</Link></h2>
+                            <h2><i>{["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"][i]}</i>{title[lang]}<Link to={to(`/section/${id}`)}>Introduction →</Link></h2>
                             <p>{desc[lang]}</p>
                         </div>
                         <div className="cards">

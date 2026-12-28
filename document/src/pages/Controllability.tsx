@@ -1,8 +1,10 @@
+import {Link} from "react-router-dom"
 import {T, useTr} from "../i18n"
 import DemoBoundary from "../ui/DemoBoundary"
 import Algorithm from "../ui/Algorithm"
 import {Equation, M} from "../ui/math"
 import References from "../ui/References"
+import {useTo} from "../ui/Shell"
 import {Definition, Example, Proof, Theorem} from "../ui/Statement"
 import Source from "../ui/Source"
 import TwoPolesLab from "../views/TwoPolesLab"
@@ -11,6 +13,7 @@ import typescript from "../engine/controllability.ts?raw"
 
 const Controllability = () => {
     const t = useTr()
+    const to = useTo()
     return (
         <>
             <T en={<p>
@@ -350,65 +353,13 @@ const Controllability = () => {
                 복원할 수 없다. Dynamics가 위치 p에 의존하지 않으므로 p를 직접 측정하지 않으면 알 수 없기 때문이다. 이처럼 상태를 복원할 수 있는지는 sensor의 수가 아니라 dynamics에 달려 있다.
             </p>}/>
 
-            <h2>{t("Observer and Separation Principle", "Observer와 separation principle")}</h2>
+            <h2>{t("State Estimation", "State estimation")}</h2>
             <T en={<p>
-                Differentiating the output is not practical with noise. An observer (Luenberger, 1971) runs a copy of the model and corrects it with the difference between the measured and the predicted output:
+                If (A, C) is detectable, an observer computes an estimate of the state from u and y, and its error decays. Feedback of the estimate keeps the poles of the state feedback, so that pole placement remains valid when only part of the state is measured. The derivation, the choice of the observer gain and its effect on noise and
+                robustness are the subject of the page on <Link to={to("/algo/observers")}>observers and output feedback</Link>.
             </p>} ko={<p>
-                Noise가 있으면 출력을 거듭 미분하는 방법은 쓸 수 없다. Observer(Luenberger, 1971)는 모델을 함께 계산하면서, 측정한 출력과 예측한 출력의 차이로 상태를 보정한다.
-            </p>}/>
-            <Equation x="\dot{\hat x} = A\hat x + Bu + L(y - C\hat x), \qquad \tilde x = x - \hat x \;\Rightarrow\; \dot{\tilde x} = (A - LC)\tilde x" terms={[
-                ["\\hat x", t("new term: estimated state", "새로 추가된 항. 추정한 상태")], ["\\tilde x", t("new term: estimation error", "새로 추가된 항. 추정 오차")], ["L", t("new term: observer gain, not the loop transfer function", "새로 추가된 항. observer gain. Loop transfer function이 아니다")], ["y", t("measured output", "측정한 출력")], ["A, B, C", t("system matrices", "시스템 행렬")], ["u", t("input", "입력")],
-            ]}/>
-            <T en={<p>
-                The error equation follows by subtraction, and the input cancels. The eigenvalues of A − LC are those of <M x="A^\top - C^\top L^\top"/>, so the choice of L is pole placement for the dual
-                system, and observability permits any poles. With u = −Kx̂ and x̂ = x − x̃ the complete closed loop is
-            </p>} ko={<p>
-                두 식을 빼면 입력이 상쇄되어 추정 오차의 식을 얻는다. A − LC의 eigenvalue는 <M x="A^\top - C^\top L^\top"/>의 eigenvalue와 같으므로 L을 정하는 것은 dual system의 pole
-                placement이며, observable하면 pole을 자유롭게 놓을 수 있다. u = −Kx̂이고 x̂ = x − x̃이므로 전체 closed loop는 다음과 같다.
-            </p>}/>
-            <Equation x="\frac{d}{dt}\begin{bmatrix} x \\ \tilde x \end{bmatrix} = \begin{bmatrix} A - BK & BK \\ 0 & A - LC \end{bmatrix} \begin{bmatrix} x \\ \tilde x \end{bmatrix}" terms={[
-                ["x, \\tilde x", t("state and estimation error", "상태와 추정 오차")], ["A - BK", t("closed loop with the full state", "전체 상태를 쓰는 closed loop")], ["A - LC", t("error dynamics of the observer", "observer의 오차 dynamics")], ["K, L", t("feedback gain and observer gain", "feedback gain과 observer gain")],
-            ]}/>
-            <T en={<p>
-                The matrix is block triangular, so its eigenvalues are those of A − BK together with those of A − LC. This is the <b>separation principle</b>: gain and observer can be designed
-                independently, and a stabilising combination exists if the system is stabilizable and detectable.
-            </p>} ko={<p>
-                이 행렬은 block triangular이므로 eigenvalue는 A − BK의 eigenvalue와 A − LC의 eigenvalue를 합친 것이다. 이를 <b>separation principle</b>이라고 한다. Feedback gain과 observer를 따로
-                설계할 수 있으며, 시스템이 stabilizable하고 detectable하면 전체를 안정화하는 조합이 존재한다.
-            </p>}/>
-            <Example title={t("the pendulum with a measured angle", "각도만 측정하는 pendulum")}>
-                <T en={<p>
-                    C = (1, 0) gives 𝒪 = I, so the system is observable. With L = (l₁, l₂)<sup>⊤</sup>, A − LC = [−l₁ 1; 9.81 − l₂ 0] has the polynomial s² + l₁s + l₂ − 9.81. For two poles at −8,
-                    s² + 16s + 64, the gain is L = (16, 73.81). With K = (14.81, 4) from above the closed-loop poles are −2 ± j, −8 and −8.
-                </p>} ko={<p>
-                    C = (1, 0)이면 𝒪 = I이므로 observable하다. L = (l₁, l₂)<sup>⊤</sup>로 두면 A − LC = [−l₁ 1; 9.81 − l₂ 0]의 characteristic polynomial은 s² + l₁s + l₂ − 9.81이다. 두 pole을
-                    −8에 놓으려면 s² + 16s + 64이어야 하므로 L = (16, 73.81)이다. 앞에서 구한 K = (14.81, 4)와 함께 쓰면 closed-loop pole은 −2 ± j, −8, −8이다.
-                </p>}/>
-            </Example>
-            <T en={<p>
-                The separation concerns the poles and not the robustness. Table 4 lists the maximum sensitivity M<sub>S</sub> of the page on stability margins for the loop opened at the plant input.
-            </p>} ko={<p>
-                따로 설계할 수 있다는 결론은 pole에 대한 것이며 robustness에는 적용되지 않는다. 표 4는 plant의 입력에서 loop를 끊고 구한 maximum sensitivity M<sub>S</sub>이다. M<sub>S</sub>의 정의는 stability margin
-                페이지에 있다.
-            </p>}/>
-            <table>
-                <caption>{t("Table 4. Pendulum with K = (14.81, 4). Both observer poles at the same position", "표 4. K = (14.81, 4)인 pendulum. Observer의 두 pole은 같은 위치에 놓았다")}</caption>
-                <thead><tr><th>{t("state used by the feedback", "feedback에 쓰는 상태")}</th><th><M x="L^\top"/></th><th>M<sub>S</sub></th></tr></thead>
-                <tbody>
-                    <tr><th>{t("measured", "측정한 전체 상태")}</th><td>–</td><td>1.96</td></tr>
-                    <tr><th>{t("estimated, poles at −8", "추정한 상태, pole −8")}</th><td>(16, 73.8)</td><td>4.38</td></tr>
-                    <tr><th>{t("estimated, poles at −20", "추정한 상태, pole −20")}</th><td>(40, 409.8)</td><td>2.82</td></tr>
-                    <tr><th>{t("estimated, poles at −50", "추정한 상태, pole −50")}</th><td>(100, 2509.8)</td><td>2.29</td></tr>
-                </tbody>
-            </table>
-            <T en={<p>
-                The observer reduces the distance from the critical point although all nominal poles are where they were placed. A faster observer approaches the margin of the full state in this example. Its
-                gain on the measured angle, however, grows from 74 to 2510, and measurement noise is amplified accordingly. The Kalman filter determines L from the intensities of process and
-                measurement noise. Doyle (1978) shows by an example that the combination of LQR and Kalman filter has no guaranteed margins, so they must be checked after the design.
-            </p>} ko={<p>
-                모든 pole이 지정한 자리에 있는데도 observer를 쓰면 critical point까지의 거리가 줄어든다. 이 예제에서는 observer가 빠를수록 전체 상태를 측정할 때의 값에 가까워진다. 그러나 측정한 각도에
-                곱하는 gain이 74에서 2510으로 커지고, measurement noise도 그만큼 증폭된다. Kalman filter는 process noise와 measurement noise의 크기로부터 L을 정한다. Doyle(1978)은 LQR과 Kalman
-                filter를 함께 쓰면 보장되는 margin이 없음을 예로 보였다. 따라서 설계한 뒤에 margin을 확인해야 한다.
+                (A, C)가 detectable이면 observer가 u와 y에서 상태의 추정값을 계산하고 그 오차는 감쇠한다. 추정값으로 feedback해도 state feedback의 pole은 그대로이므로, 상태의 일부만 측정할 때에도 pole placement를 쓸 수 있다. 유도 과정, observer gain의 선택, noise와 robustness에 미치는 영향은{" "}
+                <Link to={to("/algo/observers")}>observer와 output feedback</Link> 페이지에서 다룬다.
             </p>}/>
 
             <h2>{t("Limitations", "한계")}</h2>
@@ -416,12 +367,12 @@ const Controllability = () => {
                 The rank condition concerns the linearised model without input limits. A nonlinear system can be controllable although its
                 linearisation is not. A wheeled robot that cannot slip sideways is an example. With <M x="\dot x = v\cos\theta, \; \dot y = v\sin\theta, \; \dot\theta = \omega"/>, the linearisation at rest has A = 0, so
                 𝒞 has the rank of B, which is 2 for three states. The sideways direction is missing, although the robot reaches it by a sequence of manoeuvres. A linear feedback from the linearised model
-                therefore cannot correct a lateral error at standstill.
+                therefore cannot correct a lateral error at standstill. For nonlinear systems, <Link to={to("/algo/feedback-linearization")}>Lie brackets</Link> take the place of the columns of 𝒞.
             </p>} ko={<p>
                 Rank condition은 입력 제한이 없는 linearization 모델에 대한 것이다. 선형화한 모델이 uncontrollable이어도 비선형 시스템은 controllable할 수
                 있으며, 옆으로 미끄러지지 않는 wheeled robot이 그 예이다. <M x="\dot x = v\cos\theta, \; \dot y = v\sin\theta, \; \dot\theta = \omega"/>를 정지 상태에서 선형화하면 A = 0이므로 𝒞의 rank는
                 B의 rank와 같다. 상태는 세 개인데 rank는 2이고, 빠진 방향이 옆 방향이다. 실제 로봇은 전진과 회전을 번갈아 하면 옆으로도 이동할 수 있다. 따라서 선형화한 모델로 설계한 선형 feedback으로는 정지
-                상태에서 옆 방향의 오차를 없앨 수 없다.
+                상태에서 옆 방향의 오차를 없앨 수 없다. 비선형 시스템에서는 𝒞의 열 대신 <Link to={to("/algo/feedback-linearization")}>Lie bracket</Link>을 쓴다.
             </p>}/>
             <T en={<p>
                 Conversely, a controllable system cannot be stabilised from every state. The reasons are saturation, treated on the page on Lyapunov stability, and the nonlinearity that appears in the last column of Table 1. The numerical rank of 𝒞 also depends on a
@@ -434,7 +385,7 @@ const Controllability = () => {
 
             <h2>Implementation</h2>
             <Source files={[{path: "python/copt/control/controllability.py", code: python}, {path: "document/src/engine/controllability.ts", code: typescript}]}/>
-            <References works={["linear", "ackermann", "luenberger", "doyle", "murray"]}/>
+            <References works={["linear", "ackermann", "luenberger", "murray"]}/>
         </>
     )
 }

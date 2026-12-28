@@ -20,13 +20,13 @@ const Stability = () => {
             <T en={<p>
                 A controller must first of all keep the system near the desired state. The question of this page is the following. The closed loop{" "}
                 <M x="\dot x = f(x)"/> and a state at which it can rest are given. It is to be decided whether every solution that starts nearby stays
-                nearby, whether it converges, and from how far away it still converges. The solution is known in closed form only for linear systems and
+                nearby, whether it converges, and from how far away it still converges. The solution is known in closed form only for <Link to={to("/algo/linear-systems")}>linear systems</Link> and
                 a few nonlinear ones, and a simulation covers one initial state at a time. Lyapunov's methods answer the question from f
                 alone. The example is a pendulum held upright by a motor with limited torque.
             </p>} ko={<p>
                 제어기는 무엇보다 시스템을 원하는 상태 근처에 유지해야 한다. 이 페이지에서 다루는 문제는 다음과 같다. Closed loop{" "}
                 <M x="\dot x = f(x)"/>와 시스템이 정지해 있을 수 있는 상태가 주어진다. 근처에서 시작한 해가 계속 근처에 머무는지, 그 상태로 수렴하는지,
-                얼마나 먼 곳에서 시작해도 수렴하는지를 판별해야 한다. 해를 식으로 구할 수 있는 것은 선형 시스템과 일부 비선형 시스템뿐이고, 시뮬레이션은 한 번에 초기 상태
+                얼마나 먼 곳에서 시작해도 수렴하는지를 판별해야 한다. 해를 식으로 구할 수 있는 것은 <Link to={to("/algo/linear-systems")}>선형 시스템</Link>과 일부 비선형 시스템뿐이고, 시뮬레이션은 한 번에 초기 상태
                 하나만 확인한다. Lyapunov의 방법은 해를 구하지 않고 f만으로 이 문제에 답한다. 예제는 torque가 제한된 모터로 세운 pendulum이다.
             </p>}/>
 
@@ -495,6 +495,8 @@ const Stability = () => {
                     <tr><th>{t("linear with time delay, or measured response", "time delay가 있는 선형 시스템, 측정한 frequency response")}</th><td>Nyquist criterion</td><td>Z = N + P = 0</td><td><Link to={to("/algo/margins")}>Stability Margins</Link></td></tr>
                     <tr><th>{t("nonlinear, local", "비선형, 국소")}</th><td>{t("Lyapunov's indirect method", "Lyapunov's indirect method")}</td><td>{t("Re λ < 0 for the Jacobian", "Jacobian의 Re λ < 0")}</td><td>{t("this page", "이 페이지")}</td></tr>
                     <tr><th>{t("nonlinear, region of attraction", "비선형, region of attraction")}</th><td>{t("Lyapunov's direct method, LaSalle", "Lyapunov's direct method, LaSalle")}</td><td>V &gt; 0, V̇ &lt; 0</td><td>{t("this page", "이 페이지")}</td></tr>
+                    <tr><th>{t("nonlinear, with a disturbance", "비선형, disturbance가 있을 때")}</th><td>ISS-Lyapunov function</td><td>V̇ ≤ −α(|x|) + σ(|w|)</td><td><Link to={to("/algo/iss-passivity")}>ISS</Link></td></tr>
+                    <tr><th>{t("nonlinear, linearised by feedback", "비선형, feedback으로 선형화")}</th><td>zero dynamics</td><td>{t("minimum phase", "minimum phase")}</td><td><Link to={to("/algo/feedback-linearization")}>Feedback Linearization</Link></td></tr>
                     <tr><th>{t("existence of a stabilising gain", "안정화하는 gain의 존재")}</th><td>PBH test</td><td>stabilizable</td><td><Link to={to("/algo/controllability")}>Controllability</Link></td></tr>
                     <tr><th>MPC</th><td>{t("terminal cost and terminal set", "terminal cost, terminal set")}</td><td>{t("optimal cost decreases", "optimal cost가 감소")}</td><td><Link to={to("/algo/mpc")}>MPC</Link></td></tr>
                     <tr><th>{t("safety instead of convergence", "수렴이 아닌 safety")}</th><td>control barrier function</td><td>ḣ ≥ −αh</td><td><Link to={to("/algo/cbf")}>CBF</Link></td></tr>

@@ -1,61 +1,13 @@
 import {useMemo, useState} from "react"
-import * as THREE from "three"
-import {GRID, Margins, margins, phase, response, size} from "../engine/margins"
-import {characteristic, Complex, Loop, respond, routh, signChanges, STEP} from "../engine/poles"
+import {margins, response, size} from "../engine/margins"
+import {characteristic, Loop, respond, routh, signChanges, STEP} from "../engine/poles"
 import {useTr} from "../i18n"
-import {hover, seconds, thin} from "../ui/altitude"
+import {seconds, thin} from "../ui/altitude"
 import Chart from "../ui/Chart"
 import {Player, Readout, Slider} from "../ui/controls"
 import Figure from "../ui/Figure"
-import {dot, floor, INK, label, pillar, refill, rod, trail} from "../ui/solid"
+import {BAND, nyquist} from "../ui/nyquist"
 import {usePlayback} from "../ui/usePlayback"
-
-const BAND = GRID.filter((w, i) => w >= 0.3 && w <= 100 && i % 4 === 0)
-const RISE = 0.9                        // log10 ω가 1 커질 때의 높이
-const height = (w: number) => (Math.log10(w) + 0.55) * RISE
-
-interface State {
-    k: Loop
-    delay: number
-    spare: Margins
-    stable: boolean
-    z: number
-}
-
-// 크기가 1보다 큰 부분은 log로 눌러 담는다. 단위원과 -1의 자리는 바뀌지 않는다.
-const squeeze = ([re, im]: Complex, z: number) => {
-    const r = Math.hypot(re, im)
-    const f = r > 1 ? (1 + 0.55 * Math.log10(r)) / r : 1
-    return [f * re, f * im, z]
-}
-
-const build = (world: THREE.Group) => {
-    const curve = new THREE.Group()
-    const drone = hover(3.7)
-    const top = height(100)
-    world.add(floor(2, 0.5), pillar([0, 0, 0], 1, top, INK.steel, 0.13), rod([-1, 0, 0], [-1, 0, top], 0.022, INK.red),
-        label("−1", [-1, 0, top + 0.18], 0.24), label("Re", [2.2, 0, 0], 0.2), label("Im", [0, 2.2, 0], 0.2), curve, drone.group)
-    let drawn: Margins | null = null
-    return {
-        show: ({k, delay, spare, stable, z}: State) => {
-            drone.pose(z)
-            if (drawn === spare) return
-            drawn = spare
-            const color = stable ? INK.aqua : INK.red
-            const w = spare.crossover
-            refill(curve,
-                trail(BAND.map((v) => squeeze(response(k, delay, v), height(v))), 0.022, INK.blue),
-                trail(BAND.map((v) => squeeze(response(k, delay, v), 0.01)), 0.014, INK.orange),
-                ...(Number.isFinite(w) ? [
-                    dot(squeeze(response(k, delay, w), height(w)), 0.06, color), dot(squeeze(response(k, delay, w), 0.01), 0.05, color),
-                    trail(Array.from({length: 25}, (_, i) => {
-                        const a = -Math.PI + (phase(k, delay, w) + Math.PI) * i / 24
-                        return [Math.cos(a), Math.sin(a), height(w)]
-                    }), 0.018, color),
-                ] : []))
-        },
-    }
-}
 
 const MarginLab = () => {
     const t = useTr()
@@ -68,11 +20,11 @@ const MarginLab = () => {
     const stable = signChanges(routh(characteristic(loop))) === 0 && spare.delay > 0
     const path = useMemo(() => thin(respond(loop, STEP, delay, 10)), [loop, delay])
     const play = usePlayback(path, seconds(1))
-    const state = useMemo(() => ({k: loop, delay, spare, stable, z: path[play.frame]}), [loop, delay, spare, stable, path, play.frame])
+    const state = useMemo(() => ({at: (w: number) => response(loop, delay, w), spare, stable, z: path[play.frame]}), [loop, delay, spare, stable, path, play.frame])
     const when = (text: string) => (stable ? text : "–")
     return (
         <div className="lab">
-            <Figure view={{from: [2.6, -7.4, 4.6], target: [1.1, 0, 0.9]}} build={build} state={state}
+            <Figure view={{from: [2.6, -7.4, 4.6], target: [1.1, 0, 0.9]}} build={nyquist} state={state}
                     label={t("Nyquist curve with frequency as height", "주파수를 높이로 나타낸 Nyquist 곡선")}/>
             <Player play={play} unit={`${seconds(play.frame).toFixed(2)} s`}/>
             <div className="sliders">
