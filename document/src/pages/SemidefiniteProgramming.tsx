@@ -224,14 +224,16 @@ const SemidefiniteProgramming = () => {
                     <tr><td>10⁻²</td><td>{t("solved", "해를 구함")}</td><td>15</td><td>−1.010000</td><td>105</td></tr>
                     <tr><td>10⁻⁴</td><td>{t("solved", "해를 구함")}</td><td>18</td><td>−1.000100</td><td>3.3·10⁴</td></tr>
                     <tr><td>10⁻⁶</td><td>{t("solved", "해를 구함")}</td><td>31</td><td>−1.000001</td><td>1.1·10⁶</td></tr>
-                    <tr><td>0</td><td>{t("stopped, iterates diverge", "iterate가 발산하여 멈춤")}</td><td>31</td><td>−0.714</td><td>1.1·10⁹</td></tr>
+                    <tr><td>0</td><td>{t("stopped, iterates diverge", "iterate가 발산하여 멈춤")}</td><td>{t("depends on rounding", "rounding에 따라 다름")}</td><td>{t("−1.00 to 0.04", "−1.00 ~ 0.04")}</td><td>{t("above 10⁶", "10⁶ 이상")}</td></tr>
                 </tbody>
             </table>
             <T en={<p>
-                For δ = 0 the multiplier and <M x="x_2"/> grow until the solver stops, and the reported <M x="x_1"/> has no relation to p* = 0. A second effect appears if the dual problem has no positive definite feasible point: the infimum may not be attained. Minimize <M x="x_1"/> subject
+                For δ = 0 the multiplier and <M x="x_2"/> grow until the solver stops, and the reported <M x="x_1"/> has no relation to p* = 0. It is decided by rounding errors: the data were changed 200 times by relative amounts of at most 5·10⁻¹⁶, the solver never converged, and the last row gives the 5% and 95% quantiles
+                of <M x="x_1"/>. A second effect appears if the dual problem has no positive definite feasible point: the infimum may not be attained. Minimize <M x="x_1"/> subject
                 to <M x="x_1 x_2 \ge 1"/>, <M x="x_1 \ge 0"/>, which is the LMI with diagonal <M x="x_1, x_2"/> and off-diagonal entry 1. The value 0 is approached for <M x="x_2 \to \infty"/> but not reached.
             </p>} ko={<p>
-                δ = 0이면 multiplier와 <M x="x_2"/>가 solver가 멈출 때까지 커지고, 출력된 <M x="x_1"/>은 p* = 0과 무관하다. Dual problem에 positive definite인 feasible point가 없을 때에는 다른 현상이 나타난다. Infimum에 도달하는 점이 없을 수 있다.
+                δ = 0이면 multiplier와 <M x="x_2"/>가 solver가 멈출 때까지 커지고, 출력된 <M x="x_1"/>은 p* = 0과 무관하다. 이 값은 rounding error가 정한다. 데이터를 상대적으로 5·10⁻¹⁶ 이하만큼 200번 바꾸어 풀면 한 번도 수렴하지 않았고, 표의 마지막 줄은
+                그때 <M x="x_1"/>의 5% quantile과 95% quantile이다. Dual problem에 positive definite인 feasible point가 없을 때에는 다른 현상이 나타난다. Infimum에 도달하는 점이 없을 수 있다.
                 대각 성분이 <M x="x_1, x_2"/>이고 비대각 성분이 1인 LMI, 곧 <M x="x_1 x_2 \ge 1"/>, <M x="x_1 \ge 0"/>에서 <M x="x_1"/>을 최소화하자. <M x="x_2 \to \infty"/>이면 값이 0에 가까워지지만 0이 되는 점은 없다.
             </p>}/>
 

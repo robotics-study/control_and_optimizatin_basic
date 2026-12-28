@@ -1,6 +1,7 @@
 import numpy as np
 import pytest
 
+from copt import certificates
 from copt.convex import sdp
 from copt.convex.qp import Problem as Qp
 from copt.convex.qp import solve as solve_qp
@@ -97,9 +98,13 @@ def test_duality_gap_disappears_under_a_perturbation() -> None:
         s = solve(sdp.separated(delta))
         assert s.status == "solved"
         assert s.x[0] == pytest.approx(-1 - delta, abs=1e-6)
-    s = solve(sdp.separated(0))
+
+
+def test_without_a_strictly_feasible_point_rounding_decides_the_result() -> None:
     # x1 = 0 is the only feasible value, but the method does not detect it.
-    assert s.status == "stalled" and s.x[0] < -0.5
+    found = certificates.with_rounding(30)
+    assert all(s.status == "stalled" for s in found)
+    assert np.ptp([s.x[0] for s in found]) > 0.1
 
 
 def test_singular_system_stops_the_method() -> None:

@@ -24,6 +24,7 @@ from copt.types import Array
 
 HORIZONS = (1, 2, 3, 4, 5, 6, 8, 9, 12)
 FAR_START = np.array([-1.5, 0.0])
+ROUNDING = 5e-16  # relative change of the data
 STEPS = 60  # sampling periods of a closed loop
 GRID = 15  # starts per axis
 MATRICES = 3
@@ -40,6 +41,27 @@ def perturbed_gaps() -> None:
         s = sdp.solve(sdp.separated(delta))
         print(f"{delta:g} | {s.status} | {len(s.gaps) - 1} | {s.x[0]:.6f} | {s.x[1]:.3g} | "
               f"{s.gaps[-1]:.1e}")
+
+
+def with_rounding(trials: int) -> list[sdp.Solution]:
+    """The example with delta = 0, solved for data changed by a few units of the last place."""
+    rng = np.random.default_rng(0)
+    p = sdp.separated(0)
+    block = p.blocks[0]
+
+    def change(a: Array) -> Array:
+        e = rng.uniform(-ROUNDING, ROUNDING, a.shape)
+        return np.asarray(a * (1 + (e + np.swapaxes(e, -1, -2)) / 2))
+
+    return [sdp.solve(sdp.Problem(p.c, [sdp.Inequality(change(block.base), change(block.slopes))]))
+            for _ in range(trials)]
+
+
+def effect_of_rounding() -> None:
+    found = with_rounding(200)
+    low, high = np.quantile([s.x[0] for s in found], [0.05, 0.95])
+    print("trials | solved | x1, 5% quantile | x1, 95% quantile")
+    print(f"{len(found)} | {sum(s.status == 'solved' for s in found)} | {low:.2f} | {high:.2f}")
 
 
 def eigenvalue_programs() -> None:
@@ -219,7 +241,7 @@ def nonlinear_plant() -> None:
 
 
 TABLES: tuple[Callable[[], None], ...] = (
-    perturbed_gaps, eigenvalue_programs, uncertain_lengths, certified_ranges,
+    perturbed_gaps, effect_of_rounding, eigenvalue_programs, uncertain_lengths, certified_ranges,
     set_sizes, terminal_choices, input_weights, horizons_and_terminal_sets, lost_starts,
     value_decrease, nonlinear_plant,
 )
