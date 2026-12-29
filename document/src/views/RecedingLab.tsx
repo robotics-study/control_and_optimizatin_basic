@@ -11,7 +11,7 @@ import Figure from "../ui/Figure"
 import {Arrow, floor, INK, refill, trail} from "../ui/solid"
 import {Playback, usePlayback} from "../ui/usePlayback"
 import {useWorker} from "../ui/useWorker"
-import {CAPPED, Reply, Request, SAMPLES, Timed} from "./recede.worker"
+import {CAPPED, Reply, Request, SAMPLES, Timed} from "./recede"
 
 const FAR = 2.4                             // 화면에 그리는 위치의 한계(m)
 // 밀 때 재생 위치가 처음으로 돌아가지 않도록 길이가 고정된 배열을 재생한다.

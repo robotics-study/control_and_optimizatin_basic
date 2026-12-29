@@ -1,28 +1,9 @@
 import {advance, Controller, cost, LIMIT, Loop, Moment, sample, shift, still} from "../engine/nonlinearMpc"
 import {rk4} from "../engine/plants"
 import {HANGING, swingMpc} from "../engine/scenarios"
+import {CAPPED, Reply, Request, SAMPLES} from "./recede"
 
-export const CAPPED = 20                    // SQP를 수렴할 때까지 풀 때 한 sample의 QP 수의 상한
-export const SAMPLES = 160
 const EVERY = 100                           // 중간 결과를 보내는 간격(ms). 수렴하지 않는 sample은 오래 걸리므로 개수가 아니라 시간으로 정한다
-
-export interface Timed extends Moment {
-    ms: number                              // 이 sample을 계산한 시간
-}
-
-export interface Request {
-    horizon: number
-    track: number
-    solved: boolean                         // 첫 계획을 미리 수렴시켜 두는지
-    pushes: Record<number, number>          // sample 번호와 막대 끝의 impulse(N s)
-    past: Timed[][]                         // 다시 계산하지 않을 앞부분, RTI와 수렴시킨 SQP
-}
-
-export interface Reply {
-    runs: Timed[][]
-    costs: number[]
-    complete: boolean
-}
 
 // 앞부분의 마지막 sample에서 이어 간다.
 const resume = (c: Controller, {x, u, plan}: Moment): Loop => ({x: rk4(c.t.task.dynamics, x, [u], c.t.mesh[1]), plan: shift(c, plan)})
