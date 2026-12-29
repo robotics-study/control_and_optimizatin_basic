@@ -2,12 +2,22 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8"/>
+    <script>
+        // 예전 한국어 주소(?lang=ko)를 /ko/ 주소로 보낸다. 본문이 보이기 전에 옮기도록 여기서 한다.
+        (function () {
+            var base = "%BASE_URL%", path = location.pathname, query = new URLSearchParams(location.search);
+            if (query.get("lang") !== "ko" || path.indexOf(base) !== 0 || /^ko(\/|$)/.test(path.slice(base.length))) return;
+            query.delete("lang");
+            var rest = query.toString();
+            location.replace(base + "ko/" + path.slice(base.length) + (rest ? "?" + rest : "") + location.hash);
+        })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>Control · Study</title>
-    <meta name="description" content="Study notes on convex optimization and control: duality, interior-point methods, Lyapunov stability, PID, LQR, MPC, CBF and iLQR, with 3D robot demos."/>
+    <meta name="description" content="Study notes on convex optimization and control: PID, LQR, Kalman filter, MPC, Lyapunov stability and CBF, with 3D robot demos solved in the browser."/>
     <link rel="canonical" href="https://robotics-study.github.io/control_and_optimizatin_basic/"/>
     <link rel="alternate" hreflang="en" href="https://robotics-study.github.io/control_and_optimizatin_basic/"/>
-    <link rel="alternate" hreflang="ko" href="https://robotics-study.github.io/control_and_optimizatin_basic/?lang=ko"/>
+    <link rel="alternate" hreflang="ko" href="https://robotics-study.github.io/control_and_optimizatin_basic/ko/"/>
     <link rel="alternate" hreflang="x-default" href="https://robotics-study.github.io/control_and_optimizatin_basic/"/>
     <meta name="keywords" content="Convex Optimization, Duality, Gradient Descent, Newton's Method, Interior-Point Method, Lyapunov Stability, PID, Root Locus, Gain Margin, Phase Margin, Controllability, LQR, MPC, Control Barrier Function, CBF, iLQR, Robotics"/>
     <meta name="author" content="robotics-study.github.io"/>
@@ -17,7 +27,7 @@
     <meta property="og:locale:alternate" content="ko_KR"/>
     <meta property="og:site_name" content="Control · Study"/>
     <meta property="og:title" content="Control · Study"/>
-    <meta property="og:description" content="Study notes on convex optimization and control: duality, interior-point methods, Lyapunov stability, PID, LQR, MPC, CBF and iLQR, with 3D robot demos."/>
+    <meta property="og:description" content="Study notes on convex optimization and control: PID, LQR, Kalman filter, MPC, Lyapunov stability and CBF, with 3D robot demos solved in the browser."/>
     <meta property="og:url" content="https://robotics-study.github.io/control_and_optimizatin_basic/"/>
     <meta property="og:image" content="https://robotics-study.github.io/control_and_optimizatin_basic/og-image.png"/>
     <meta property="og:image:type" content="image/png"/>
@@ -26,10 +36,10 @@
     <meta property="og:image:alt" content="Control and Optimization study: two cart-pole systems between walls under MPC and LQR"/>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="Control · Study"/>
-    <meta name="twitter:description" content="Study notes on convex optimization and control: duality, interior-point methods, Lyapunov stability, PID, LQR, MPC, CBF and iLQR, with 3D robot demos."/>
+    <meta name="twitter:description" content="Study notes on convex optimization and control: PID, LQR, Kalman filter, MPC, Lyapunov stability and CBF, with 3D robot demos solved in the browser."/>
     <meta name="twitter:image" content="https://robotics-study.github.io/control_and_optimizatin_basic/og-image.png"/>
     <meta name="twitter:image:alt" content="Control and Optimization study: two cart-pole systems between walls under MPC and LQR"/>
-    <script id="page-jsonld" type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Control · Study", "description": "Study notes on convex optimization and control: duality, interior-point methods, Lyapunov stability, PID, LQR, MPC, CBF and iLQR, with 3D robot demos.", "url": "https://robotics-study.github.io/control_and_optimizatin_basic/", "image": "https://robotics-study.github.io/control_and_optimizatin_basic/og-image.png", "inLanguage": ["en", "ko"], "learningResourceType": "Study notes", "about": ["Convex Optimization", "Duality", "Gradient Descent", "Newton's Method", "Interior-Point Method", "Lyapunov Stability", "PID", "Root Locus", "Gain Margin", "Phase Margin", "Controllability", "LQR", "MPC", "Control Barrier Function", "CBF", "iLQR", "Robotics"]}</script>
+    <script id="page-jsonld" type="application/ld+json">{"@context": "https://schema.org", "@type": "LearningResource", "name": "Control · Study", "description": "Study notes on convex optimization and control: PID, LQR, Kalman filter, MPC, Lyapunov stability and CBF, with 3D robot demos solved in the browser.", "url": "https://robotics-study.github.io/control_and_optimizatin_basic/", "image": "https://robotics-study.github.io/control_and_optimizatin_basic/og-image.png", "inLanguage": ["en", "ko"], "learningResourceType": "Study notes", "about": ["Convex Optimization", "Duality", "Gradient Descent", "Newton's Method", "Interior-Point Method", "Lyapunov Stability", "PID", "Root Locus", "Gain Margin", "Phase Margin", "Controllability", "LQR", "MPC", "Control Barrier Function", "CBF", "iLQR", "Robotics"]}</script>
     <link rel="manifest" href="%BASE_URL%manifest.json"/>
     <meta name="theme-color" content="#0b1020"/>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b1020'/%3E%3Cpath d='M5 6C6.500 21 17.500 21 19 6' stroke='%23818cf8' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='17.200' r='2.600' fill='%2322d3ee'/%3E%3C/svg%3E"/>
