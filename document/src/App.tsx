@@ -107,7 +107,7 @@ const Reading = ({path, section, slug, eyebrow, title, meta, links, body: Body, 
     usePageMeta(meta)
     // 최신 브라우저의 scrollTo는 Promise를 돌려준다. effect가 그 값을 정리 함수로 착각하지 않게 버린다.
     useEffect(() => {
-        window.scrollTo({top: 0, behavior: "instant"})       // 부드럽게 올라가는 동안에는 새 본문의 렌더링이 밀린다
+        window.scrollTo(0, 0)
     }, [path])
     return (
         <>
