@@ -219,3 +219,6 @@ input[type="range"] { accent-color: var(--accent); vertical-align: middle; }
 .proof { margin: 1rem 0; padding: .6rem 1rem; border: 1px solid var(--border); border-radius: 10px; }
 .proof summary { cursor: pointer; font-weight: 600; }
 .proof[open] summary { margin-bottom: .6rem; }
+
+/* 정적 본문이 보이는 동안 앱은 같은 폭으로 뒤에서 그려진다. */
+#root.waiting { position: absolute; top: 0; left: 0; right: 0; visibility: hidden; }

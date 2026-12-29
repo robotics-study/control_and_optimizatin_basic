@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from "react"
 import {Link, useLocation, useNavigate} from "react-router-dom"
-import {useLang, useTr} from "../i18n"
+import {useLang, useTr, withLang} from "../i18n"
 import {PAGES, REPO, SectionId, SECTIONS} from "../registry"
 import Logo from "./Logo"
 
@@ -8,8 +8,9 @@ const HUB = "https://robotics-study.github.io/"
 
 // 언어를 유지한 채 사이트 안의 주소로 가는 링크.
 export const useTo = () => {
-    const search = useLang() === "ko" ? "?lang=ko" : ""
-    return (pathname: string) => ({pathname, search})
+    const lang = useLang()
+    // 정적 HTML이 놓인 주소와 같도록 /로 끝낸다.
+    return (path: string) => withLang(lang, path.endsWith("/") ? path : `${path}/`)
 }
 
 const Search = () => {
@@ -62,15 +63,15 @@ const Search = () => {
 
 const LangToggle = () => {
     const lang = useLang()
-    const {pathname, hash} = useLocation()
+    const {pathname, search, hash} = useLocation()          // App이 언어를 뗀 경로
     return (
         <div className="langs" role="group" aria-label="language">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true">
                 <circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><ellipse cx="12" cy="12" rx="3.9" ry="9"/>
             </svg>
-            <Link to={{pathname, hash, search: "?lang=ko"}} aria-current={lang === "ko" ? "true" : undefined}>KO</Link>
+            <Link to={{pathname: withLang("ko", pathname), search, hash}} aria-current={lang === "ko" ? "true" : undefined}>KO</Link>
             <span aria-hidden="true">/</span>
-            <Link to={{pathname, hash, search: ""}} aria-current={lang === "en" ? "true" : undefined}>EN</Link>
+            <Link to={{pathname, search, hash}} aria-current={lang === "en" ? "true" : undefined}>EN</Link>
         </div>
     )
 }
